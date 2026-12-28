@@ -1,2950 +1,2247 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Diyetisyen Esra Artan | İnsülin Direnci ve Fonksiyonel Beslenme</title>
-    <meta name="description" content="Kök sebep odaklı fonksiyonel beslenme, insülin direnci yönetimi, kişiye özel yol haritası danışmanlığı ve 5 kitaplık dijital dönüşüm kütüphanesi. Diyetisyen Esra Artan.">
-
-    <!-- Google Fonts: Playfair Display, Plus Jakarta Sans & Dancing Script (Türkçe karakter destekli) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap&subset=latin-ext" rel="stylesheet">
-
-    <style>
-        /* ==========================================================================
-           1. DESIGN TOKENS & ARCHITECTURAL RESET
-           ========================================================================== */
-        :root {
-            --bg-linen: #F7F5F0;
-            --bg-linen-deep: #EFECE4;
-            --surface-alabaster: #FDFCFA;
-            --surface-white: #FFFFFF;
-            --petrol: #0F333B;
-            --petrol-deep: #092127;
-            --petrol-light: #164853;
-            --obsidian: #111417;
-            --body-ink: #232A2E;
-            --muted-slate: #4F5B60;
-            --brass: #B89352;
-            --brass-hover: #9E7B3E;
-            --brass-light: #D7BA83;
-            --brass-tint: rgba(184, 147, 82, 0.12);
-            --border-hairline: rgba(15, 51, 59, 0.11);
-            --border-strong: rgba(15, 51, 59, 0.24);
-            --shadow-card: 0 14px 36px -12px rgba(9, 33, 39, 0.08);
-            --shadow-elevated: 0 28px 60px -16px rgba(9, 33, 39, 0.24);
-            --radius-sm: 10px;
-            --radius-md: 18px;
-            --radius-lg: 26px;
-            --radius-pill: 9999px;
-            --font-serif: 'Playfair Display', Georgia, serif;
-            --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-            --font-script: 'Dancing Script', cursive;
-            --ease: cubic-bezier(0.22, 1, 0.36, 1);
-            --transition: 0.38s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        *, *::before, *::after {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        html {
-            scroll-behavior: smooth;
-            font-size: 16px;
-        }
-
-        body {
-            background-color: var(--bg-linen);
-            color: var(--body-ink);
-            font-family: var(--font-sans);
-            font-weight: 500;
-            line-height: 1.68;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-            overflow-x: hidden;
-        }
-
-        body.modal-open {
-            overflow: hidden;
-        }
-
-        img {
-            max-width: 100%;
-            display: block;
-        }
-
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-        button {
-            font-family: inherit;
-            cursor: pointer;
-            border: none;
-            background: none;
-        }
-
-        ul {
-            list-style: none;
-        }
-
-        .container {
-            width: 100%;
-            max-width: 1180px;
-            margin: 0 auto;
-            padding: 0 28px;
-        }
-
-        .section-padding {
-            padding: 104px 0;
-        }
-
-        .section-eyebrow {
-            display: inline-block;
-            font-size: 0.72rem;
-            font-weight: 700;
-            letter-spacing: 0.24em;
-            text-transform: uppercase;
-            color: var(--brass-hover);
-            margin-bottom: 14px;
-        }
-
-        .section-title {
-            font-family: var(--font-serif);
-            font-size: clamp(2.05rem, 3.6vw, 2.95rem);
-            font-weight: 700;
-            line-height: 1.15;
-            color: var(--petrol);
-            letter-spacing: -0.015em;
-        }
-
-        .section-subtitle {
-            font-size: 1.03rem;
-            color: var(--muted-slate);
-            font-weight: 500;
-            max-width: 660px;
-            margin-top: 16px;
-            line-height: 1.72;
-        }
-
-        .text-center {
-            text-align: center;
-        }
-
-        .mx-auto {
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        /* ==========================================================================
-           2. REFINED BUTTON SYSTEM
-           ========================================================================== */
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 9px;
-            padding: 15px 30px;
-            border-radius: var(--radius-pill);
-            font-size: 0.74rem;
-            font-weight: 700;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            transition: transform var(--transition), background-color var(--transition), color var(--transition), border-color var(--transition), box-shadow var(--transition);
-            white-space: nowrap;
-        }
-
-        .btn:hover {
-            transform: translateY(-2px);
-        }
-
-        .btn-primary {
-            background-color: var(--petrol);
-            color: var(--bg-linen);
-            box-shadow: 0 12px 26px -8px rgba(15, 51, 59, 0.38);
-        }
-
-        .btn-primary:hover {
-            background-color: var(--petrol-light);
-            box-shadow: 0 16px 32px -8px rgba(15, 51, 59, 0.48);
-        }
-
-        .btn-outline {
-            background-color: transparent;
-            color: var(--petrol);
-            border: 1.5px solid var(--border-strong);
-        }
-
-        .btn-outline:hover {
-            border-color: var(--petrol);
-            background-color: rgba(15, 51, 59, 0.05);
-        }
-
-        .btn-brass {
-            background-color: var(--brass);
-            color: #FFFFFF;
-            box-shadow: 0 12px 24px -8px rgba(184, 147, 82, 0.48);
-        }
-
-        .btn-brass:hover {
-            background-color: var(--brass-hover);
-            box-shadow: 0 16px 30px -8px rgba(184, 147, 82, 0.58);
-        }
-
-        .btn-outline-light {
-            background-color: transparent;
-            color: var(--bg-linen);
-            border: 1.5px solid rgba(247, 245, 240, 0.35);
-        }
-
-        .btn-outline-light:hover {
-            border-color: var(--brass-light);
-            color: var(--brass-light);
-            background-color: rgba(255, 255, 255, 0.06);
-        }
-
-        .btn-ghost {
-            background-color: rgba(15, 51, 59, 0.06);
-            color: var(--petrol);
-            border: 1px solid transparent;
-        }
-
-        .btn-ghost:hover {
-            background-color: rgba(15, 51, 59, 0.12);
-            border-color: var(--border-hairline);
-        }
-
-        .btn-ghost-light {
-            background-color: rgba(247, 245, 240, 0.09);
-            color: var(--bg-linen);
-            border: 1px solid rgba(247, 245, 240, 0.22);
-        }
-
-        .btn-ghost-light:hover {
-            background-color: rgba(247, 245, 240, 0.16);
-            border-color: var(--brass-light);
-            color: var(--brass-light);
-        }
-
-        .btn-sm {
-            padding: 12px 22px;
-            font-size: 0.7rem;
-            letter-spacing: 0.13em;
-        }
-
-        .btn-full {
-            width: 100%;
-        }
-
-        /* ==========================================================================
-           3. STICKY GLASSMORPHIC HEADER
-           ========================================================================== */
-        .site-header {
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            background-color: rgba(247, 245, 240, 0.86);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border-bottom: 1px solid var(--border-hairline);
-            transition: box-shadow var(--transition), background-color var(--transition);
-        }
-
-        .site-header.scrolled {
-            background-color: rgba(247, 245, 240, 0.95);
-            box-shadow: 0 10px 30px -12px rgba(9, 33, 39, 0.12);
-        }
-
-        .header-inner {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            height: 84px;
-            gap: 20px;
-        }
-
-        .brand-logo {
-            display: flex;
-            align-items: baseline;
-            gap: 12px;
-            flex-shrink: 0;
-        }
-
-        .brand-name {
-            font-family: var(--font-serif);
-            font-size: 1.52rem;
-            font-weight: 700;
-            color: var(--petrol);
-            letter-spacing: -0.02em;
-        }
-
-        .brand-divider {
-            color: var(--brass);
-            font-weight: 400;
-        }
-
-        .brand-tagline {
-            font-size: 0.65rem;
-            font-weight: 700;
-            letter-spacing: 0.21em;
-            text-transform: uppercase;
-            color: var(--muted-slate);
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 28px;
-        }
-
-        .nav-links a {
-            font-size: 0.86rem;
-            font-weight: 600;
-            color: var(--obsidian);
-            position: relative;
-            transition: color var(--transition);
-        }
-
-        .nav-links a::after {
-            content: "";
-            position: absolute;
-            left: 0;
-            bottom: -5px;
-            width: 0;
-            height: 1.5px;
-            background-color: var(--brass);
-            transition: width var(--transition);
-        }
-
-        .nav-links a:hover {
-            color: var(--petrol);
-        }
-
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-
-        .header-actions {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .mobile-toggle {
-            display: none;
-            width: 44px;
-            height: 44px;
-            border-radius: var(--radius-sm);
-            border: 1px solid var(--border-hairline);
-            align-items: center;
-            justify-content: center;
-            color: var(--petrol);
-            background-color: var(--surface-alabaster);
-        }
-
-        .mobile-menu {
-            display: none;
-            background-color: var(--surface-alabaster);
-            border-bottom: 1px solid var(--border-hairline);
-            padding: 22px 28px 30px;
-        }
-
-        .mobile-menu.open {
-            display: block;
-        }
-
-        .mobile-menu-list {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-            margin-bottom: 22px;
-        }
-
-        .mobile-menu-list a {
-            font-size: 1.02rem;
-            font-weight: 600;
-            color: var(--petrol);
-            padding: 4px 0;
-        }
-
-        /* ==========================================================================
-           4. HERO SECTION
-           ========================================================================== */
-        .hero {
-            padding: 84px 0 68px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero::before {
-            content: "";
-            position: absolute;
-            top: -160px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 820px;
-            height: 460px;
-            background: radial-gradient(ellipse at center, rgba(184, 147, 82, 0.11) 0%, rgba(247, 245, 240, 0) 70%);
-            pointer-events: none;
-        }
-
-        .hero-content {
-            max-width: 880px;
-            margin: 0 auto;
-            text-align: center;
-            position: relative;
-            z-index: 2;
-        }
-
-        .hero-signature-eyebrow {
-            font-family: var(--font-script);
-            font-size: clamp(2.05rem, 3.6vw, 2.55rem);
-            font-weight: 700;
-            color: var(--brass);
-            line-height: 1.2;
-            margin-bottom: 18px;
-        }
-
-        .hero-title {
-            font-family: var(--font-serif);
-            font-size: clamp(2.4rem, 5vw, 3.9rem);
-            font-weight: 700;
-            line-height: 1.13;
-            color: var(--petrol);
-            letter-spacing: -0.02em;
-            margin-bottom: 24px;
-        }
-
-        .hero-title em {
-            font-style: italic;
-            color: var(--brass);
-            font-weight: 600;
-        }
-
-        .hero-subtitle {
-            font-size: clamp(1.02rem, 1.45vw, 1.16rem);
-            color: var(--muted-slate);
-            font-weight: 500;
-            max-width: 690px;
-            margin: 0 auto 38px;
-            line-height: 1.75;
-        }
-
-        .hero-cta-group {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: center;
-            gap: 16px;
-        }
-
-        .hero-quote {
-            max-width: 690px;
-            margin: 48px auto 0;
-            padding: 26px 24px 0;
-            border-top: 1px solid var(--border-hairline);
-        }
-
-        .hero-quote p {
-            font-family: var(--font-serif);
-            font-style: italic;
-            font-size: clamp(1.12rem, 1.75vw, 1.32rem);
-            font-weight: 600;
-            color: var(--petrol);
-            line-height: 1.62;
-        }
-
-        .hero-quote footer {
-            margin-top: 12px;
-            font-size: 0.7rem;
-            font-weight: 700;
-            letter-spacing: 0.24em;
-            text-transform: uppercase;
-            color: var(--brass-hover);
-        }
-
-        /* 3-Column Trust Bar */
-        .trust-bar {
-            margin-top: 56px;
-            padding-top: 38px;
-            border-top: 1px solid var(--border-hairline);
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            text-align: center;
-            position: relative;
-            z-index: 2;
-        }
-
-        .trust-item {
-            padding: 8px 24px;
-        }
-
-        .trust-item:not(:last-child) {
-            border-right: 1px solid var(--border-hairline);
-        }
-
-        .trust-item-title {
-            font-family: var(--font-serif);
-            font-size: 1.26rem;
-            font-weight: 700;
-            color: var(--petrol);
-        }
-
-        .trust-item-sub {
-            margin-top: 6px;
-            font-size: 0.68rem;
-            font-weight: 700;
-            letter-spacing: 0.19em;
-            text-transform: uppercase;
-            color: var(--muted-slate);
-        }
-
-        /* ==========================================================================
-           5. YAKLAŞIM / COMPARISON SECTION (#yaklasim)
-           ========================================================================== */
-        .approach-section {
-            background-color: var(--bg-linen-deep);
-            border-top: 1px solid var(--border-hairline);
-            border-bottom: 1px solid var(--border-hairline);
-        }
-
-        .comparison-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 30px;
-            margin-top: 54px;
-        }
-
-        .compare-card {
-            border-radius: var(--radius-lg);
-            padding: 44px 40px;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .compare-card.old {
-            background-color: var(--surface-alabaster);
-            border: 1px solid var(--border-hairline);
-        }
-
-        .compare-card.new {
-            background: linear-gradient(155deg, var(--petrol) 0%, var(--petrol-deep) 100%);
-            color: var(--bg-linen);
-            border: 1px solid rgba(184, 147, 82, 0.42);
-            box-shadow: var(--shadow-elevated);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .compare-card.new::before {
-            content: "";
-            position: absolute;
-            top: -90px;
-            right: -90px;
-            width: 240px;
-            height: 240px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(184, 147, 82, 0.2) 0%, rgba(184, 147, 82, 0) 70%);
-            pointer-events: none;
-        }
-
-        .compare-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding-bottom: 20px;
-            margin-bottom: 24px;
-            border-bottom: 1px solid var(--border-hairline);
-        }
-
-        .compare-card.new .compare-header {
-            border-bottom-color: rgba(247, 245, 240, 0.14);
-        }
-
-        .compare-badge {
-            font-size: 0.7rem;
-            font-weight: 700;
-            letter-spacing: 0.22em;
-            text-transform: uppercase;
-            color: var(--muted-slate);
-        }
-
-        .compare-card.new .compare-badge {
-            color: var(--brass-light);
-        }
-
-        .compare-icon {
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.88rem;
-            font-weight: 700;
-            border: 1px solid var(--border-hairline);
-            color: var(--muted-slate);
-        }
-
-        .compare-card.new .compare-icon {
-            background-color: rgba(184, 147, 82, 0.18);
-            border-color: rgba(184, 147, 82, 0.48);
-            color: var(--brass-light);
-        }
-
-        .compare-card h3 {
-            font-family: var(--font-serif);
-            font-size: 1.7rem;
-            font-weight: 700;
-            margin-bottom: 24px;
-        }
-
-        .compare-card.old h3 {
-            color: var(--obsidian);
-        }
-
-        .compare-card.new h3 {
-            color: var(--bg-linen);
-        }
-
-        .compare-list {
-            display: flex;
-            flex-direction: column;
-            gap: 17px;
-        }
-
-        .compare-list li {
-            display: flex;
-            align-items: flex-start;
-            gap: 13px;
-            font-size: 0.96rem;
-            line-height: 1.58;
-        }
-
-        .compare-card.old .compare-list li {
-            color: var(--muted-slate);
-        }
-
-        .compare-card.new .compare-list li {
-            color: rgba(247, 245, 240, 0.92);
-        }
-
-        .list-mark {
-            font-weight: 700;
-            flex-shrink: 0;
-            margin-top: 2px;
-        }
-
-        .compare-card.old .list-mark {
-            color: #9A5A5A;
-        }
-
-        .compare-card.new .list-mark {
-            color: var(--brass-light);
-        }
-
-        /* ==========================================================================
-           6. HİZMET MODELLERİ (#hizmetler)
-           ========================================================================== */
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 28px;
-            margin-top: 58px;
-            align-items: stretch;
-        }
-
-        .service-card {
-            background-color: var(--surface-white);
-            border: 1px solid var(--border-hairline);
-            border-radius: var(--radius-lg);
-            padding: 40px 34px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
-        }
-
-        .service-card:hover {
-            transform: translateY(-4px);
-            box-shadow: var(--shadow-card);
-            border-color: var(--border-strong);
-        }
-
-        .service-card.featured {
-            background: linear-gradient(160deg, var(--petrol) 0%, var(--petrol-deep) 100%);
-            color: var(--bg-linen);
-            border: 1.5px solid rgba(184, 147, 82, 0.65);
-            box-shadow: var(--shadow-elevated);
-            position: relative;
-            transform: translateY(-10px);
-        }
-
-        .service-card.featured:hover {
-            transform: translateY(-14px);
-        }
-
-        .featured-pill {
-            position: absolute;
-            top: -15px;
-            left: 50%;
-            transform: translateX(-50%);
-            background-color: var(--brass);
-            color: #FFFFFF;
-            font-size: 0.66rem;
-            font-weight: 700;
-            letter-spacing: 0.19em;
-            text-transform: uppercase;
-            padding: 6px 18px;
-            border-radius: var(--radius-pill);
-            white-space: nowrap;
-            box-shadow: 0 8px 18px rgba(184, 147, 82, 0.42);
-        }
-
-        .service-eyebrow {
-            font-size: 0.68rem;
-            font-weight: 700;
-            letter-spacing: 0.22em;
-            text-transform: uppercase;
-            color: var(--brass-hover);
-        }
-
-        .service-card.featured .service-eyebrow {
-            color: var(--brass-light);
-        }
-
-        .service-card h3 {
-            font-family: var(--font-serif);
-            font-size: 1.58rem;
-            font-weight: 700;
-            color: var(--petrol);
-            margin-top: 12px;
-            line-height: 1.24;
-        }
-
-        .service-card.featured h3 {
-            color: var(--bg-linen);
-        }
-
-        .service-desc {
-            font-size: 0.94rem;
-            color: var(--muted-slate);
-            margin-top: 14px;
-            line-height: 1.62;
-        }
-
-        .service-card.featured .service-desc {
-            color: rgba(247, 245, 240, 0.86);
-        }
-
-        .service-divider {
-            height: 1px;
-            background-color: var(--border-hairline);
-            margin: 24px 0;
-        }
-
-        .service-card.featured .service-divider {
-            background-color: rgba(247, 245, 240, 0.15);
-        }
-
-        .service-features {
-            display: flex;
-            flex-direction: column;
-            gap: 13px;
-            margin-bottom: 34px;
-        }
-
-        .service-features li {
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-            font-size: 0.91rem;
-            color: var(--body-ink);
-        }
-
-        .service-card.featured .service-features li {
-            color: rgba(247, 245, 240, 0.92);
-        }
-
-        .service-features .check {
-            color: var(--brass);
-            font-weight: 700;
-            flex-shrink: 0;
-        }
-
-        .service-card.featured .service-features .check {
-            color: var(--brass-light);
-        }
-
-        /* ==========================================================================
-           7. DİJİTAL KÜTÜPHANE (#ekitaplar) — MUSEUM-GRADE SHOWPIECE
-           ========================================================================== */
-        .library-section {
-            background-color: var(--bg-linen-deep);
-            border-top: 1px solid var(--border-hairline);
-            border-bottom: 1px solid var(--border-hairline);
-            position: relative;
-        }
-
-        .library-header {
-            display: flex;
-            align-items: flex-end;
-            justify-content: space-between;
-            gap: 24px;
-            flex-wrap: wrap;
-        }
-
-        .library-delivery-note {
-            display: inline-flex;
-            align-items: center;
-            gap: 9px;
-            margin-top: 16px;
-            padding: 8px 16px;
-            background-color: var(--surface-alabaster);
-            border: 1px solid var(--border-hairline);
-            border-radius: var(--radius-pill);
-            font-size: 0.82rem;
-            font-weight: 600;
-            color: var(--petrol);
-        }
-
-        .library-delivery-dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background-color: var(--brass);
-            flex-shrink: 0;
-        }
-
-        .library-link {
-            font-size: 0.74rem;
-            font-weight: 700;
-            letter-spacing: 0.17em;
-            text-transform: uppercase;
-            color: var(--petrol);
-            border-bottom: 2px solid var(--brass);
-            padding-bottom: 6px;
-            transition: color var(--transition);
-        }
-
-        .library-link:hover {
-            color: var(--brass-hover);
-        }
-
-        /* 3D Book Object & Studio Stage */
-        .book-3d-stage {
-            perspective: 1200px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 14px 8px;
-        }
-
-        .book-3d {
-            position: relative;
-            width: 100%;
-            max-width: 180px;
-            aspect-ratio: 3 / 4.28;
-            transform-style: preserve-3d;
-            transform: rotateY(-6deg) rotateX(1.5deg);
-            transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
-            border-radius: 3px 12px 12px 3px;
-            box-shadow:
-                -8px 16px 30px -8px rgba(9, 33, 39, 0.34),
-                inset 3px 0 6px rgba(255, 255, 255, 0.14);
-            will-change: transform;
-        }
-
-        /* Realistic Page-Block Thickness on Right Edge */
-        .book-3d::before {
-            content: "";
-            position: absolute;
-            top: 4px;
-            bottom: 4px;
-            right: -13px;
-            width: 14px;
-            background: repeating-linear-gradient(
-                to right,
-                #F4F1EA 0px,
-                #F4F1EA 1.5px,
-                #DCD6C8 1.5px,
-                #DCD6C8 3px
-            );
-            transform: rotateY(88deg) translateX(6px);
-            transform-origin: left center;
-            border-radius: 0 3px 3px 0;
-            box-shadow: inset 0 0 6px rgba(15, 51, 59, 0.22);
-        }
-
-        .book-3d-cover {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            border-radius: 3px 12px 12px 3px;
-            overflow: hidden;
-            background-color: var(--petrol-deep);
-            border: 1px solid rgba(184, 147, 82, 0.38);
-        }
-
-        /* Spine Crease Highlight */
-        .book-3d-cover::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            left: 0;
-            width: 14px;
-            background: linear-gradient(
-                to right,
-                rgba(0, 0, 0, 0.38) 0%,
-                rgba(255, 255, 255, 0.16) 42%,
-                rgba(0, 0, 0, 0.12) 65%,
-                rgba(0, 0, 0, 0) 100%
-            );
-            z-index: 2;
-            pointer-events: none;
-        }
-
-        /* Metallic Diagonal Light Sheen */
-        .book-3d-cover::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(
-                118deg,
-                rgba(255, 255, 255, 0) 20%,
-                rgba(255, 255, 255, 0.26) 48%,
-                rgba(215, 186, 131, 0.22) 55%,
-                rgba(255, 255, 255, 0) 80%
-            );
-            transform: translateX(-145%);
-            transition: transform 0.8s var(--ease);
-            pointer-events: none;
-            z-index: 3;
-        }
-
-        .book-3d-cover img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            position: relative;
-            z-index: 1;
-        }
-
-        .book-flagship-card:hover .book-3d,
-        .book-grid-card:hover .book-3d {
-            box-shadow:
-                -16px 28px 46px -10px rgba(9, 33, 39, 0.46),
-                0 0 0 1px rgba(184, 147, 82, 0.32);
-        }
-
-        .book-flagship-card:hover .book-3d-cover::after,
-        .book-grid-card:hover .book-3d-cover::after {
-            transform: translateX(145%);
-        }
-
-        /* Luxury Fallback Covers (Auto-displayed if image file isn't uploaded yet) */
-        .book-fallback {
-            display: none;
-            width: 100%;
-            height: 100%;
-            padding: 20px 16px 18px 22px;
-            flex-direction: column;
-            justify-content: space-between;
-            text-align: left;
-            position: relative;
-            z-index: 1;
-        }
-
-        .book-fallback.show {
-            display: flex;
-        }
-
-        .book-fallback-cat {
-            font-size: 0.56rem;
-            font-weight: 700;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            opacity: 0.92;
-        }
-
-        .book-fallback-title {
-            font-family: var(--font-serif);
-            font-size: 1.04rem;
-            font-weight: 700;
-            line-height: 1.24;
-            border-left: 2px solid var(--brass);
-            padding-left: 10px;
-        }
-
-        .book-fallback-sub {
-            font-size: 0.66rem;
-            margin-top: 6px;
-            opacity: 0.84;
-            padding-left: 12px;
-            line-height: 1.38;
-        }
-
-        .book-fallback-author {
-            font-size: 0.56rem;
-            font-weight: 700;
-            letter-spacing: 0.16em;
-            text-transform: uppercase;
-            opacity: 0.8;
-        }
-
-        .theme-book-1 { background: linear-gradient(155deg, #0D2238 0%, #081523 100%); color: #F7F5F0; }
-        .theme-book-1 .book-fallback-cat { color: #D7BA83; }
-
-        .theme-book-2 { background: linear-gradient(155deg, #0D3A2A 0%, #072118 100%); color: #F7F5F0; }
-        .theme-book-2 .book-fallback-cat { color: #D7BA83; }
-
-        .theme-book-3 { background: linear-gradient(155deg, #F7F5F0 0%, #EAE5D9 100%); color: #0F333B; }
-        .theme-book-3 .book-fallback-cat { color: #9E7B3E; }
-        .theme-book-3 .book-fallback-author { color: #0F333B; }
-
-        .theme-book-4 { background: linear-gradient(155deg, #163E4A 0%, #0C262E 100%); color: #F7F5F0; }
-        .theme-book-4 .book-fallback-cat { color: #D7BA83; }
-
-        .theme-book-5 { background: linear-gradient(155deg, #103224 0%, #081C14 100%); color: #F7F5F0; }
-        .theme-book-5 .book-fallback-cat { color: #D7BA83; }
-
-        /* TOP FULL-WIDTH SIGNATURE BOOK CARD (Book 1) */
-        .book-flagship-card {
-            margin-top: 46px;
-            background: linear-gradient(135deg, var(--petrol) 0%, #0B252C 56%, var(--obsidian) 100%);
-            color: var(--bg-linen);
-            border: 1.5px solid rgba(184, 147, 82, 0.5);
-            border-radius: var(--radius-lg);
-            padding: 48px 52px;
-            display: grid;
-            grid-template-columns: 250px 1fr;
-            gap: 52px;
-            align-items: center;
-            box-shadow: var(--shadow-elevated);
-            position: relative;
-            overflow: hidden;
-            transition: border-color var(--transition);
-        }
-
-        .book-flagship-card::before {
-            content: "";
-            position: absolute;
-            top: -130px;
-            right: -70px;
-            width: 380px;
-            height: 380px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(184, 147, 82, 0.18) 0%, rgba(184, 147, 82, 0) 70%);
-            pointer-events: none;
-        }
-
-        .book-flagship-card:hover {
-            border-color: rgba(215, 186, 131, 0.85);
-        }
-
-        .book-flagship-card .book-3d {
-            max-width: 222px;
-        }
-
-        .flagship-category {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.68rem;
-            font-weight: 700;
-            letter-spacing: 0.22em;
-            text-transform: uppercase;
-            color: var(--brass-light);
-            background-color: rgba(184, 147, 82, 0.15);
-            border: 1px solid rgba(184, 147, 82, 0.38);
-            padding: 6px 15px;
-            border-radius: var(--radius-pill);
-            margin-bottom: 16px;
-        }
-
-        .book-flagship-title {
-            font-family: var(--font-serif);
-            font-size: clamp(1.9rem, 2.9vw, 2.45rem);
-            font-weight: 700;
-            color: var(--bg-linen);
-            line-height: 1.16;
-        }
-
-        .book-flagship-subtitle {
-            font-family: var(--font-serif);
-            font-style: italic;
-            font-size: 1.14rem;
-            color: var(--brass-light);
-            margin-top: 6px;
-        }
-
-        .book-audience-pill {
-            display: inline-block;
-            font-size: 0.74rem;
-            font-weight: 700;
-            padding: 6px 14px;
-            border-radius: var(--radius-pill);
-            margin-top: 16px;
-        }
-
-        .book-flagship-card .book-audience-pill {
-            background-color: rgba(247, 245, 240, 0.1);
-            color: var(--bg-linen);
-            border: 1px solid rgba(247, 245, 240, 0.18);
-        }
-
-        .book-flagship-desc {
-            font-size: 0.99rem;
-            color: rgba(247, 245, 240, 0.88);
-            margin-top: 16px;
-            line-height: 1.72;
-            max-width: 630px;
-        }
-
-        .flagship-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-top: 20px;
-        }
-
-        .flagship-tag {
-            font-size: 0.74rem;
-            font-weight: 600;
-            color: var(--brass-light);
-            background-color: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(184, 147, 82, 0.25);
-            padding: 5px 12px;
-            border-radius: var(--radius-sm);
-        }
-
-        .book-actions {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 12px;
-            margin-top: 28px;
-        }
-
-        /* 2x2 EDITORIAL SHOWCASE GRID (Books 2, 3, 4, 5) */
-        .books-2x2-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 28px;
-            margin-top: 30px;
-        }
-
-        .book-grid-card {
-            background-color: var(--surface-white);
-            border: 1px solid var(--border-hairline);
-            border-radius: var(--radius-lg);
-            overflow: hidden;
-            display: grid;
-            grid-template-columns: 195px 1fr;
-            transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
-        }
-
-        .book-grid-card:hover {
-            transform: translateY(-5px);
-            box-shadow: var(--shadow-card);
-            border-color: var(--border-strong);
-        }
-
-        .book-studio-pane {
-            background: linear-gradient(160deg, var(--bg-linen) 0%, #EAE5D9 100%);
-            border-right: 1px solid var(--border-hairline);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 26px 20px;
-        }
-
-        .book-grid-card .book-3d {
-            max-width: 146px;
-        }
-
-        .book-info-pane {
-            padding: 30px 28px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .book-card-category {
-            font-size: 0.66rem;
-            font-weight: 700;
-            letter-spacing: 0.22em;
-            text-transform: uppercase;
-            color: var(--brass-hover);
-            display: block;
-            margin-bottom: 6px;
-        }
-
-        .book-grid-card h3 {
-            font-family: var(--font-serif);
-            font-size: 1.36rem;
-            font-weight: 700;
-            color: var(--petrol);
-            line-height: 1.24;
-        }
-
-        .book-card-sub {
-            font-family: var(--font-serif);
-            font-style: italic;
-            font-size: 0.91rem;
-            color: var(--brass-hover);
-            margin-top: 4px;
-        }
-
-        .book-grid-card .book-audience-pill {
-            background-color: rgba(15, 51, 59, 0.06);
-            color: var(--petrol);
-            margin-top: 12px;
-        }
-
-        .book-grid-card .book-desc {
-            font-size: 0.9rem;
-            color: var(--muted-slate);
-            margin-top: 12px;
-            line-height: 1.62;
-        }
-
-        .book-grid-card .book-actions {
-            margin-top: 22px;
-            gap: 10px;
-        }
-
-        /* ==========================================================================
-           8. LUXURY TWO-COLUMN BOOK MODAL ("İÇERİĞE GÖZ AT")
-           ========================================================================== */
-        .modal-backdrop {
-            position: fixed;
-            inset: 0;
-            z-index: 2000;
-            background-color: rgba(9, 25, 29, 0.76);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            opacity: 0;
-            visibility: hidden;
-            transition: opacity 0.32s ease, visibility 0.32s ease;
-        }
-
-        .modal-backdrop.open {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        .modal-dialog {
-            background-color: var(--surface-alabaster);
-            border: 1px solid rgba(184, 147, 82, 0.45);
-            border-radius: var(--radius-lg);
-            width: 100%;
-            max-width: 880px;
-            max-height: 92vh;
-            overflow-y: auto;
-            position: relative;
-            box-shadow: 0 36px 72px -16px rgba(0, 0, 0, 0.52);
-            transform: translateY(24px) scale(0.97);
-            transition: transform 0.38s var(--ease);
-            display: grid;
-            grid-template-columns: 310px 1fr;
-        }
-
-        .modal-backdrop.open .modal-dialog {
-            transform: translateY(0) scale(1);
-        }
-
-        .modal-close {
-            position: absolute;
-            top: 18px;
-            right: 18px;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background-color: var(--surface-white);
-            border: 1px solid var(--border-hairline);
-            color: var(--petrol);
-            font-size: 1.35rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: background-color var(--transition), color var(--transition), transform var(--transition);
-            z-index: 10;
-        }
-
-        .modal-close:hover {
-            background-color: var(--petrol);
-            color: var(--bg-linen);
-            transform: rotate(90deg);
-        }
-
-        /* Left Dark Petrol Studio Stage */
-        .modal-studio-col {
-            background: linear-gradient(160deg, var(--petrol) 0%, var(--petrol-deep) 100%);
-            padding: 44px 32px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            overflow: hidden;
-            border-right: 1px solid rgba(184, 147, 82, 0.25);
-        }
-
-        .modal-studio-col::before {
-            content: "";
-            position: absolute;
-            width: 280px;
-            height: 280px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(184, 147, 82, 0.26) 0%, rgba(15, 51, 59, 0) 70%);
-            pointer-events: none;
-        }
-
-        .modal-cover-box {
-            width: 196px;
-            aspect-ratio: 3 / 4.28;
-            border-radius: 4px 12px 12px 4px;
-            overflow: hidden;
-            box-shadow: -12px 24px 44px -10px rgba(0, 0, 0, 0.55);
-            border: 1px solid rgba(215, 186, 131, 0.45);
-            background-color: var(--petrol-deep);
-            position: relative;
-            z-index: 2;
-        }
-
-        .modal-cover-box img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .modal-studio-caption {
-            margin-top: 22px;
-            font-size: 0.66rem;
-            font-weight: 700;
-            letter-spacing: 0.24em;
-            text-transform: uppercase;
-            color: var(--brass-light);
-            position: relative;
-            z-index: 2;
-        }
-
-        /* Right Editorial Content Column */
-        .modal-content-col {
-            padding: 42px 40px 38px;
-        }
-
-        .modal-eyebrow {
-            font-size: 0.68rem;
-            font-weight: 700;
-            letter-spacing: 0.22em;
-            text-transform: uppercase;
-            color: var(--brass-hover);
-        }
-
-        .modal-title {
-            font-family: var(--font-serif);
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: var(--petrol);
-            margin-top: 8px;
-            line-height: 1.2;
-            padding-right: 32px;
-        }
-
-        .modal-subtitle {
-            font-family: var(--font-serif);
-            font-style: italic;
-            font-size: 1.02rem;
-            color: var(--brass-hover);
-            margin-top: 6px;
-        }
-
-        .modal-audience {
-            display: inline-block;
-            margin-top: 14px;
-            font-size: 0.74rem;
-            font-weight: 700;
-            color: var(--petrol);
-            background-color: rgba(15, 51, 59, 0.07);
-            padding: 6px 14px;
-            border-radius: var(--radius-pill);
-        }
-
-        .modal-list-heading {
-            font-size: 0.75rem;
-            font-weight: 700;
-            letter-spacing: 0.16em;
-            text-transform: uppercase;
-            color: var(--petrol);
-            margin-top: 24px;
-            margin-bottom: 13px;
-        }
-
-        .modal-takeaways {
-            display: flex;
-            flex-direction: column;
-            gap: 11px;
-        }
-
-        .modal-takeaways li {
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-            font-size: 0.93rem;
-            color: var(--body-ink);
-            line-height: 1.56;
-        }
-
-        .modal-takeaways li span.check {
-            color: var(--brass);
-            font-weight: 700;
-            flex-shrink: 0;
-        }
-
-        .modal-delivery-box {
-            margin-top: 22px;
-            padding: 15px 18px;
-            background-color: var(--surface-white);
-            border: 1px solid rgba(184, 147, 82, 0.32);
-            border-left: 3.5px solid var(--brass);
-            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-            font-size: 0.85rem;
-            color: var(--muted-slate);
-            line-height: 1.6;
-        }
-
-        .modal-delivery-box strong {
-            color: var(--petrol);
-        }
-
-        .modal-footer-actions {
-            margin-top: 26px;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        /* ==========================================================================
-           9. 4-STEP PROCESS SECTION (#surec)
-           ========================================================================== */
-        .process-section {
-            background: linear-gradient(160deg, var(--petrol) 0%, var(--petrol-deep) 100%);
-            color: var(--bg-linen);
-        }
-
-        .process-section .section-eyebrow {
-            color: var(--brass-light);
-        }
-
-        .process-section .section-title {
-            color: var(--bg-linen);
-        }
-
-        .process-section .section-subtitle {
-            color: rgba(247, 245, 240, 0.82);
-        }
-
-        .process-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 30px;
-            margin-top: 58px;
-        }
-
-        .process-step {
-            border-top: 1px solid rgba(184, 147, 82, 0.45);
-            padding-top: 28px;
-        }
-
-        .process-num {
-            font-family: var(--font-serif);
-            font-size: 2.35rem;
-            font-weight: 700;
-            color: var(--brass-light);
-            line-height: 1;
-        }
-
-        .process-step h3 {
-            font-family: var(--font-serif);
-            font-size: 1.26rem;
-            font-weight: 700;
-            color: var(--bg-linen);
-            margin-top: 18px;
-            margin-bottom: 10px;
-        }
-
-        .process-step p {
-            font-size: 0.93rem;
-            color: rgba(247, 245, 240, 0.82);
-            line-height: 1.64;
-        }
-
-        /* ==========================================================================
-           10. ABOUT SECTION (#hakkimda)
-           ========================================================================== */
-        .about-grid {
-            display: grid;
-            grid-template-columns: 5fr 7fr;
-            gap: 64px;
-            align-items: center;
-        }
-
-        .portrait-frame {
-            position: relative;
-            border-radius: var(--radius-lg);
-            overflow: hidden;
-            background: linear-gradient(155deg, var(--petrol) 0%, var(--petrol-deep) 100%);
-            border: 1px solid rgba(184, 147, 82, 0.32);
-            aspect-ratio: 3 / 4;
-            box-shadow: 0 22px 48px -18px rgba(9, 33, 39, 0.2);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .portrait-frame img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: top center;
-            filter: contrast(0.98) brightness(1.03) saturate(0.96);
-        }
-
-        .portrait-monogram {
-            display: none;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 36px;
-            color: var(--bg-linen);
-        }
-
-        .portrait-monogram.show {
-            display: flex;
-        }
-
-        .portrait-monogram-circle {
-            width: 118px;
-            height: 118px;
-            border-radius: 50%;
-            border: 1.5px solid var(--brass);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: var(--font-serif);
-            font-size: 2.6rem;
-            font-weight: 700;
-            color: var(--brass-light);
-            margin-bottom: 20px;
-            background-color: rgba(184, 147, 82, 0.08);
-        }
-
-        .portrait-scrim {
-            position: absolute;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            padding: 44px 24px 18px;
-            background: linear-gradient(to top, rgba(9, 33, 39, 0.68) 0%, rgba(9, 33, 39, 0.22) 55%, rgba(9, 33, 39, 0) 100%);
-            pointer-events: none;
-            display: flex;
-            align-items: flex-end;
-            justify-content: flex-start;
-        }
-
-        .portrait-signature {
-            font-family: var(--font-serif);
-            font-size: 0.9rem;
-            font-weight: 500;
-            letter-spacing: 0.08em;
-            color: rgba(247, 245, 240, 0.88);
-        }
-
-        .portrait-frame img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center top;
-            filter: contrast(0.98) brightness(1.03) saturate(0.96);
-        }
-
-        .portrait-monogram {
-            display: none;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 36px;
-            color: var(--bg-linen);
-        }
-
-        .portrait-monogram.show {
-            display: flex;
-        }
-
-        .portrait-monogram-circle {
-            width: 118px;
-            height: 118px;
-            border-radius: 50%;
-            border: 1.5px solid var(--brass);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: var(--font-serif);
-            font-size: 2.6rem;
-            font-weight: 700;
-            color: var(--brass-light);
-            margin-bottom: 20px;
-            background-color: rgba(184, 147, 82, 0.08);
-        }
-
-        .portrait-caption {
-            position: absolute;
-            bottom: 20px;
-            left: 20px;
-            right: 20px;
-            background-color: rgba(253, 252, 250, 0.95);
-            backdrop-filter: blur(10px);
-            padding: 16px 22px;
-            border-radius: var(--radius-sm);
-            border: 1px solid rgba(184, 147, 82, 0.32);
-        }
-
-        .portrait-caption-name {
-            font-family: var(--font-serif);
-            font-size: 1.26rem;
-            font-weight: 700;
-            color: var(--petrol);
-        }
-
-        .portrait-caption-sub {
-            font-size: 0.68rem;
-            font-weight: 700;
-            letter-spacing: 0.19em;
-            text-transform: uppercase;
-            color: var(--brass-hover);
-            margin-top: 4px;
-        }
-
-        .about-content p {
-            font-size: 1.02rem;
-            color: var(--muted-slate);
-            margin-top: 18px;
-            line-height: 1.78;
-        }
-
-        .about-content p strong {
-            color: var(--petrol);
-            font-weight: 700;
-        }
-
-        .about-stats-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 16px;
-            margin-top: 34px;
-        }
-
-        .about-stat-card {
-            background-color: var(--surface-white);
-            border: 1px solid var(--border-hairline);
-            border-radius: var(--radius-md);
-            padding: 22px 18px;
-            display: flex;
-            flex-direction: column;
-            transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
-        }
-
-        .about-stat-card:hover {
-            transform: translateY(-3px);
-            box-shadow: var(--shadow-card);
-            border-color: var(--border-strong);
-        }
-
-        .about-stat-card.featured {
-            background-color: var(--surface-alabaster);
-            border-color: rgba(184, 147, 82, 0.45);
-            border-top: 3px solid var(--brass);
-            box-shadow: 0 12px 28px -12px rgba(184, 147, 82, 0.25);
-        }
-
-        .about-stat-number {
-            font-family: var(--font-serif);
-            font-size: 1.68rem;
-            font-weight: 700;
-            color: var(--petrol);
-            line-height: 1.12;
-        }
-
-        .about-stat-card.featured .about-stat-number {
-            color: var(--brass-hover);
-        }
-
-        .about-stat-label {
-            font-size: 0.72rem;
-            font-weight: 700;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            color: var(--petrol);
-            margin-top: 8px;
-        }
-
-        .about-stat-desc {
-            font-size: 0.83rem;
-            color: var(--muted-slate);
-            margin-top: 8px;
-            line-height: 1.52;
-        }
-
-        /* ==========================================================================
-           11. INTERACTIVE FAQ ACCORDION (#sss)
-           ========================================================================== */
-        .faq-section {
-            background-color: var(--bg-linen-deep);
-            border-top: 1px solid var(--border-hairline);
-        }
-
-        .faq-list {
-            max-width: 840px;
-            margin: 50px auto 0;
-            border-top: 1px solid var(--border-hairline);
-        }
-
-        .faq-item {
-            border-bottom: 1px solid var(--border-hairline);
-        }
-
-        .faq-trigger {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
-            padding: 25px 0;
-            text-align: left;
-            color: var(--petrol);
-            font-family: var(--font-serif);
-            font-size: 1.24rem;
-            font-weight: 700;
-            transition: color var(--transition);
-        }
-
-        .faq-trigger:hover {
-            color: var(--brass-hover);
-        }
-
-        .faq-icon {
-            font-family: var(--font-sans);
-            font-size: 1.55rem;
-            font-weight: 400;
-            color: var(--brass);
-            transition: transform var(--transition);
-            flex-shrink: 0;
-        }
-
-        .faq-item.active .faq-icon {
-            transform: rotate(45deg);
-        }
-
-        .faq-answer {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.36s ease;
-        }
-
-        .faq-answer-inner {
-            padding-bottom: 26px;
-            font-size: 0.96rem;
-            color: var(--muted-slate);
-            line-height: 1.72;
-        }
-
-        /* ==========================================================================
-           12. CLOSING CTA BANNER & FOOTER
-           ========================================================================== */
-        .cta-wrapper {
-            padding: 88px 0;
-            background-color: var(--bg-linen);
-        }
-
-        .cta-banner {
-            background: linear-gradient(145deg, var(--petrol) 0%, var(--petrol-deep) 100%);
-            color: var(--bg-linen);
-            border-radius: var(--radius-lg);
-            border: 1.5px solid rgba(184, 147, 82, 0.45);
-            padding: 76px 40px;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-            box-shadow: var(--shadow-elevated);
-        }
-
-        .cta-banner::before {
-            content: "";
-            position: absolute;
-            top: -130px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 660px;
-            height: 340px;
-            background: radial-gradient(circle, rgba(184, 147, 82, 0.24) 0%, rgba(15, 51, 59, 0) 70%);
-            pointer-events: none;
-        }
-
-        .cta-banner-inner {
-            position: relative;
-            z-index: 2;
-            max-width: 740px;
-            margin: 0 auto;
-        }
-
-        .cta-banner h2 {
-            font-family: var(--font-serif);
-            font-size: clamp(2rem, 3.8vw, 2.95rem);
-            font-weight: 700;
-            line-height: 1.18;
-            color: var(--bg-linen);
-            margin-top: 12px;
-        }
-
-        .cta-banner p {
-            font-size: 1.04rem;
-            color: rgba(247, 245, 240, 0.86);
-            margin-top: 18px;
-            margin-bottom: 36px;
-        }
-
-        .site-footer {
-            background-color: var(--petrol-deep);
-            color: rgba(247, 245, 240, 0.82);
-            padding: 48px 0 36px;
-            border-top: 1px solid rgba(247, 245, 240, 0.08);
-        }
-
-        .footer-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 22px;
-            padding-bottom: 28px;
-            border-bottom: 1px solid rgba(247, 245, 240, 0.1);
-        }
-
-        .footer-brand {
-            font-family: var(--font-serif);
-            font-size: 1.26rem;
-            font-weight: 700;
-            color: var(--bg-linen);
-        }
-
-        .footer-tagline {
-            font-size: 0.72rem;
-            letter-spacing: 0.16em;
-            text-transform: uppercase;
-            color: var(--brass-light);
-            margin-top: 4px;
-        }
-
-        .footer-links {
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 26px;
-            font-size: 0.86rem;
-            font-weight: 600;
-        }
-
-        .footer-links a:hover {
-            color: var(--brass-light);
-        }
-
-        .footer-bottom {
-            padding-top: 22px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 14px;
-            font-size: 0.78rem;
-            color: rgba(247, 245, 240, 0.56);
-        }
-
-        /* ==========================================================================
-           13. SCROLL REVEAL (SAFE FALLBACK)
-           ========================================================================== */
-        .reveal {
-            opacity: 1;
-            transform: translateY(0);
-            transition: opacity 0.7s ease, transform 0.7s var(--ease);
-        }
-
-        .js-ready .reveal {
-            opacity: 0;
-            transform: translateY(24px);
-        }
-
-        .js-ready .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* ==========================================================================
-           14. RESPONSIVE BREAKPOINTS
-           ========================================================================== */
-        @media (max-width: 1060px) {
-            .nav-links {
-                display: none;
-            }
-            .mobile-toggle {
-                display: flex;
-            }
-            .services-grid {
-                grid-template-columns: 1fr;
-                max-width: 560px;
-                margin-left: auto;
-                margin-right: auto;
-            }
-            .service-card.featured {
-                transform: none;
-            }
-            .service-card.featured:hover {
-                transform: translateY(-4px);
-            }
-            .book-flagship-card {
-                grid-template-columns: 210px 1fr;
-                padding: 38px;
-                gap: 36px;
-            }
-            .books-2x2-grid {
-                grid-template-columns: 1fr;
-            }
-            .process-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            .about-grid {
-                grid-template-columns: 1fr;
-                gap: 44px;
-            }
-            .portrait-frame {
-                max-width: 440px;
-                margin: 0 auto;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .container {
-                padding: 0 20px;
-            }
-            .section-padding {
-                padding: 72px 0;
-            }
-            .brand-divider,
-            .brand-tagline,
-            .header-cta-desktop {
-                display: none;
-            }
-            .hero {
-                padding: 54px 0 48px;
-            }
-            .trust-bar {
-                grid-template-columns: 1fr;
-                gap: 24px;
-            }
-            .trust-item:not(:last-child) {
-                border-right: none;
-                border-bottom: 1px solid var(--border-hairline);
-                padding-bottom: 24px;
-            }
-            .comparison-grid {
-                grid-template-columns: 1fr;
-            }
-            .compare-card {
-                padding: 34px 24px;
-            }
-            .book-flagship-card {
-                grid-template-columns: 1fr;
-                padding: 34px 24px;
-                gap: 28px;
-            }
-            .book-flagship-card .book-3d {
-                max-width: 192px;
-            }
-            .book-grid-card {
-                grid-template-columns: 1fr;
-            }
-            .book-studio-pane {
-                border-right: none;
-                border-bottom: 1px solid var(--border-hairline);
-                padding: 30px 20px;
-            }
-            .book-grid-card .book-3d {
-                max-width: 170px;
-            }
-            .book-info-pane {
-                padding: 26px 22px;
-            }
-            .modal-dialog {
-                grid-template-columns: 1fr;
-            }
-            .modal-studio-col {
-                padding: 34px 24px 26px;
-                border-right: none;
-                border-bottom: 1px solid rgba(184, 147, 82, 0.25);
-            }
-            .modal-cover-box {
-                width: 160px;
-            }
-            .modal-content-col {
-                padding: 28px 22px 30px;
-            }
-            .process-grid {
-                grid-template-columns: 1fr;
-            }
-            .about-stats-grid {
-                grid-template-columns: 1fr;
-            }
-            .cta-banner {
-                padding: 56px 24px;
-            }
-            .footer-top,
-            .footer-bottom {
-                flex-direction: column;
-                text-align: center;
-                justify-content: center;
-            }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diyetisyen Esra Artan | Kök Sebep Odaklı Fonksiyonel Beslenme</title>
+  <meta name="description" content="Diyetisyen Esra Artan ile insülin direnci, kan tahlili odaklı fonksiyonel beslenme, kişiye özel yol haritası ve dijital dönüşüm rehberleri." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --linen: #F7F5F0;
+      --linen-alt: #EFECE4;
+      --petrol: #0F333B;
+      --petrol-dark: #0A242A;
+      --petrol-light: #16444E;
+      --obsidian: #111417;
+      --muted: #4E565C;
+      --brass: #B89352;
+      --brass-dark: #9A773D;
+      --brass-soft: rgba(184, 147, 82, 0.14);
+      --border: rgba(15, 51, 59, 0.12);
+      --white: #FFFFFF;
+      --shadow-sm: 0 8px 24px rgba(15, 51, 59, 0.06);
+      --shadow-md: 0 18px 44px rgba(15, 51, 59, 0.10);
+      --shadow-lg: 0 28px 64px rgba(10, 36, 42, 0.18);
+      --radius-sm: 12px;
+      --radius-md: 20px;
+      --radius-lg: 28px;
+      --transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--linen);
+      color: var(--obsidian);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 500;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .serif {
+      font-family: 'Playfair Display', Georgia, serif;
+      color: var(--petrol);
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section {
+      padding: 96px 0;
+    }
+
+    .section-alt {
+      background-color: var(--linen-alt);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--brass-dark);
+      margin-bottom: 14px;
+    }
+
+    .section-header {
+      max-width: 680px;
+      margin-bottom: 52px;
+    }
+
+    .section-header.center {
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
+
+    .section-title {
+      font-size: clamp(30px, 4vw, 46px);
+      margin-bottom: 16px;
+      letter-spacing: -0.015em;
+    }
+
+    .section-desc {
+      font-size: 16.5px;
+      color: var(--muted);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 28px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: var(--transition);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background-color: var(--petrol);
+      color: var(--linen);
+      box-shadow: 0 12px 28px rgba(15, 51, 59, 0.22);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--petrol-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(15, 51, 59, 0.28);
+    }
+
+    .btn-brass {
+      background-color: var(--brass);
+      color: var(--white);
+      box-shadow: 0 10px 24px rgba(184, 147, 82, 0.28);
+    }
+
+    .btn-brass:hover {
+      background-color: var(--brass-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--petrol);
+      border-color: rgba(15, 51, 59, 0.25);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--petrol);
+      background-color: rgba(15, 51, 59, 0.04);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline-light {
+      background-color: transparent;
+      color: var(--linen);
+      border-color: rgba(247, 245, 240, 0.35);
+    }
+
+    .btn-outline-light:hover {
+      border-color: var(--brass);
+      color: var(--brass);
+      transform: translateY(-2px);
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(247, 245, 240, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 80px;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-name {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--petrol);
+      letter-spacing: -0.01em;
+    }
+
+    .brand-divider {
+      width: 1px;
+      height: 20px;
+      background-color: var(--brass);
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--obsidian);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--brass-dark);
+    }
+
+    .nav-cta {
+      padding: 12px 22px;
+      font-size: 11.5px;
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      width: 44px;
+      height: 44px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--petrol);
+    }
+
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+      padding: 20px 24px 28px;
+      background: var(--linen);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mobile-menu.open {
+      display: flex;
+    }
+
+    .mobile-menu a {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--petrol);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 84px 0 72px;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero-script {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(28px, 3.6vw, 40px);
+      font-weight: 700;
+      color: var(--brass-dark);
+      margin-bottom: 20px;
+      display: inline-block;
+      line-height: 1.25;
+    }
+
+    .hero-title {
+      font-size: clamp(36px, 5.4vw, 64px);
+      max-width: 900px;
+      margin: 0 auto 24px;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--brass);
+      font-weight: 600;
+    }
+
+    .hero-subtitle {
+      max-width: 680px;
+      margin: 0 auto 38px;
+      font-size: 17.5px;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+
+    .hero-quote {
+      max-width: 680px;
+      margin: 0 auto 56px;
+      padding: 24px 28px;
+      position: relative;
+    }
+
+    .hero-quote p {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(18px, 2.2vw, 22px);
+      color: var(--petrol);
+      line-height: 1.55;
+      margin-bottom: 12px;
+    }
+
+    .hero-quote cite {
+      font-style: normal;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--brass-dark);
+    }
+
+    /* Trust Strip */
+    .trust-strip {
+      border-top: 1px solid var(--border);
+      padding-top: 40px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .trust-item {
+      padding: 0 20px;
+      position: relative;
+    }
+
+    .trust-item:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 15%;
+      height: 70%;
+      width: 1px;
+      background-color: var(--border);
+    }
+
+    .trust-item h3 {
+      font-size: 21px;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .trust-item p {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* Comparison Section */
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+
+    .compare-card {
+      border-radius: var(--radius-md);
+      padding: 40px 36px;
+      border: 1px solid var(--border);
+    }
+
+    .compare-old {
+      background-color: var(--white);
+    }
+
+    .compare-new {
+      background: linear-gradient(150deg, var(--petrol) 0%, var(--petrol-dark) 100%);
+      color: var(--linen);
+      border-color: rgba(184, 147, 82, 0.35);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .compare-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .compare-old .compare-badge {
+      color: var(--muted);
+    }
+
+    .compare-new .compare-badge {
+      color: var(--brass);
+    }
+
+    .compare-card h3 {
+      font-size: 26px;
+      margin-bottom: 24px;
+    }
+
+    .compare-new h3 {
+      color: var(--white);
+    }
+
+    .compare-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .compare-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 15.5px;
+      line-height: 1.6;
+    }
+
+    .compare-old .compare-list li {
+      color: var(--muted);
+    }
+
+    .compare-new .compare-list li {
+      color: rgba(247, 245, 240, 0.92);
+    }
+
+    .icon-x {
+      color: #B45A5A;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .icon-check {
+      color: var(--brass);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Services */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .service-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 40px 32px 34px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .service-card.featured {
+      background: linear-gradient(160deg, var(--petrol) 0%, var(--petrol-dark) 100%);
+      color: var(--linen);
+      border-color: rgba(184, 147, 82, 0.45);
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-8px);
+    }
+
+    .service-card.featured:hover {
+      transform: translateY(-12px);
+    }
+
+    .featured-pill {
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--brass);
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .service-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--brass-dark);
+      margin-bottom: 12px;
+    }
+
+    .service-card.featured .service-tag {
+      color: var(--brass);
+    }
+
+    .service-card h3 {
+      font-size: 25px;
+      margin-bottom: 14px;
+    }
+
+    .service-card.featured h3 {
+      color: var(--white);
+    }
+
+    .service-desc {
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .service-card.featured .service-desc {
+      color: rgba(247, 245, 240, 0.86);
+      border-bottom-color: rgba(247, 245, 240, 0.15);
+    }
+
+    .service-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      margin-bottom: 32px;
+      flex: 1;
+    }
+
+    .service-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14.5px;
+    }
+
+    .service-card:not(.featured) .service-features li {
+      color: var(--obsidian);
+    }
+
+    .service-card .btn {
+      width: 100%;
+    }
+
+    /* Digital Library */
+    .library-top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 44px;
+      flex-wrap: wrap;
+    }
+
+    .library-top .section-header {
+      margin-bottom: 0;
+    }
+
+    .shop-link {
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--petrol);
+      border-bottom: 1.5px solid var(--brass);
+      padding-bottom: 6px;
+      transition: color 0.2s ease;
+    }
+
+    .shop-link:hover {
+      color: var(--brass-dark);
+    }
+
+    .books-layout {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .books-grid-2x2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+
+    .book-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 170px 1fr;
+      gap: 30px;
+      align-items: center;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .book-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(184, 147, 82, 0.45);
+    }
+
+    .book-card.featured-book {
+      background: linear-gradient(135deg, #0F333B 0%, #0A2228 100%);
+      color: var(--linen);
+      grid-template-columns: 220px 1fr;
+      padding: 42px;
+      gap: 44px;
+      border-color: rgba(184, 147, 82, 0.45);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .book-stage {
+      perspective: 1100px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .book-3d {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4.2;
+      border-radius: 6px 12px 12px 6px;
+      transform: rotateY(-12deg) rotateX(3deg);
+      transform-style: preserve-3d;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+      box-shadow:
+        -10px 16px 28px rgba(0, 0, 0, 0.24),
+        4px 0 0 #E5DFD2,
+        6px 2px 0 #CFC7B8;
+      overflow: hidden;
+      background-color: var(--petrol-dark);
+      cursor: pointer;
+    }
+
+    .book-card:hover .book-3d {
+      transform: rotateY(-3deg) rotateX(0deg) translateY(-4px);
+      box-shadow:
+        -6px 22px 36px rgba(0, 0, 0, 0.3),
+        3px 0 0 #E5DFD2,
+        5px 2px 0 #CFC7B8;
+    }
+
+    .book-3d::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        115deg,
+        rgba(255, 255, 255, 0.22) 0%,
+        rgba(255, 255, 255, 0.02) 32%,
+        rgba(0, 0, 0, 0.14) 100%
+      );
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .book-3d::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 12px;
+      background: linear-gradient(90deg, rgba(0, 0, 0, 0.34), rgba(255, 255, 255, 0.14), rgba(0, 0, 0, 0.08));
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .book-cover-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: relative;
+      z-index: 2;
+    }
+
+    .book-fallback {
+      position: absolute;
+      inset: 0;
+      padding: 20px 16px 18px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 1;
+      color: var(--linen);
+    }
+
+    .book-fallback.theme-petrol {
+      background: linear-gradient(155deg, #0F333B, #081D22);
+    }
+
+    .book-fallback.theme-emerald {
+      background: linear-gradient(155deg, #103A2E, #082019);
+    }
+
+    .book-fallback.theme-linen {
+      background: linear-gradient(155deg, #F5F1E8, #E7DFCF);
+      color: var(--petrol);
+    }
+
+    .book-fallback.theme-slate {
+      background: linear-gradient(155deg, #163946, #0C222B);
+    }
+
+    .book-fallback.theme-forest {
+      background: linear-gradient(155deg, #123328, #081A14);
+    }
+
+    .bf-tag {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--brass);
+    }
+
+    .bf-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 18px;
+      line-height: 1.25;
+      border-left: 2px solid var(--brass);
+      padding-left: 10px;
+    }
+
+    .bf-author {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.82;
+    }
+
+    .book-meta-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .book-category {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--brass-dark);
+    }
+
+    .featured-book .book-category {
+      color: var(--brass);
+    }
+
+    .book-pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background-color: var(--linen-alt);
+      color: var(--petrol);
+    }
+
+    .featured-book .book-pill {
+      background-color: rgba(184, 147, 82, 0.18);
+      color: #F3DEC0;
+    }
+
+    .book-info h3 {
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+
+    .featured-book .book-info h3 {
+      font-size: clamp(26px, 3vw, 34px);
+      color: var(--white);
+    }
+
+    .book-info p {
+      font-size: 14.5px;
+      color: var(--muted);
+      margin-bottom: 22px;
+      line-height: 1.65;
+    }
+
+    .featured-book .book-info p {
+      font-size: 15.5px;
+      color: rgba(247, 245, 240, 0.86);
+    }
+
+    .book-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .book-actions .btn {
+      padding: 12px 18px;
+      font-size: 11.5px;
+    }
+
+    /* Book Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 24, 28, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--linen);
+      border-radius: var(--radius-lg);
+      max-width: 860px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      position: relative;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(184, 147, 82, 0.35);
+      animation: modalIn 0.3s ease;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-visual {
+      background: linear-gradient(160deg, var(--petrol) 0%, var(--petrol-dark) 100%);
+      padding: 40px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-visual .book-3d {
+      width: 195px;
+      cursor: default;
+    }
+
+    .modal-body {
+      padding: 38px 36px;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--petrol);
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+      z-index: 5;
+    }
+
+    .modal-close:hover {
+      background: var(--petrol);
+      color: var(--white);
+    }
+
+    .modal-subtitle {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: 16.5px;
+      color: var(--brass-dark);
+      margin: 6px 0 16px;
+    }
+
+    .modal-list-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--petrol);
+      margin: 20px 0 12px;
+    }
+
+    .modal-points {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .modal-points li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14.5px;
+      color: var(--obsidian);
+    }
+
+    .delivery-note {
+      background: var(--white);
+      border-left: 3px solid var(--brass);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+
+    .delivery-note strong {
+      color: var(--petrol);
+    }
+
+    /* Process */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .process-step {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 32px 26px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .process-step:hover {
+      transform: translateY(-4px);
+      border-color: rgba(184, 147, 82, 0.45);
+    }
+
+    .step-num {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--brass);
+      margin-bottom: 14px;
+      line-height: 1;
+    }
+
+    .process-step h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .process-step p {
+      font-size: 14.5px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 390px 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .portrait-card {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: linear-gradient(160deg, var(--petrol) 0%, var(--petrol-dark) 100%);
+      border: 1.5px solid rgba(184, 147, 82, 0.45);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .portrait-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      filter: contrast(1.02) saturate(1.03) brightness(1.02);
+      position: relative;
+      z-index: 2;
+    }
+
+    .portrait-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 1;
+    }
+
+    .monogram {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(184, 147, 82, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 34px;
+      color: var(--brass);
+      margin-bottom: 16px;
+    }
+
+    .portrait-fallback span {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 20px;
+      color: var(--linen);
+    }
+
+    .portrait-signature {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 3;
+      padding: 44px 24px 20px;
+      background: linear-gradient(to top, rgba(10, 36, 42, 0.78) 0%, rgba(10, 36, 42, 0.25) 60%, transparent 100%);
+      display: flex;
+      justify-content: flex-start;
+    }
+
+    .portrait-signature span {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--linen);
+    }
+
+    .about-content h2 {
+      font-size: clamp(32px, 4vw, 44px);
+      margin-bottom: 22px;
+    }
+
+    .about-text {
+      font-size: 16px;
+      color: var(--muted);
+      margin-bottom: 18px;
+      line-height: 1.8;
+    }
+
+    .about-text strong {
+      color: var(--obsidian);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 30px;
+    }
+
+    .stat-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 20px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-value {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--petrol);
+      margin-bottom: 4px;
+    }
+
+    .stat-box:first-child .stat-value {
+      color: var(--brass-dark);
+    }
+
+    .stat-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--petrol);
+      margin-bottom: 8px;
+    }
+
+    .stat-box p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 800px;
+      margin: 0 auto;
+      border-top: 1px solid var(--border);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 24px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      text-align: left;
+      cursor: pointer;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--petrol);
+      transition: color 0.2s ease;
+    }
+
+    .faq-question:hover {
+      color: var(--brass-dark);
+    }
+
+    .faq-icon {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 24px;
+      font-weight: 400;
+      color: var(--brass-dark);
+      transition: transform 0.3s ease;
+      flex-shrink: 0;
+    }
+
+    .faq-item.active .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease;
+    }
+
+    .faq-answer-inner {
+      padding-bottom: 24px;
+      font-size: 15.5px;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    /* CTA Banner */
+    .cta-banner {
+      background: linear-gradient(145deg, var(--petrol) 0%, var(--petrol-dark) 100%);
+      color: var(--linen);
+      padding: 88px 0;
+      text-align: center;
+      border-top: 1px solid rgba(184, 147, 82, 0.28);
+    }
+
+    .cta-banner h2 {
+      color: var(--white);
+      font-size: clamp(30px, 4vw, 46px);
+      max-width: 760px;
+      margin: 0 auto 18px;
+    }
+
+    .cta-banner p {
+      max-width: 620px;
+      margin: 0 auto 36px;
+      color: rgba(247, 245, 240, 0.84);
+      font-size: 16.5px;
+    }
+
+    .cta-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    /* Footer */
+    .footer {
+      background-color: #081E23;
+      color: rgba(247, 245, 240, 0.85);
+      padding: 56px 0 36px;
+      border-top: 1px solid rgba(247, 245, 240, 0.08);
+    }
+
+    .footer-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 32px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid rgba(247, 245, 240, 0.1);
+      flex-wrap: wrap;
+    }
+
+    .footer-brand-name {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+
+    .footer-brand-sub {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--brass);
+      margin-bottom: 14px;
+    }
+
+    .footer-location {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      color: rgba(247, 245, 240, 0.78);
+    }
+
+    .footer-location svg {
+      color: var(--brass);
+      flex-shrink: 0;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+    }
+
+    .footer-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--linen);
+      transition: color 0.2s ease;
+    }
+
+    .footer-link svg {
+      color: var(--brass);
+      flex-shrink: 0;
+    }
+
+    .footer-link:hover {
+      color: var(--brass);
+    }
+
+    .footer-bottom {
+      padding-top: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+      color: rgba(247, 245, 240, 0.62);
+    }
+
+    .designer-credit a {
+      color: var(--linen);
+      font-weight: 600;
+      border-bottom: 1px solid rgba(184, 147, 82, 0.45);
+      padding-bottom: 2px;
+      transition: var(--transition);
+    }
+
+    .designer-credit a:hover {
+      color: var(--brass);
+      border-bottom-color: var(--brass);
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .services-grid,
+      .process-grid,
+      .books-grid-2x2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .about-grid {
+        grid-template-columns: 320px 1fr;
+        gap: 40px;
+      }
+
+      .book-card.featured-book {
+        grid-template-columns: 190px 1fr;
+        padding: 32px;
+        gap: 30px;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .nav-links,
+      .nav-cta-desktop {
+        display: none;
+      }
+
+      .mobile-toggle {
+        display: inline-flex;
+      }
+
+      .comparison-grid,
+      .services-grid,
+      .books-grid-2x2,
+      .process-grid,
+      .about-grid,
+      .trust-strip,
+      .stats-grid,
+      .modal-card {
+        grid-template-columns: 1fr;
+      }
+
+      .trust-item:not(:last-child)::after {
+        display: none;
+      }
+
+      .trust-item {
+        padding: 12px 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .trust-item:last-child {
+        border-bottom: none;
+      }
+
+      .service-card.featured {
+        transform: none;
+      }
+
+      .book-card,
+      .book-card.featured-book {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .book-stage {
+        max-width: 190px;
+        margin: 0 auto;
+      }
+
+      .book-meta-row,
+      .book-actions {
+        justify-content: center;
+      }
+
+      .portrait-card {
+        max-width: 340px;
+        margin: 0 auto;
+      }
+
+      .modal-visual {
+        padding: 32px 24px;
+      }
+
+      .modal-body {
+        padding: 28px 24px;
+      }
+    }
+  </style>
 </head>
 <body>
 
-    <!-- ======================================================================
-         1. STICKY GLASSMORPHIC HEADER
-         ====================================================================== -->
-    <header class="site-header" id="siteHeader">
-        <div class="container header-inner">
-            <a href="#" class="brand-logo" aria-label="Diyetisyen Esra Artan Ana Sayfa">
-                <span class="brand-name">Esra Artan</span>
-                <span class="brand-divider">|</span>
-                <span class="brand-tagline">İnsülin Direnci Diyetisyeni</span>
-            </a>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-name">Esra Artan</span>
+        <span class="brand-divider"></span>
+        <span class="brand-sub">DİYETİSYEN</span>
+      </a>
 
-            <nav class="nav-links" aria-label="Ana Menü">
-                <a href="#yaklasim">Yaklaşım</a>
-                <a href="#hizmetler">Hizmetler</a>
-                <a href="#ekitaplar">E-Kitaplar</a>
-                <a href="#surec">Süreç</a>
-                <a href="#hakkimda">Hakkımda</a>
-                <a href="#sss">SSS</a>
-            </nav>
+      <nav aria-label="Ana Menü">
+        <ul class="nav-links">
+          <li><a href="#yaklasim">Yaklaşım</a></li>
+          <li><a href="#hizmetler">Hizmetler</a></li>
+          <li><a href="#ekitaplar">E-Kitaplar</a></li>
+          <li><a href="#surec">Süreç</a></li>
+          <li><a href="#hakkimda">Hakkımda</a></li>
+          <li><a href="#sss">SSS</a></li>
+        </ul>
+      </nav>
 
-            <div class="header-actions">
-                <a href="https://www.shopier.com/diyetisyenesraartan/54113396"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="btn btn-brass btn-sm header-cta-desktop">
-                    Yol Haritası Al
-                </a>
-                <button class="mobile-toggle" id="mobileToggle" aria-label="Menüyü Aç/Kapat" aria-expanded="false">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                        <line x1="3" y1="7" x2="21" y2="7"></line>
-                        <line x1="3" y1="12" x2="21" y2="12"></line>
-                        <line x1="3" y1="17" x2="21" y2="17"></line>
-                    </svg>
-                </button>
-            </div>
-        </div>
+      <a href="https://www.shopier.com/diyetisyenesraartan/54113396" target="_blank" rel="noopener noreferrer" class="btn btn-brass nav-cta nav-cta-desktop">
+        YOL HARİTASI AL
+      </a>
 
-        <!-- Mobile Drawer -->
-        <div class="mobile-menu" id="mobileMenu">
-            <div class="mobile-menu-list">
-                <a href="#yaklasim" class="mobile-link">Yaklaşım</a>
-                <a href="#hizmetler" class="mobile-link">Hizmetler</a>
-                <a href="#ekitaplar" class="mobile-link">E-Kitaplar</a>
-                <a href="#surec" class="mobile-link">Süreç</a>
-                <a href="#hakkimda" class="mobile-link">Hakkımda</a>
-                <a href="#sss" class="mobile-link">SSS</a>
-            </div>
-            <a href="https://www.shopier.com/diyetisyenesraartan/54113396"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="btn btn-brass btn-full">
-                Yol Haritası Al
-            </a>
-        </div>
-    </header>
-
-    <main>
-        <!-- ==================================================================
-             2. HERO SECTION
-             ================================================================== -->
-        <section class="hero">
-            <div class="container">
-                <div class="hero-content reveal visible">
-                    <p class="hero-signature-eyebrow">Kök Sebep Odaklı Fonksiyonel Beslenme</p>
-
-                    <h1 class="hero-title">
-                        Tahlilleriniz <em style="color:#B89352;font-style:italic">"normal"</em> çıkıyor ama yorgunluğunuz ve kilo direnciniz geçmiyor mu?
-                    </h1>
-
-                    <p class="hero-subtitle">
-                        Sorun iradenizde değil; henüz okunmamış metabolik sinyallerinizde. Kan tahlillerinizi fonksiyonel bir bakış açısıyla analiz ederek, geçici listeler yerine bedeninize özel sürdürülebilir bir yol haritası oluşturuyoruz.
-                    </p>
-
-                    <div class="hero-cta-group">
-                        <a href="https://www.shopier.com/diyetisyenesraartan/54113396"
-                           target="_blank"
-                           rel="noopener noreferrer"
-                           class="btn btn-primary">
-                            Kişiye Özel Yol Haritası
-                        </a>
-                        <a href="https://www.shopier.com/diyetisyenesraartan"
-                           target="_blank"
-                           rel="noopener noreferrer"
-                           class="btn btn-outline btn-full">
-                            Kitapları İncele
-                        </a>
-                    </div>
-
-                    <!-- Service 2 (Featured) -->
-                    <div class="service-card featured">
-                        <span class="featured-pill">En Çok Tercih Edilen</span>
-                        <div>
-                            <span class="service-eyebrow">Tek Seferlik Kapsamlı Plan</span>
-                            <h3>Kişiye Özel Yol Haritası Danışmanlığı</h3>
-                            <p class="service-desc">
-                                Kan tahlillerinizin ve sağlık öykünüzün incelenmesiyle hazırlanan, size özel kök sebep stratejisi. <strong>(Kan tahlili iletimi gerektirir.)</strong>
-                            </p>
-                            <div class="service-divider"></div>
-                            <ul class="service-features">
-                                <li><span class="check">✓</span><span>Detaylı anamnez ve kan tahlili fonksiyonel analizi</span></li>
-                                <li><span class="check">✓</span><span>Bedeninize özel beslenme &amp; öğün mimarisi</span></li>
-                                <li><span class="check">✓</span><span>Uyku, stres ve hücresel hareket önerileri</span></li>
-                                <li><span class="check">✓</span><span>Size özel hazırlanmış kapsamlı dijital yol haritası dosyası</span></li>
-                            </ul>
-                        </div>
-                        <a href="https://www.shopier.com/diyetisyenesraartan/54113396"
-                           target="_blank"
-                           rel="noopener noreferrer"
-                           class="btn btn-brass btn-full">
-                            Yol Haritası Al
-                        </a>
-                    </div>
-
-                    <!-- Service 3 -->
-                    <div class="service-card">
-                        <div>
-                            <span class="service-eyebrow">Sürekli Takip</span>
-                            <h3>Birebir Danışmanlık</h3>
-                            <p class="service-desc">
-                                Düzenli online görüşmeler ve metabolik yanıtınıza göre dinamik güncellenen birebir destek süreci.
-                            </p>
-                            <div class="service-divider"></div>
-                            <ul class="service-features">
-                                <li><span class="check">✓</span><span>Düzenli birebir online değerlendirme görüşmeleri</span></li>
-                                <li><span class="check">✓</span><span>Süreç içi haftalık takip ve plan güncellemeleri</span></li>
-                                <li><span class="check">✓</span><span>Alışkanlık dönüşümü ve sürdürülebilir motivasyon</span></li>
-                            </ul>
-                        </div>
-                        <a href="https://wa.me/905458054854?text=%C4%B0ns%C3%BClin%20Direncimi%20Yenmek%20%C4%B0%C3%A7in%20Bilgi%20Almak%20%C4%B0stiyorum"
-                           target="_blank"
-                           rel="noopener noreferrer"
-                           class="btn btn-outline btn-full">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-                            </svg>
-                            WhatsApp ile Bilgi Al
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================================================================
-             5. DİJİTAL KÜTÜPHANE (#ekitaplar) — THE SHOWPIECE
-             ================================================================== -->
-        <section id="ekitaplar" class="section-padding library-section">
-            <div class="container">
-                <div class="library-header reveal">
-                    <div>
-                        <span class="section-eyebrow">Dijital Kütüphane</span>
-                        <h2 class="section-title">Kendi Hızınızda Dönüşüm Rehberleri</h2>
-                        <div class="library-delivery-note">
-                            <span class="library-delivery-dot"></span>
-                            <span>Tüm rehberler satın alma işleminin hemen ardından Shopier indirme bağlantısıyla doğrudan cihazınıza PDF olarak iner.</span>
-                        </div>
-                    </div>
-                    <a href="https://www.shopier.com/diyetisyenesraartan"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="library-link">
-                        Tüm Shopier Mağazası &rarr;
-                    </a>
-                </div>
-
-                <!-- TOP FEATURED SIGNATURE BOOK CARD (Book 1) -->
-                <article class="book-flagship-card reveal" data-tilt-card>
-                    <div class="book-3d-stage">
-                        <div class="book-3d">
-                            <div class="book-3d-cover">
-                                <img src="kitap1.jpg"
-                                     alt="Kök Sebebin Keşfi - İnsülin Direnci ve 7 Sistemin Dönüşümü"
-                                     onerror="this.style.display='none'; this.nextElementSibling.classList.add('show');">
-                                <div class="book-fallback theme-book-1">
-                                    <span class="book-fallback-cat">Temel Başlangıç Rehberi</span>
-                                    <div>
-                                        <div class="book-fallback-title">Kök Sebebin Keşfi</div>
-                                        <div class="book-fallback-sub">İnsülin Direnci ve 7 Sistemin Dönüşümü</div>
-                                    </div>
-                                    <span class="book-fallback-author">Diyetisyen Esra Artan</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div>
-                        <span class="flagship-category">Temel Başlangıç Rehberi</span>
-                        <h3 class="book-flagship-title">Kök Sebebin Keşfi</h3>
-                        <p class="book-flagship-subtitle">İnsülin Direnci ve 7 Sistemin Dönüşümü</p>
-                        <span class="book-audience-pill">Bütüncül başlangıç arayanlar için</span>
-                        <p class="book-flagship-desc">
-                            İnsülin direncini yalnızca kan şekeri olarak değil; hormon, sindirim, enflamasyon, detoks ve enerji metabolizması ekseninde 7 sistem üzerinden ele alan kapsamlı başlangıç rehberi.
-                        </p>
-                        <div class="flagship-tags">
-                            <span class="flagship-tag">7 Biyolojik Sistem Haritası</span>
-                            <span class="flagship-tag">Hormon &amp; Enflamasyon Ekseni</span>
-                            <span class="flagship-tag">Anında Cihaza PDF İndirme</span>
-                        </div>
-                        <div class="book-actions">
-                            <a href="https://www.shopier.com/diyetisyenesraartan/48929989"
-                               target="_blank"
-                               rel="noopener noreferrer"
-                               class="btn btn-brass btn-sm">
-                                Shopier'de İncele &rarr;
-                            </a>
-                            <button type="button" class="btn btn-ghost-light btn-sm open-book-modal" data-book="0">
-                                İçeriğe Göz At
-                            </button>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- 2x2 EDITORIAL SHOWCASE GRID (Books 2, 3, 4, 5) -->
-                <div class="books-2x2-grid">
-                    <!-- Book 2 -->
-                    <article class="book-grid-card reveal" data-tilt-card>
-                        <div class="book-studio-pane">
-                            <div class="book-3d-stage">
-                                <div class="book-3d">
-                                    <div class="book-3d-cover">
-                                        <img src="kitap2.jpg"
-                                             alt="Glisemik İndeks: Akıllı Tabak Rehberi"
-                                             onerror="this.style.display='none'; this.nextElementSibling.classList.add('show');">
-                                        <div class="book-fallback theme-book-2">
-                                            <span class="book-fallback-cat">Öğün Mimarisi</span>
-                                            <div>
-                                                <div class="book-fallback-title">Glisemik İndeks</div>
-                                                <div class="book-fallback-sub">Akıllı Tabak Rehberi</div>
-                                            </div>
-                                            <span class="book-fallback-author">Diyetisyen Esra Artan</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="book-info-pane">
-                            <div>
-                                <span class="book-card-category">Öğün Mimarisi</span>
-                                <h3>Glisemik İndeks: Akıllı Tabak Rehberi</h3>
-                                <p class="book-card-sub">İnsülin Direncini Kırma ve Akıllı Tabak Rehberi</p>
-                                <span class="book-audience-pill">Kalori saymaktan yorulanlar için</span>
-                                <p class="book-desc">
-                                    Çatalınızın ucundaki her lokmayı bir kalori değil, hücrelerinize gönderdiğiniz biyolojik bir bilgi olarak kurgulamanızı sağlayan pratik Akıllı Tabak sistemi.
-                                </p>
-                            </div>
-                            <div class="book-actions">
-                                <a href="https://www.shopier.com/diyetisyenesraartan/52007700"
-                                   target="_blank"
-                                   rel="noopener noreferrer"
-                                   class="btn btn-primary btn-sm">
-                                    Shopier'de İncele
-                                </a>
-                                <button type="button" class="btn btn-ghost btn-sm open-book-modal" data-book="1">
-                                    İçeriğe Göz At
-                                </button>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Book 3 -->
-                    <article class="book-grid-card reveal" data-tilt-card>
-                        <div class="book-studio-pane">
-                            <div class="book-3d-stage">
-                                <div class="book-3d">
-                                    <div class="book-3d-cover">
-                                        <img src="kitap3.png"
-                                             alt="Bedeninizin Sinyallerini Okuma Rehberi"
-                                             onerror="this.style.display='none'; this.nextElementSibling.classList.add('show');">
-                                        <div class="book-fallback theme-book-3">
-                                            <span class="book-fallback-cat">Semptom Analizi</span>
-                                            <div>
-                                                <div class="book-fallback-title">Bedeninizin Sinyallerini Okuma</div>
-                                                <div class="book-fallback-sub">Acaba İnsülin Direnciniz mi Var?</div>
-                                            </div>
-                                            <span class="book-fallback-author">Diyetisyen Esra Artan</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="book-info-pane">
-                            <div>
-                                <span class="book-card-category">Semptom Analizi</span>
-                                <h3>Bedeninizin Sinyallerini Okuma Rehberi</h3>
-                                <p class="book-card-sub">Acaba İnsülin Direnciniz mi Var?</p>
-                                <span class="book-audience-pill">Semptomlarını anlamlandırmak isteyenler için</span>
-                                <p class="book-desc">
-                                    Yemek sonrası uyku, geçmeyen karın çevresi yağlanması, zihin sisi ve ani açlık krizleri gibi bedeninizin verdiği sessiz metabolik sinyalleri okuma kılavuzu.
-                                </p>
-                            </div>
-                            <div class="book-actions">
-                                <a href="https://www.shopier.com/diyetisyenesraartan/52264960"
-                                   target="_blank"
-                                   rel="noopener noreferrer"
-                                   class="btn btn-primary btn-sm">
-                                    Shopier'de İncele
-                                </a>
-                                <button type="button" class="btn btn-ghost btn-sm open-book-modal" data-book="2">
-                                    İçeriğe Göz At
-                                </button>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Book 4 -->
-                    <article class="book-grid-card reveal" data-tilt-card>
-                        <div class="book-studio-pane">
-                            <div class="book-3d-stage">
-                                <div class="book-3d">
-                                    <div class="book-3d-cover">
-                                        <img src="kitap4.png"
-                                             alt="Tahlillerin Ötesini Görmek"
-                                             onerror="this.style.display='none'; this.nextElementSibling.classList.add('show');">
-                                        <div class="book-fallback theme-book-4">
-                                            <span class="book-fallback-cat">Tahlil Okuma</span>
-                                            <div>
-                                                <div class="book-fallback-title">Tahlillerin Ötesini Görmek</div>
-                                                <div class="book-fallback-sub">İnsülin Direncinin Sessiz Ayak Sesleri</div>
-                                            </div>
-                                            <span class="book-fallback-author">Diyetisyen Esra Artan</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="book-info-pane">
-                            <div>
-                                <span class="book-card-category">Tahlil Okuma</span>
-                                <h3>Tahlillerin Ötesini Görmek</h3>
-                                <p class="book-card-sub">İnsülin Direncinin Sessiz Ayak Sesleri</p>
-                                <span class="book-audience-pill">Tahlilleri 'normal' çıkanlar için</span>
-                                <p class="book-desc">
-                                    Standart laboratuvar referans aralıklarında 'normal' görünen değerlerin fonksiyonel tıp penceresinden ne anlattığını anlamanıza yardımcı olan kılavuz.
-                                </p>
-                            </div>
-                            <div class="book-actions">
-                                <a href="https://www.shopier.com/diyetisyenesraartan/52294971"
-                                   target="_blank"
-                                   rel="noopener noreferrer"
-                                   class="btn btn-primary btn-sm">
-                                    Shopier'de İncele
-                                </a>
-                                <button type="button" class="btn btn-ghost btn-sm open-book-modal" data-book="3">
-                                    İçeriğe Göz At
-                                </button>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Book 5 -->
-                    <article class="book-grid-card reveal" data-tilt-card>
-                        <div class="book-studio-pane">
-                            <div class="book-3d-stage">
-                                <div class="book-3d">
-                                    <div class="book-3d-cover">
-                                        <img src="kitap5.png"
-                                             alt="Hücresel Hareket Protokolü"
-                                             onerror="this.style.display='none'; this.nextElementSibling.classList.add('show');">
-                                        <div class="book-fallback theme-book-5">
-                                            <span class="book-fallback-cat">Hareket Protokolü</span>
-                                            <div>
-                                                <div class="book-fallback-title">Hücresel Hareket Protokolü</div>
-                                                <div class="book-fallback-sub">Kas Dokusunun Glikoz Kapasitesi</div>
-                                            </div>
-                                            <span class="book-fallback-author">Diyetisyen Esra Artan</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="book-info-pane">
-                            <div>
-                                <span class="book-card-category">Hareket Protokolü</span>
-                                <h3>Hücresel Hareket Protokolü</h3>
-                                <p class="book-card-sub">Kas Dokusunun Glikoz Kapasitesini Artıran Hareket Rehberi</p>
-                                <span class="book-audience-pill">Ağır spor yapmadan sonuç almak isteyenler için</span>
-                                <p class="book-desc">
-                                    Kendinizi koşu bantlarında yormadan, kas dokunuzun insülinden bağımsız glikoz kullanımını (GLUT4) aktive eden iki sütunlu bilimsel hareket protokolü.
-                                </p>
-                            </div>
-                            <div class="book-actions">
-                                <a href="https://www.shopier.com/diyetisyenesraartan/52684356"
-                                   target="_blank"
-                                   rel="noopener noreferrer"
-                                   class="btn btn-primary btn-sm">
-                                    Shopier'de İncele
-                                </a>
-                                <button type="button" class="btn btn-ghost btn-sm open-book-modal" data-book="4">
-                                    İçeriğe Göz At
-                                </button>
-                            </div>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================================================================
-             6. 4 ADIMLI SÜREÇ (#surec)
-             ================================================================== -->
-        <section id="surec" class="section-padding process-section">
-            <div class="container">
-                <div class="reveal">
-                    <span class="section-eyebrow">Nasıl İlerliyoruz?</span>
-                    <h2 class="section-title">Kişiye Özel Yol Haritası Süreci</h2>
-                    <p class="section-subtitle">
-                        Siparişinizden kişisel yol haritanızın teslimine kadar her adım şeffaf, planlı ve tamamen bilimsel veriler ışığında ilerler.
-                    </p>
-                </div>
-
-                <div class="process-grid reveal">
-                    <div class="process-step">
-                        <div class="process-num">01</div>
-                        <h3>Satın Alma &amp; Anamnez</h3>
-                        <p>Shopier üzerinden kaydınız tamamlandıktan sonra sağlık öykünüzü ve günlük rutininizi detaylandıran anamnez formu size iletilir.</p>
-                    </div>
-                    <div class="process-step">
-                        <div class="process-num">02</div>
-                        <h3>Kan Tahlili İletimi</h3>
-                        <p>Son dönemde yaptırmış olduğunuz güncel kan tahlili sonuçlarınız güvenli kanaldan değerlendirmeye alınır.</p>
-                    </div>
-                    <div class="process-step">
-                        <div class="process-num">03</div>
-                        <h3>Fonksiyonel Analiz</h3>
-                        <p>Semptomlarınız, anamnez bilgileriniz ve kan tahlili değerleriniz kök sebep bakış açısıyla bütüncül olarak incelenir.</p>
-                    </div>
-                    <div class="process-step">
-                        <div class="process-num">04</div>
-                        <h3>Kişisel Yol Haritası Teslimi</h3>
-                        <p>Hayatınıza kolayca adapte edebileceğiniz kişiye özel beslenme, öğün mimarisi ve yaşam tarzı dosyanız tarafınıza teslim edilir.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================================================================
-             7. HAKKIMDA (#hakkimda)
-             ================================================================== -->
-        <section id="hakkimda" class="section-padding">
-            <div class="container">
-                <div class="about-grid reveal">
-                    <div class="portrait-frame">
-                        <!-- Portre fotoğrafı için GitHub'a 'esra-artan.jpg' dosyasını yükleyebilirsiniz -->
-                        <img src="esra-artan.jpg"
-                             alt="Diyetisyen Esra Artan"
-                             onerror="this.style.display='none'; this.nextElementSibling.classList.add('show');">
-                        <div class="portrait-monogram">
-                            <div class="portrait-monogram-circle">EA</div>
-                        </div>
-                        <div class="portrait-scrim">
-                            <span class="portrait-signature">Dyt. Esra Artan</span>
-                        </div>
-                    </div>
-
-                    <div class="about-content">
-                        <span class="section-eyebrow">Hakkımda</span>
-                        <h2 class="section-title">Rakamların Ötesinde, Bedeninizin Hikâyesine Odaklanıyorum</h2>
-                        <p>
-                            Hacettepe Üniversitesi Beslenme ve Diyetetik Bölümü’nden 2022 yılında mezun oldum. Bugüne kadar <strong>1.000’den fazla danışanla</strong> yürüttüğüm süreçlerde, standart kalori kısıtlamalarının ve herkese aynı verilen listelerin insülin direnci yaşayan bireylerde neden kalıcı sonuç vermediğini yakından gördüm.
-                        </p>
-                        <p>
-                            Çalışmalarımı tamamen <strong>kök sebep odaklı fonksiyonel beslenme</strong> yaklaşımıyla sürdürüyorum. Amacım size yalnızca geçici bir diyet listesi vermek değil; kan tahlillerinizin arkasındaki metabolik sinyalleri doğru okuyarak tatlı krizlerinden, kronik yorgunluktan ve kilo direncinden kalıcı olarak özgürleşmenizi sağlayacak sürdürülebilir bir sistem kurmak.
-                        </p>
-
-                        <div class="about-stats-grid">
-                            <div class="about-stat-card featured">
-                                <span class="about-stat-number">+1.000</span>
-                                <span class="about-stat-label">Danışan Deneyimi</span>
-                                <span class="about-stat-desc">İnsülin direnci ve metabolik dönüşüm süreçlerinde kanıtlanmış klinik deneyim.</span>
-                            </div>
-                            <div class="about-stat-card">
-                                <span class="about-stat-number">Hacettepe '22</span>
-                                <span class="about-stat-label">Akademik Temel</span>
-                                <span class="about-stat-desc">Hacettepe Üniversitesi Beslenme ve Diyetetik Bölümü mezunu.</span>
-                            </div>
-                            <div class="about-stat-card">
-                                <span class="about-stat-number">Kök Sebep</span>
-                                <span class="about-stat-label">Tahlil Odaklı Sistem</span>
-                                <span class="about-stat-desc">Geçici listeler değil, kan değerlerinize özel sürdürülebilir strateji.</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================================================================
-             8. SIKÇA SORULAN SORULAR (#sss)
-             ================================================================== -->
-        <section id="sss" class="section-padding faq-section">
-            <div class="container">
-                <div class="text-center reveal">
-                    <span class="section-eyebrow">Sıkça Sorulan Sorular</span>
-                    <h2 class="section-title">Aklınızdaki Soruları Yanıtlayalım</h2>
-                </div>
-
-                <div class="faq-list reveal">
-                    <div class="faq-item">
-                        <button class="faq-trigger" aria-expanded="false">
-                            <span>E-kitapları satın aldıktan sonra nasıl ulaşırım?</span>
-                            <span class="faq-icon">+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <div class="faq-answer-inner">
-                                Satın alma işleminizi tamamladığınız anda Shopier ekranında size özel anında indirme bağlantısı açılır. E-posta beklemenize gerek kalmadan PDF dosyasını doğrudan telefon, tablet veya bilgisayarınıza indirip hemen okumaya başlayabilirsiniz.
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="faq-item">
-                        <button class="faq-trigger" aria-expanded="false">
-                            <span>Shopier üzerinden ödeme yapmak güvenli mi?</span>
-                            <span class="faq-icon">+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <div class="faq-answer-inner">
-                                Evet, kesinlikle güvenlidir. Tüm dijital rehber ve danışmanlık ödemeleriniz, Türkiye'nin en yaygın ve güvenilir lisanslı ödeme altyapılarından biri olan Shopier güvencesiyle gerçekleşir. Ödeme adımında bankacılık düzeyinde 256-bit SSL şifreleme ve 3D Secure (telefonunuza bankanızdan gelen tek kullanımlık SMS onay kodu) koruması kullanılır. Kart bilgileriniz hiçbir aşamada tarafımızca görülmez ve sistemde saklanmaz; işleminiz doğrudan bankanızın güvenlik katmanı üzerinden onaylanır. Ödeme tamamlandığı anda sipariş kaydınız ve dijital teslimat bağlantınız sistem tarafından güvence altına alınır.
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="faq-item">
-                        <button class="faq-trigger" aria-expanded="false">
-                            <span>Kişiye Özel Yol Haritası için kan tahlili şart mı?</span>
-                            <span class="faq-icon">+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <div class="faq-answer-inner">
-                                Kök sebep odaklı bir değerlendirmenin sağlıklı yapılabilmesi için son 3-6 ay içinde yapılmış güncel kan tahlilleri büyük önem taşır. Elinizde güncel tahlil yoksa, anamnez formunuz incelendikten sonra hangi parametrelerin görülmesinin faydalı olacağı konusunda size bilgi verilir.
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="faq-item">
-                        <button class="faq-trigger" aria-expanded="false">
-                            <span>Birebir danışmanlık ile Yol Haritası arasındaki fark nedir?</span>
-                            <span class="faq-icon">+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <div class="faq-answer-inner">
-                                Kişiye Özel Yol Haritası, kan tahlilleriniz ve anamnez formunuz ışığında hazırlanan tek seferlik kapsamlı bir strateji ve uygulama dosyasıdır. Birebir Danışmanlık ise düzenli online görüşmeler, haftalık takip ve metabolik yanıtınıza göre dinamik güncellemeler içeren sürekli destek sürecidir.
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="faq-item">
-                        <button class="faq-trigger" aria-expanded="false">
-                            <span>Yurt dışından satın alma ve danışmanlık mümkün mü?</span>
-                            <span class="faq-icon">+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <div class="faq-answer-inner">
-                                Evet. Shopier altyapısı uluslararası kartlarla güvenli ödemeyi desteklemektedir. Dijital kitaplar anında cihazınıza iner; Kişiye Özel Yol Haritası ve Birebir Danışmanlık süreçlerimiz ise tamamen online olarak dünyanın her yerinden yürütülmektedir.
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================================================================
-             9. CLOSING CTA BANNER
-             ================================================================== -->
-        <section class="cta-wrapper">
-            <div class="container">
-                <div class="cta-banner reveal">
-                    <div class="cta-banner-inner">
-                        <span class="section-eyebrow" style="color: var(--brass-light);">İlk Adımı Atın</span>
-                        <h2>Bedeninizin sinyallerini ertelemeyi bırakın, kök sebebi birlikte çözelim.</h2>
-                        <p>
-                            Kişiye Özel Yol Haritası ile kan tahlillerinize dayalı net bir stratejiye sahip olun veya birebir danışmanlık detayları için doğrudan iletişime geçin.
-                        </p>
-                        <div class="hero-cta-group">
-                            <a href="https://www.shopier.com/diyetisyenesraartan/54113396"
-                               target="_blank"
-                               rel="noopener noreferrer"
-                               class="btn btn-brass">
-                                Kişiye Özel Yol Haritası
-                            </a>
-                            <a href="https://wa.me/905458054854?text=%C4%B0ns%C3%BClin%20Direncimi%20Yenmek%20%C4%B0%C3%A7in%20Bilgi%20Almak%20%C4%B0stiyorum"
-                               target="_blank"
-                               rel="noopener noreferrer"
-                               class="btn btn-outline-light">
-                                WhatsApp ile Bilgi Al
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- ======================================================================
-         10. FOOTER
-         ====================================================================== -->
-    <footer class="site-footer">
-        <div class="container">
-            <div class="footer-top">
-                <div>
-                    <div class="footer-brand">Esra Artan</div>
-                    <div class="footer-tagline">İnsülin Direnci Diyetisyeni</div>
-                </div>
-
-                <div class="footer-links">
-                    <a href="https://www.instagram.com/insulindirencidiyetisyeni_/" target="_blank" rel="noopener noreferrer">
-                        Instagram (@insulindirencidiyetisyeni_)
-                    </a>
-                    <a href="https://www.shopier.com/diyetisyenesraartan" target="_blank" rel="noopener noreferrer">
-                        Shopier Mağazası
-                    </a>
-                    <a href="https://wa.me/905458054854?text=%C4%B0ns%C3%BClin%20Direncimi%20Yenmek%20%C4%B0%C3%A7in%20Bilgi%20Almak%20%C4%B0stiyorum" target="_blank" rel="noopener noreferrer">
-                        WhatsApp İletişim
-                    </a>
-                </div>
-            </div>
-
-            <div class="footer-bottom">
-                <span>&copy; 2026 Diyetisyen Esra Artan. Tüm hakları saklıdır.</span>
-                <span>Bu sitede yer alan içerikler bilgilendirme amaçlıdır; tıbbi tanı veya tedavi yerine geçmez.</span>
-            </div>
-        </div>
-    </footer>
-
-    <!-- ======================================================================
-         11. LUXURY TWO-COLUMN BOOK MODAL ("İÇERİĞE GÖZ AT")
-         ====================================================================== -->
-    <div class="modal-backdrop" id="bookModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
-        <div class="modal-dialog">
-            <button type="button" class="modal-close" id="modalClose" aria-label="Pencereyi Kapat">&times;</button>
-
-            <!-- Left Dark Petrol Studio Stage -->
-            <div class="modal-studio-col">
-                <div class="modal-cover-box" id="modalCoverBox"></div>
-                <span class="modal-studio-caption">PDF Eğitim Rehberi</span>
-            </div>
-
-            <!-- Right Editorial Details -->
-            <div class="modal-content-col">
-                <span class="modal-eyebrow" id="modalCategory"></span>
-                <h3 class="modal-title" id="modalTitle"></h3>
-                <p class="modal-subtitle" id="modalSubtitle"></p>
-                <span class="modal-audience" id="modalAudience"></span>
-
-                <div class="modal-list-heading">Bu Rehberde Neler Öğreneceksiniz?</div>
-                <ul class="modal-takeaways" id="modalTakeaways"></ul>
-
-                <div class="modal-delivery-box">
-                    <strong>Anında Cihaza İndirme:</strong> Satın alma işleminiz tamamlandığında Shopier tarafından size özel indirme bağlantısı anında sunulur; PDF rehberinizi e-posta beklemeden doğrudan telefon, tablet veya bilgisayarınıza indirebilirsiniz.
-                </div>
-
-                <div class="modal-footer-actions">
-                    <a href="#" id="modalShopierLink" target="_blank" rel="noopener noreferrer" class="btn btn-brass btn-sm">
-                        Shopier'de İncele &amp; Satın Al &rarr;
-                    </a>
-                    <button type="button" class="btn btn-outline btn-sm" id="modalCancelBtn">
-                        Kapat
-                    </button>
-                </div>
-            </div>
-        </div>
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Menüyü Aç">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="7" x2="21" y2="7"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="17" x2="21" y2="17"></line>
+        </svg>
+      </button>
     </div>
 
-    <!-- ======================================================================
-         12. VANILLA JAVASCRIPT INTERACTIONS
-         ====================================================================== -->
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            /* 1. Sticky Header Scroll Shadow */
-            const header = document.getElementById('siteHeader');
-            window.addEventListener('scroll', function () {
-                if (window.scrollY > 14) {
-                    header.classList.add('scrolled');
-                } else {
-                    header.classList.remove('scrolled');
-                }
-            }, { passive: true });
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#yaklasim">Yaklaşım</a>
+      <a href="#hizmetler">Hizmetler</a>
+      <a href="#ekitaplar">E-Kitaplar</a>
+      <a href="#surec">Süreç</a>
+      <a href="#hakkimda">Hakkımda</a>
+      <a href="#sss">SSS</a>
+      <a href="https://www.shopier.com/diyetisyenesraartan/54113396" target="_blank" rel="noopener noreferrer" class="btn btn-brass">
+        YOL HARİTASI AL
+      </a>
+    </div>
+  </header>
 
-            /* 2. Mobile Navigation Drawer */
-            const mobileToggle = document.getElementById('mobileToggle');
-            const mobileMenu = document.getElementById('mobileMenu');
-            const mobileLinks = document.querySelectorAll('.mobile-link');
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-script">Kök Sebep Odaklı Fonksiyonel Beslenme</div>
 
-            if (mobileToggle && mobileMenu) {
-                mobileToggle.addEventListener('click', function () {
-                    const isOpen = mobileMenu.classList.toggle('open');
-                    mobileToggle.setAttribute('aria-expanded', String(isOpen));
-                });
+      <h1 class="hero-title">
+        Tahlilleriniz <em>"normal"</em> çıkıyor ama yorgunluğunuz ve kilo direnciniz geçmiyor mu?
+      </h1>
 
-                mobileLinks.forEach(function (link) {
-                    link.addEventListener('click', function () {
-                        mobileMenu.classList.remove('open');
-                        mobileToggle.setAttribute('aria-expanded', 'false');
-                    });
-                });
-            }
+      <p class="hero-subtitle">
+        Sorun iradenizde değil; henüz okunmamış metabolik sinyallerinizde. Kan tahlillerinizi fonksiyonel bir bakış açısıyla analiz ederek, geçici listeler yerine bedeninize özel sürdürülebilir bir yol haritası oluşturuyoruz.
+      </p>
 
-            /* 3. Subtle 3D Mouse-Tilt on Book Cards (Desktop Only) */
-            if (window.matchMedia('(pointer: fine)').matches) {
-                const tiltCards = document.querySelectorAll('[data-tilt-card]');
-                tiltCards.forEach(function (card) {
-                    const book = card.querySelector('.book-3d');
-                    if (!book) return;
+      <div class="hero-actions">
+        <a href="https://www.shopier.com/diyetisyenesraartan/54113396" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          KİŞİYE ÖZEL YOL HARİTASI
+        </a>
+        <a href="https://www.shopier.com/diyetisyenesraartan" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+          DİJİTAL KİTAPLARI İNCELE
+        </a>
+      </div>
 
-                    card.addEventListener('mousemove', function (e) {
-                        const rect = card.getBoundingClientRect();
-                        const x = (e.clientX - rect.left) / rect.width - 0.5;
-                        const y = (e.clientY - rect.top) / rect.height - 0.5;
-                        const rotateY = -10 + x * 10;
-                        const rotateX = 2 - y * 8;
-                        book.style.transform = 'rotateY(' + rotateY.toFixed(2) + 'deg) rotateX(' + rotateX.toFixed(2) + 'deg) translateY(-7px)';
-                    });
+      <blockquote class="hero-quote">
+        <p>“Bedeniniz size karşı savaşmıyor; sadece duyulmak istiyor. Doğru sinyalleri okuduğunuzda, iyileşme bir mücadele değil doğal bir sonuçtur.”</p>
+        <cite>— DİYETİSYEN ESRA ARTAN</cite>
+      </blockquote>
 
-                    card.addEventListener('mouseleave', function () {
-                        book.style.transform = 'rotateY(-6deg) rotateX(1.5deg)';
-                    });
-                });
-            }
+      <div class="trust-strip">
+        <div class="trust-item">
+          <h3>Hacettepe Üniversitesi 2022</h3>
+          <p>Beslenme ve Diyetetik Mezunu</p>
+        </div>
+        <div class="trust-item">
+          <h3>Kök Sebep Yaklaşımı</h3>
+          <p>Semptom Değil Mekanizma Odaklı</p>
+        </div>
+        <div class="trust-item">
+          <h3>Kan Tahlili Odaklı Analiz</h3>
+          <p>Kişiselleştirilmiş Strateji</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-            /* 4. Luxury Book Preview Modal Data & Logic */
-            const booksData = [
-                {
-                    category: 'TEMEL BAŞLANGIÇ REHBERİ',
-                    title: 'Kök Sebebin Keşfi',
-                    subtitle: 'İnsülin Direnci ve 7 Sistemin Dönüşümü',
-                    image: 'kitap1.jpg',
-                    theme: 'theme-book-1',
-                    audience: 'Bütüncül başlangıç arayanlar için',
-                    link: 'https://www.shopier.com/diyetisyenesraartan/48929989',
-                    takeaways: [
-                        'İnsülin direncini tetikleyen 7 temel biyolojik sistemin haritası',
-                        'Hormon, sindirim ve enflamasyon döngüsünü kırmanın bilimsel temelleri',
-                        'Detoks kapasitesi ve hücresel enerji metabolizmasını destekleme adımları',
-                        'Günlük yaşamda hemen uygulanabilir kök sebep kontrol listeleri'
-                    ]
-                },
-                {
-                    category: 'ÖĞÜN MİMARİSİ',
-                    title: 'Glisemik İndeks: Akıllı Tabak Rehberi',
-                    subtitle: 'İnsülin Direncini Kırma ve Akıllı Tabak Rehberi',
-                    image: 'kitap2.jpg',
-                    theme: 'theme-book-2',
-                    audience: 'Kalori saymaktan yorulanlar için',
-                    link: 'https://www.shopier.com/diyetisyenesraartan/52007700',
-                    takeaways: [
-                        'Glisemik indeks ve glisemik yükün günlük hayatta pratik kullanımı',
-                        'Kan şekeri dalgalanmalarını önleyen Akıllı Tabak mimarisi',
-                        'Evde ve dışarıda sürdürülebilir öğün birleştirme stratejileri',
-                        'Tatlı krizlerini ve yemek sonrası uyku basmasını yönetme rehberi'
-                    ]
-                },
-                {
-                    category: 'SEMPTOM ANALİZİ',
-                    title: 'Bedeninizin Sinyallerini Okuma Rehberi',
-                    subtitle: 'Acaba İnsülin Direnciniz mi Var?',
-                    image: 'kitap3.png',
-                    theme: 'theme-book-3',
-                    audience: 'Semptomlarını anlamlandırmak isteyenler için',
-                    link: 'https://www.shopier.com/diyetisyenesraartan/52264960',
-                    takeaways: [
-                        'İnsülin direncinin günlük hayattaki gizli ve erken belirtileri',
-                        'Kendi metabolik profilinizi değerlendirmeniz için farkındalık ölçekleri',
-                        'Enerji düşüşü, tatlı isteği ve ödemin arkasındaki fizyolojik nedenler',
-                        'Doğru aksiyonu almak için adım adım başlangıç planı'
-                    ]
-                },
-                {
-                    category: 'TAHLİL OKUMA',
-                    title: 'Tahlillerin Ötesini Görmek',
-                    subtitle: 'İnsülin Direncinin Sessiz Ayak Sesleri',
-                    image: 'kitap4.png',
-                    theme: 'theme-book-4',
-                    audience: "Tahlilleri 'normal' çıkanlar için",
-                    link: 'https://www.shopier.com/diyetisyenesraartan/52294971',
-                    takeaways: [
-                        'Açlık insülini, HOMA-IR, HbA1c ve trigliserid/HDL oranlarının anlamı',
-                        'Standart referans aralığı ile optimal fonksiyonel aralık arasındaki fark',
-                        'Karaciğer enzimleri, inflamasyon ve vitamin belirteçlerinin insülinle ilişkisi',
-                        'Kontrol öncesi hangi tahlillerin değerlendirilmesi gerektiğine dair rehberlik'
-                    ]
-                },
-                {
-                    category: 'HAREKET PROTOKOLÜ',
-                    title: 'Hücresel Hareket Protokolü',
-                    subtitle: 'Kas Dokusunun Glikoz Kapasitesini Artıran Hareket Rehberi',
-                    image: 'kitap5.png',
-                    theme: 'theme-book-5',
-                    audience: 'Ağır spor yapmadan sonuç almak isteyenler için',
-                    link: 'https://www.shopier.com/diyetisyenesraartan/52684356',
-                    takeaways: [
-                        '1. Sütun: Gün içi metabolik aktivasyon, Soleus motoru ve Altın 15 Dakika yürüyüşü',
-                        'Masa başı izometrik molalar ve 60 saniyelik pratik hareket protokolleri',
-                        "2. Sütun: 'Glikoz Süngeri' inşası için evde direnç bandı ve dumbbell güç serisi",
-                        'Klinik pilates, vagal nefes ve 7 günlük uygulanabilir eylem planı'
-                    ]
-                }
-            ];
+  <!-- Comparison -->
+  <section id="yaklasim" class="section section-alt">
+    <div class="container reveal">
+      <div class="section-header center">
+        <span class="eyebrow">Bakış Açısı Farkı</span>
+        <h2 class="section-title">Neden Klasik Diyetler Çalışmıyor?</h2>
+        <p class="section-desc">
+          Aynı kaloriyi kısıtlayıp her seferinde başa dönmenin sebebi disiplinsizlik değil; insülin direnci ve hücresel yorgunluğu göz ardı eden standart yaklaşımlardır.
+        </p>
+      </div>
 
-            const modal = document.getElementById('bookModal');
-            const modalClose = document.getElementById('modalClose');
-            const modalCancelBtn = document.getElementById('modalCancelBtn');
-            const modalCoverBox = document.getElementById('modalCoverBox');
-            const modalCategory = document.getElementById('modalCategory');
-            const modalTitle = document.getElementById('modalTitle');
-            const modalSubtitle = document.getElementById('modalSubtitle');
-            const modalAudience = document.getElementById('modalAudience');
-            const modalTakeaways = document.getElementById('modalTakeaways');
-            const modalShopierLink = document.getElementById('modalShopierLink');
+      <div class="comparison-grid">
+        <div class="compare-card compare-old">
+          <div class="compare-badge">Eski Paradigma</div>
+          <h3>Geleneksel Kalori Döngüsü</h3>
+          <ul class="compare-list">
+            <li><span class="icon-x">✕</span> Herkese aynı verilen, yaşam tarzından kopuk kopyala-yapıştır listeler</li>
+            <li><span class="icon-x">✕</span> Sadece tartıdaki rakama odaklanıp yorgunluk ve tatlı krizlerini yok saymak</li>
+            <li><span class="icon-x">✕</span> Kan tahlillerini dar laboratuvar aralıklarıyla geçiştirip kök sebebi atlamak</li>
+            <li><span class="icon-x">✕</span> Sürdürülemeyen yasaklar nedeniyle birkaç hafta sonra eski döngüye dönüş</li>
+          </ul>
+        </div>
 
-            function openBookModal(index) {
-                const book = booksData[index];
-                if (!book) return;
+        <div class="compare-card compare-new">
+          <div class="compare-badge">Yeni Standart</div>
+          <h3>Fonksiyonel Kök Sebep Yaklaşımı</h3>
+          <ul class="compare-list">
+            <li><span class="icon-check">✓</span> Kan tahlilleri ve sağlık öyküsüne göre bütüncül metabolik değerlendirme</li>
+            <li><span class="icon-check">✓</span> İnsülin duyarlılığını artıran, kan şekerini gün boyu dengede tutan öğün mimarisi</li>
+            <li><span class="icon-check">✓</span> Uyku, stres, sindirim ve hücresel hareketi birlikte ele alan sistem yaklaşımı</li>
+            <li><span class="icon-check">✓</span> Geçici diyet değil; kendi bedeninizin dilini öğrenerek kurulan kalıcı denge</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
 
-                modalCategory.textContent = book.category;
-                modalTitle.textContent = book.title;
-                modalSubtitle.textContent = book.subtitle;
-                modalAudience.textContent = book.audience;
-                modalShopierLink.href = book.link;
+  <!-- Services -->
+  <section id="hizmetler" class="section">
+    <div class="container reveal">
+      <div class="section-header">
+        <span class="eyebrow">Hizmet Modelleri</span>
+        <h2 class="section-title">İhtiyacınıza En Uygun Adımı Seçin</h2>
+        <p class="section-desc">
+          İster kendi hızınızda dijital rehberlerimizle başlayın, ister kan tahlilleriniz ışığında size özel bir stratejiyle ilerleyin.
+        </p>
+      </div>
 
-                modalCoverBox.innerHTML =
-                    '<img src="' + book.image + '" alt="' + book.title + '" onerror="this.style.display=\'none\'; this.nextElementSibling.classList.add(\'show\');">' +
-                    '<div class="book-fallback ' + book.theme + '">' +
-                        '<span class="book-fallback-cat">' + book.category + '</span>' +
-                        '<div>' +
-                            '<div class="book-fallback-title">' + book.title + '</div>' +
-                            '<div class="book-fallback-sub">' + book.subtitle + '</div>' +
-                        '</div>' +
-                        '<span class="book-fallback-author">Diyetisyen Esra Artan</span>' +
-                    '</div>';
+      <div class="services-grid">
+        <div class="service-card">
+          <span class="service-tag">Kendi Hızında</span>
+          <h3>Dijital Kitaplar</h3>
+          <p class="service-desc">
+            Kendi kendine uygulanabilir, bilimsel temelli ve adım adım yol gösteren e-kitap seçkisi.
+          </p>
+          <ul class="service-features">
+            <li><span class="icon-check">✓</span> Sipariş sonrası Shopier'den anında cihaza PDF indirme</li>
+            <li><span class="icon-check">✓</span> İnsülin direnci & kan şekeri dengesi rehberleri</li>
+            <li><span class="icon-check">✓</span> Günlük hayata kolayca uyarlanabilir pratik sistemler</li>
+          </ul>
+          <a href="https://www.shopier.com/diyetisyenesraartan" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+            KİTAPLARI İNCELE
+          </a>
+        </div>
 
-                modalTakeaways.innerHTML = '';
-                book.takeaways.forEach(function (item) {
-                    const li = document.createElement('li');
-                    li.innerHTML = '<span class="check">✓</span><span>' + item + '</span>';
-                    modalTakeaways.appendChild(li);
-                });
+        <div class="service-card featured">
+          <span class="featured-pill">En Çok Tercih Edilen</span>
+          <span class="service-tag">Tek Seferlik Kapsamlı Plan</span>
+          <h3>Kişiye Özel Yol Haritası Danışmanlığı</h3>
+          <p class="service-desc">
+            Kan tahlillerinizin ve sağlık öykünüzün incelenmesiyle hazırlanan, size özel kök sebep stratejisi. <strong>(Kan tahlili iletimi gerektirir.)</strong>
+          </p>
+          <ul class="service-features">
+            <li><span class="icon-check">✓</span> Detaylı anamnez ve kan tahlili fonksiyonel analizi</li>
+            <li><span class="icon-check">✓</span> Bedeninize özel beslenme & öğün mimarisi</li>
+            <li><span class="icon-check">✓</span> Uyku, stres ve hücresel hareket önerileri</li>
+            <li><span class="icon-check">✓</span> Size özel hazırlanmış kapsamlı dijital yol haritası dosyası</li>
+          </ul>
+          <a href="https://www.shopier.com/diyetisyenesraartan/54113396" target="_blank" rel="noopener noreferrer" class="btn btn-brass">
+            YOL HARİTASI AL
+          </a>
+        </div>
 
-                modal.classList.add('open');
-                modal.setAttribute('aria-hidden', 'false');
-                document.body.classList.add('modal-open');
-            }
+        <div class="service-card">
+          <span class="service-tag">Sürekli Takip</span>
+          <h3>Birebir Danışmanlık</h3>
+          <p class="service-desc">
+            Düzenli online görüşmeler ve metabolik yanıtınıza göre dinamik güncellenen birebir destek süreci.
+          </p>
+          <ul class="service-features">
+            <li><span class="icon-check">✓</span> Düzenli birebir online değerlendirme görüşmeleri</li>
+            <li><span class="icon-check">✓</span> Süreç içi haftalık takip ve plan güncellemeleri</li>
+            <li><span class="icon-check">✓</span> Alışkanlık dönüşümü ve sürdürülebilir motivasyon</li>
+          </ul>
+          <a href="https://wa.me/905458054854?text=%C4%B0ns%C3%BClin%20Direncimi%20Yenmek%20%C4%B0%C3%A7in%20Bilgi%20Almak%20%C4%B0stiyorum" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+            WHATSAPP İLE BİLGİ AL
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-            function closeBookModal() {
-                modal.classList.remove('open');
-                modal.setAttribute('aria-hidden', 'true');
-                document.body.classList.remove('modal-open');
-            }
+  <!-- Digital Library -->
+  <section id="ekitaplar" class="section section-alt">
+    <div class="container reveal">
+      <div class="library-top">
+        <div class="section-header">
+          <span class="eyebrow">Dijital Kütüphane</span>
+          <h2 class="section-title">Kendi Hızınızda Dönüşüm Rehberleri</h2>
+        </div>
+        <a href="https://www.shopier.com/diyetisyenesraartan" target="_blank" rel="noopener noreferrer" class="shop-link">
+          TÜM SHOPİER MAĞAZASI →
+        </a>
+      </div>
 
-            document.querySelectorAll('.open-book-modal').forEach(function (btn) {
-                btn.addEventListener('click', function () {
-                    const idx = parseInt(btn.getAttribute('data-book'), 10);
-                    openBookModal(idx);
-                });
-            });
+      <div class="books-layout">
+        <!-- Featured Book 1 -->
+        <article class="book-card featured-book">
+          <div class="book-stage">
+            <div class="book-3d" onclick="openBookModal('kok-sebep')">
+              <img src="kitap1.jpg" alt="Kök Sebebin Keşfi Kapak" class="book-cover-img" onerror="this.style.display='none'" />
+              <div class="book-fallback theme-petrol">
+                <span class="bf-tag">Temel Başlangıç Rehberi</span>
+                <div class="bf-title">Kök Sebebin Keşfi</div>
+                <span class="bf-author">Diyetisyen Esra Artan</span>
+              </div>
+            </div>
+          </div>
 
-            modalClose.addEventListener('click', closeBookModal);
-            modalCancelBtn.addEventListener('click', closeBookModal);
-            modal.addEventListener('click', function (e) {
-                if (e.target === modal) {
-                    closeBookModal();
-                }
-            });
-            document.addEventListener('keydown', function (e) {
-                if (e.key === 'Escape' && modal.classList.contains('open')) {
-                    closeBookModal();
-                }
-            });
+          <div class="book-info">
+            <div class="book-meta-row">
+              <span class="book-category">Temel Başlangıç Rehberi</span>
+              <span class="book-pill">Kimler İçin? Bedenini ve 7 sistemi bütüncül tanımak isteyenler</span>
+            </div>
+            <h3>Kök Sebebin Keşfi: İnsülin Direnci ve 7 Sistemin Dönüşümü</h3>
+            <p>
+              İnsülin direncini yalnızca kan şekeri üzerinden değil; hormon, sindirim, enflamasyon, enerji metabolizması ve detoks sistemleriyle birlikte ele alan kapsamlı başlangıç rehberi.
+            </p>
+            <div class="book-actions">
+              <a href="https://www.shopier.com/diyetisyenesraartan/48929989" target="_blank" rel="noopener noreferrer" class="btn btn-brass">
+                SHOPİER'DE İNCELE
+              </a>
+              <button type="button" class="btn btn-outline-light" onclick="openBookModal('kok-sebep')">
+                İÇERİĞE GÖZ AT
+              </button>
+            </div>
+          </div>
+        </article>
 
-            /* 5. Smooth FAQ Accordion */
-            const faqItems = document.querySelectorAll('.faq-item');
-            faqItems.forEach(function (item) {
-                const trigger = item.querySelector('.faq-trigger');
-                const answer = item.querySelector('.faq-answer');
+        <!-- 2x2 Books Grid -->
+        <div class="books-grid-2x2">
+          <!-- Book 2 -->
+          <article class="book-card">
+            <div class="book-stage">
+              <div class="book-3d" onclick="openBookModal('glisemik-indeks')">
+                <img src="kitap2.jpg" alt="Glisemik İndeks: Akıllı Tabak Rehberi Kapak" class="book-cover-img" onerror="this.style.display='none'" />
+                <div class="book-fallback theme-emerald">
+                  <span class="bf-tag">Öğün Mimarisi</span>
+                  <div class="bf-title">Glisemik İndeks &amp; Akıllı Tabak</div>
+                  <span class="bf-author">Diyetisyen Esra Artan</span>
+                </div>
+              </div>
+            </div>
 
-                trigger.addEventListener('click', function () {
-                    const isActive = item.classList.contains('active');
+            <div class="book-info">
+              <div class="book-meta-row">
+                <span class="book-category">Öğün Mimarisi</span>
+              </div>
+              <h3>Glisemik İndeks: Akıllı Tabak Rehberi</h3>
+              <p>
+                Kalori saymadan, evde veya dışarıda kan şekerinizi saatlerce dengede tutan pratik ve sürdürülebilir öğün birleştirme sistemi.
+              </p>
+              <div class="book-actions">
+                <a href="https://www.shopier.com/diyetisyenesraartan/52007700" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                  SHOPİER'DE İNCELE
+                </a>
+                <button type="button" class="btn btn-outline" onclick="openBookModal('glisemik-indeks')">
+                  İÇERİĞE GÖZ AT
+                </button>
+              </div>
+            </div>
+          </article>
 
-                    faqItems.forEach(function (other) {
-                        other.classList.remove('active');
-                        other.querySelector('.faq-trigger').setAttribute('aria-expanded', 'false');
-                        other.querySelector('.faq-answer').style.maxHeight = null;
-                    });
+          <!-- Book 3 -->
+          <article class="book-card">
+            <div class="book-stage">
+              <div class="book-3d" onclick="openBookModal('sinyaller')">
+                <img src="kitap3.png" alt="Bedeninizin Sinyallerini Okuma Rehberi Kapak" class="book-cover-img" onerror="this.style.display='none'" />
+                <div class="book-fallback theme-linen">
+                  <span class="bf-tag">Öz Değerlendirme</span>
+                  <div class="bf-title">Acaba İnsülin Direnciniz mi Var?</div>
+                  <span class="bf-author">Diyetisyen Esra Artan</span>
+                </div>
+              </div>
+            </div>
 
-                    if (!isActive) {
-                        item.classList.add('active');
-                        trigger.setAttribute('aria-expanded', 'true');
-                        answer.style.maxHeight = answer.scrollHeight + 'px';
-                    }
-                });
-            });
+            <div class="book-info">
+              <div class="book-meta-row">
+                <span class="book-category">Öz Değerlendirme</span>
+              </div>
+              <h3>Bedeninizin Sinyallerini Okuma Rehberi</h3>
+              <p>
+                Yemek sonrası uyku bastırması, tatlı krizleri ve geçmeyen yorgunluk gibi sessiz belirtileri doğru okuyarak ilk farkındalık adımını atın.
+              </p>
+              <div class="book-actions">
+                <a href="https://www.shopier.com/diyetisyenesraartan/52264960" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                  SHOPİER'DE İNCELE
+                </a>
+                <button type="button" class="btn btn-outline" onclick="openBookModal('sinyaller')">
+                  İÇERİĞE GÖZ AT
+                </button>
+              </div>
+            </div>
+          </article>
 
-            /* 6. Scroll Reveal Observer with Safe Fallback */
-            if ('IntersectionObserver' in window) {
-                document.body.classList.add('js-ready');
-                const revealElements = document.querySelectorAll('.reveal');
+          <!-- Book 4 -->
+          <article class="book-card">
+            <div class="book-stage">
+              <div class="book-3d" onclick="openBookModal('tahliller')">
+                <img src="kitap4.png" alt="Tahlillerin Ötesini Görmek Kapak" class="book-cover-img" onerror="this.style.display='none'" />
+                <div class="book-fallback theme-slate">
+                  <span class="bf-tag">Fonksiyonel Analiz</span>
+                  <div class="bf-title">Tahlillerin Ötesini Görmek</div>
+                  <span class="bf-author">Diyetisyen Esra Artan</span>
+                </div>
+              </div>
+            </div>
 
-                const observer = new IntersectionObserver(function (entries) {
-                    entries.forEach(function (entry) {
-                        if (entry.isIntersecting) {
-                            entry.target.classList.add('visible');
-                            observer.unobserve(entry.target);
-                        }
-                    });
-                }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+            <div class="book-info">
+              <div class="book-meta-row">
+                <span class="book-category">Fonksiyonel Analiz</span>
+              </div>
+              <h3>Tahlillerin Ötesini Görmek</h3>
+              <p>
+                Standart referans aralıklarının ötesinde, insülin direncinin sessiz ayak seslerini gösteren biyokimyasal göstergeleri anlaşılır bir dille keşfedin.
+              </p>
+              <div class="book-actions">
+                <a href="https://www.shopier.com/diyetisyenesraartan/52294971" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                  SHOPİER'DE İNCELE
+                </a>
+                <button type="button" class="btn btn-outline" onclick="openBookModal('tahliller')">
+                  İÇERİĞE GÖZ AT
+                </button>
+              </div>
+            </div>
+          </article>
 
-                revealElements.forEach(function (el) {
-                    observer.observe(el);
-                });
+          <!-- Book 5 -->
+          <article class="book-card">
+            <div class="book-stage">
+              <div class="book-3d" onclick="openBookModal('hareket')">
+                <img src="kitap5.png" alt="Hücresel Hareket Protokolü Kapak" class="book-cover-img" onerror="this.style.display='none'" />
+                <div class="book-fallback theme-forest">
+                  <span class="bf-tag">Metabolik Aktivasyon</span>
+                  <div class="bf-title">Hücresel Hareket Protokolü</div>
+                  <span class="bf-author">Diyetisyen Esra Artan</span>
+                </div>
+              </div>
+            </div>
 
-                setTimeout(function () {
-                    revealElements.forEach(function (el) {
-                        el.classList.add('visible');
-                    });
-                }, 1500);
-            }
+            <div class="book-info">
+              <div class="book-meta-row">
+                <span class="book-category">Metabolik Aktivasyon</span>
+              </div>
+              <h3>Hücresel Hareket Protokolü</h3>
+              <p>
+                Saatlerce ağır spor yapmadan, doğru zamanlanmış günlük hareketler ve kas rezervi stratejileriyle insülin duyarlılığınızı artırın.
+              </p>
+              <div class="book-actions">
+                <a href="https://www.shopier.com/diyetisyenesraartan/52684356" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                  SHOPİER'DE İNCELE
+                </a>
+                <button type="button" class="btn btn-outline" onclick="openBookModal('hareket')">
+                  İÇERİĞE GÖZ AT
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section id="surec" class="section">
+    <div class="container reveal">
+      <div class="section-header center">
+        <span class="eyebrow">Çalışma Sistemi</span>
+        <h2 class="section-title">Süreç Nasıl İlerliyor?</h2>
+        <p class="section-desc">
+          Karmaşadan uzak, şeffaf ve tamamen veriye dayalı 4 adımda metabolik dönüşümünüzü planlıyoruz.
+        </p>
+      </div>
+
+      <div class="process-grid">
+        <div class="process-step">
+          <div class="step-num">01</div>
+          <h3>Model Seçimi</h3>
+          <p>İhtiyacınıza göre Kişiye Özel Yol Haritası, Birebir Danışmanlık veya Dijital Rehberlerden size uygun olanı seçin.</p>
+        </div>
+        <div class="process-step">
+          <div class="step-num">02</div>
+          <h3>Anamnez &amp; Tahlil</h3>
+          <p>Detaylı sağlık öyküsü formunu doldurun ve son 3–6 aya ait kan tahlillerinizi güvenle iletin.</p>
+        </div>
+        <div class="process-step">
+          <div class="step-num">03</div>
+          <h3>Fonksiyonel Analiz</h3>
+          <p>Tahlil değerleriniz, semptomlarınız ve yaşam ritminiz kök sebep perspektifiyle bütüncül olarak değerlendirilir.</p>
+        </div>
+        <div class="process-step">
+          <div class="step-num">04</div>
+          <h3>Strateji Teslimi</h3>
+          <p>Bedeninize özel hazırlanmış beslenme mimarisi, günlük rutinler ve uygulanabilir yol haritanız teslim edilir.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="hakkimda" class="section section-alt">
+    <div class="container reveal">
+      <div class="about-grid">
+        <div class="portrait-card">
+          <img src="esra-artan.jpg" alt="Diyetisyen Esra Artan" class="portrait-img" onerror="this.style.display='none'" />
+          <div class="portrait-fallback">
+            <div class="monogram">EA</div>
+            <span>Diyetisyen Esra Artan</span>
+          </div>
+          <div class="portrait-signature">
+            <span>Dyt. Esra Artan</span>
+          </div>
+        </div>
+
+        <div class="about-content">
+          <span class="eyebrow">Hakkımda</span>
+          <h2>Rakamların Ötesinde, Bedeninizin Hikâyesine Odaklanıyorum</h2>
+          <p class="about-text">
+            Hacettepe Üniversitesi Beslenme ve Diyetetik Bölümü'nden 2022 yılında mezun oldum. Bugüne kadar <strong>1.000'den fazla danışanla</strong> yürüttüğüm süreçlerde, standart kalori kısıtlamalarının ve herkese aynı verilen listelerin insülin direnci yaşayan bireylerde neden kalıcı sonuç vermediğini yakından gördüm.
+          </p>
+          <p class="about-text">
+            Çalışmalarımı tamamen <strong>kök sebep odaklı fonksiyonel beslenme</strong> yaklaşımıyla sürdürüyorum. Amacım size yalnızca geçici bir diyet listesi vermek değil; kan tahlillerinizin arkasındaki metabolik sinyalleri doğru okuyarak tatlı krizlerinden, kronik yorgunluktan ve kilo direncinden kalıcı olarak özgürleşmenizi sağlayacak sürdürülebilir bir sistem kurmak.
+          </p>
+
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="stat-value">+1.000</div>
+              <div class="stat-label">Danışan Deneyimi</div>
+              <p>İnsülin direnci ve metabolik dönüşüm süreçlerinde kanıtlanmış klinik deneyim.</p>
+            </div>
+            <div class="stat-box">
+              <div class="stat-value">Hacettepe '22</div>
+              <div class="stat-label">Akademik Temel</div>
+              <p>Hacettepe Üniversitesi Beslenme ve Diyetetik Bölümü mezunu.</p>
+            </div>
+            <div class="stat-box">
+              <div class="stat-value">Kök Sebep</div>
+              <div class="stat-label">Tahlil Odaklı Sistem</div>
+              <p>Geçici listeler değil, kan değerlerinize özel sürdürülebilir strateji.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="sss" class="section">
+    <div class="container reveal">
+      <div class="section-header center">
+        <span class="eyebrow">Sıkça Sorulan Sorular</span>
+        <h2 class="section-title">Aklınızdaki Soruları Yanıtlayalım</h2>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question" type="button">
+            <span>E-kitapları satın aldıktan sonra nasıl ulaşırım?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Shopier üzerinden ödemenizi tamamladığınız anda sistem ekranınızda doğrudan indirme bağlantısı açılır. E-kitabınızı tek tıkla PDF formatında telefonunuza, tabletinize veya bilgisayarınıza hemen indirip okumaya başlayabilirsiniz.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" type="button">
+            <span>Shopier üzerinden ödeme yapmak güvenli mi?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Evet, tamamen güvenlidir. Shopier; Türkiye'de yüz binlerce kullanıcı tarafından aktif olarak kullanılan, 256-bit SSL şifreleme ve BDDK lisanslı ödeme altyapısıyla çalışan güvenilir bir platformdur. Tüm kredi ve banka kartı işlemleriniz bankanızın <strong>3D Secure</strong> güvenlik onayıyla gerçekleşir; kart bilgileriniz hiçbir şekilde bizimle veya üçüncü taraflarla paylaşılmaz.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" type="button">
+            <span>Kişiye Özel Yol Haritası için kan tahlili şart mı?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Evet. Kişiye Özel Yol Haritası Danışmanlığı, genel geçer bir liste değil tamamen biyokimyasal verilerinize dayanan bir strateji olduğu için son 3–6 ay içinde yapılmış güncel kan tahlillerinizin iletilmesi gerekmektedir.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" type="button">
+            <span>Birebir danışmanlık ile Yol Haritası arasındaki fark nedir?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Kişiye Özel Yol Haritası; tahlilleriniz ve sağlık öykünüz incelenerek hazırlanan, kendi başınıza uygulayabileceğiniz tek seferlik kapsamlı bir dönüşüm dosyasıdır. Birebir Danışmanlık ise düzenli online görüşmeler, haftalık takipler ve dinamik plan güncellemeleriyle sürecin her adımında birlikte ilerlediğimiz sürekli destek modelidir.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" type="button">
+            <span>Yurt dışından satın alma ve danışmanlık mümkün mü?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Evet. Shopier uluslararası kartlarla ödemeyi destekler; hem dijital rehberlere anında ulaşabilir hem de dünyanın her yerinden online danışmanlık süreçlerine katılabilirsiniz.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <section class="cta-banner">
+    <div class="container reveal">
+      <span class="eyebrow" style="color: var(--brass);">İlk Adımı Bugün Atın</span>
+      <h2>Bedeninizin Sinyallerini Anlamaya ve Kalıcı Dengeyi Kurmaya Hazır mısınız?</h2>
+      <p>
+        Kan tahlilleriniz ışığında size özel yol haritanızı oluşturabilir veya birebir danışmanlık süreci hakkında WhatsApp üzerinden doğrudan bilgi alabilirsiniz.
+      </p>
+      <div class="cta-actions">
+        <a href="https://www.shopier.com/diyetisyenesraartan/54113396" target="_blank" rel="noopener noreferrer" class="btn btn-brass">
+          KİŞİYE ÖZEL YOL HARİTASI AL
+        </a>
+        <a href="https://wa.me/905458054854?text=%C4%B0ns%C3%BClin%20Direncimi%20Yenmek%20%C4%B0%C3%A7in%20Bilgi%20Almak%20%C4%B0stiyorum" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light">
+          WHATSAPP İLE BİLGİ AL
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <div class="footer-brand-name">Esra Artan</div>
+          <div class="footer-brand-sub">DİYETİSYEN</div>
+          <div class="footer-location">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <span>Bursa / Mustafakemalpaşa</span>
+          </div>
+        </div>
+
+        <div class="footer-links">
+          <a href="https://www.instagram.com/insulindirencidiyetisyeni_/" target="_blank" rel="noopener noreferrer" class="footer-link">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+            <span>insulindirencidiyetisyeni_</span>
+          </a>
+          <a href="https://www.shopier.com/diyetisyenesraartan" target="_blank" rel="noopener noreferrer" class="footer-link">
+            Shopier Mağazası
+          </a>
+          <a href="https://wa.me/905458054854?text=%C4%B0ns%C3%BClin%20Direncimi%20Yenmek%20%C4%B0%C3%A7in%20Bilgi%20Almak%20%C4%B0stiyorum" target="_blank" rel="noopener noreferrer" class="footer-link">
+            WhatsApp İletişim
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 Diyetisyen Esra Artan. Tüm hakları saklıdır.</div>
+        <div class="designer-credit">
+          Designed by <a href="https://www.linkedin.com/in/g%C3%B6rkem-mert-oru%C3%A7-408210282" target="_blank" rel="noopener noreferrer">Görkem Mert Oruç</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Book Detail Modal -->
+  <div class="modal-backdrop" id="bookModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Kapat">&times;</button>
+      <div class="modal-visual">
+        <div class="book-3d" id="modalBookVisual"></div>
+      </div>
+      <div class="modal-body">
+        <span class="eyebrow" id="modalCategory"></span>
+        <h3 id="modalTitle" style="font-size: 28px;"></h3>
+        <div class="modal-subtitle" id="modalSubtitle"></div>
+        <span class="book-pill" id="modalAudience"></span>
+
+        <div class="modal-list-title">Bu Rehberde Neler Öğreneceksiniz?</div>
+        <ul class="modal-points" id="modalPoints"></ul>
+
+        <div class="delivery-note">
+          <strong>Anında Dijital Teslimat:</strong> Siparişinizi tamamladığınız anda Shopier ekranında indirme bağlantınız açılır; PDF dosyasını doğrudan telefonunuza, tabletinize veya bilgisayarınıza hemen indirebilirsiniz.
+        </div>
+
+        <div class="book-actions">
+          <a href="#" target="_blank" rel="noopener noreferrer" id="modalShopierBtn" class="btn btn-brass">
+            SHOPİER'DE İNCELE &amp; SATIN AL →
+          </a>
+          <button type="button" class="btn btn-outline" id="modalCloseBtn">KAPAT</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Mobile Menu
+    const mobileToggle = document.getElementById('mobileToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileToggle.addEventListener('click', () => {
+      mobileMenu.classList.toggle('open');
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.remove('open'));
+    });
+
+    // FAQ Accordion
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        const answer = item.querySelector('.faq-answer');
+        const isActive = item.classList.contains('active');
+
+        document.querySelectorAll('.faq-item').forEach(other => {
+          other.classList.remove('active');
+          other.querySelector('.faq-answer').style.maxHeight = null;
         });
-    </script>
+
+        if (!isActive) {
+          item.classList.add('active');
+          answer.style.maxHeight = answer.scrollHeight + 'px';
+        }
+      });
+    });
+
+    // Scroll Reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Book Modal Data
+    const booksData = {
+      'kok-sebep': {
+        category: 'Temel Başlangıç Rehberi',
+        title: 'Kök Sebebin Keşfi',
+        subtitle: 'İnsülin Direnci ve 7 Sistemin Dönüşümü',
+        audience: 'Kimler İçin? Bedenini ve 7 sistemi bütüncül tanımak isteyenler',
+        img: 'kitap1.jpg',
+        theme: 'theme-petrol',
+        link: 'https://www.shopier.com/diyetisyenesraartan/48929989',
+        points: [
+          'İnsülin direncinin arkasındaki 7 temel biyolojik sistemin ilişkisi',
+          'Hormon, sindirim, enflamasyon ve detoks ekseninde kök sebep analizi',
+          'Kalıcı metabolik dönüşüm için adım adım fonksiyonel beslenme temelleri',
+          'Semptomları bastırmak yerine mekanizmayı onaran sürdürülebilir stratejiler'
+        ]
+      },
+      'glisemik-indeks': {
+        category: 'Öğün Mimarisi',
+        title: 'Glisemik İndeks: Akıllı Tabak Rehberi',
+        subtitle: 'İnsülin Direncini Kırma ve Akıllı Tabak Rehberi',
+        audience: 'Kimler İçin? Kalori saymaktan yorulanlar',
+        img: 'kitap2.jpg',
+        theme: 'theme-emerald',
+        link: 'https://www.shopier.com/diyetisyenesraartan/52007700',
+        points: [
+          'Glisemik indeks ve glisemik yükün günlük hayatta pratik kullanımı',
+          'Kan şekeri dalgalanmalarını önleyen Akıllı Tabak mimarisi',
+          'Evde ve dışarıda öğün birleştirme stratejileri',
+          'Tatlı krizlerini ve yemek sonrası uyku bastırmasını yönetme'
+        ]
+      },
+      'sinyaller': {
+        category: 'Öz Değerlendirme',
+        title: 'Bedeninizin Sinyallerini Okuma Rehberi',
+        subtitle: 'Acaba İnsülin Direnciniz mi Var?',
+        audience: 'Kimler İçin? Sessiz belirtilerini anlamlandırmak isteyenler',
+        img: 'kitap3.png',
+        theme: 'theme-linen',
+        link: 'https://www.shopier.com/diyetisyenesraartan/52264960',
+        points: [
+          'İnsülin direncinin gözden kaçan günlük fiziksel ve zihinsel belirtileri',
+          'Yemek sonrası yorgunluk, sisli zihin ve karın çevresi yağlanmasının nedenleri',
+          'Kendi bedeninizi değerlendirebileceğiniz pratik farkındalık haritası',
+          'Doğru aksiyonu almak için nereden başlamanız gerektiğini gösteren yol haritası'
+        ]
+      },
+      'tahliller': {
+        category: 'Fonksiyonel Analiz',
+        title: 'Tahlillerin Ötesini Görmek',
+        subtitle: 'İnsülin Direncinin Sessiz Ayak Sesleri',
+        audience: 'Kimler İçin? Tahlilleri "normal" çıkıp şikayetleri sürenler',
+        img: 'kitap4.png',
+        theme: 'theme-slate',
+        link: 'https://www.shopier.com/diyetisyenesraartan/52294971',
+        points: [
+          'Standart referans aralıkları ile fonksiyonel optimal aralıklar arasındaki fark',
+          'Açlık insülini, HOMA-IR, HbA1c ve lipid oranlarının bütüncül anlamı',
+          'Doktor ve diyetisyen görüşmelerine bilinçli hazırlanma rehberi',
+          'Sessiz metabolik riskleri erken aşamada fark etme becerisi'
+        ]
+      },
+      'hareket': {
+        category: 'Metabolik Aktivasyon',
+        title: 'Hücresel Hareket Protokolü',
+        subtitle: 'Kas Dokusunun Glikoz Kapasitesini Artıran Hareket Rehberi',
+        audience: 'Kimler İçin? Dirençli kilo & masa başı çalışanlar',
+        img: 'kitap5.png',
+        theme: 'theme-forest',
+        link: 'https://www.shopier.com/diyetisyenesraartan/52684356',
+        points: [
+          'Ağır kardiyo yapmadan GLUT4 yolaklarını aktive eden akıllı hareket protokolleri',
+          'Yemek sonrası altın 15 dakika yürüyüşü ve soleus kası aktivasyonu',
+          'Masa başı izometrik molalar ve evde uygulanabilir direnç stratejileri',
+          'Kas dokusunu doğal bir glikoz süngerine dönüştüren 7 günlük eylem planı'
+        ]
+      }
+    };
+
+    const modal = document.getElementById('bookModal');
+    const modalVisual = document.getElementById('modalBookVisual');
+    const modalCategory = document.getElementById('modalCategory');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalSubtitle = document.getElementById('modalSubtitle');
+    const modalAudience = document.getElementById('modalAudience');
+    const modalPoints = document.getElementById('modalPoints');
+    const modalShopierBtn = document.getElementById('modalShopierBtn');
+
+    function openBookModal(key) {
+      const book = booksData[key];
+      if (!book) return;
+
+      modalVisual.innerHTML = `
+        <img src="${book.img}" alt="${book.title}" class="book-cover-img" onerror="this.style.display='none'" />
+        <div class="book-fallback ${book.theme}">
+          <span class="bf-tag">${book.category}</span>
+          <div class="bf-title">${book.title}</div>
+          <span class="bf-author">Diyetisyen Esra Artan</span>
+        </div>
+      `;
+      modalCategory.textContent = book.category;
+      modalTitle.textContent = book.title;
+      modalSubtitle.textContent = book.subtitle;
+      modalAudience.textContent = book.audience;
+      modalPoints.innerHTML = book.points.map(p => `<li><span class="icon-check">✓</span><span>${p}</span></li>`).join('');
+      modalShopierBtn.href = book.link;
+
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeBookModal() {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('modalClose').addEventListener('click', closeBookModal);
+    document.getElementById('modalCloseBtn').addEventListener('click', closeBookModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeBookModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('open')) closeBookModal();
+    });
+  </script>
 </body>
 </html>
