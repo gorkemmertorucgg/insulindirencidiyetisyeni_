@@ -234,7 +234,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 24px;
       list-style: none;
     }
 
@@ -482,6 +482,230 @@
       color: var(--brass);
       font-weight: 700;
       flex-shrink: 0;
+    }
+
+    /* Interactive Assessment / Guide Finder */
+    .quiz-shell {
+      max-width: 860px;
+      margin: 0 auto;
+      background: linear-gradient(155deg, var(--petrol) 0%, var(--petrol-dark) 100%);
+      border-radius: var(--radius-lg);
+      padding: 48px 44px;
+      border: 1.5px solid rgba(184, 147, 82, 0.42);
+      box-shadow: var(--shadow-lg);
+      color: var(--linen);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .quiz-shell::before {
+      content: '';
+      position: absolute;
+      top: -120px;
+      right: -120px;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(184, 147, 82, 0.16) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .quiz-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .quiz-step-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--brass);
+    }
+
+    .quiz-progress-track {
+      width: 100%;
+      height: 4px;
+      background: rgba(247, 245, 240, 0.14);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 32px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .quiz-progress-fill {
+      height: 100%;
+      width: 25%;
+      background: linear-gradient(90deg, var(--brass) 0%, #DFC086 100%);
+      border-radius: 999px;
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .quiz-question {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(23px, 3vw, 31px);
+      color: var(--white);
+      line-height: 1.3;
+      margin-bottom: 26px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .quiz-option {
+      width: 100%;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(247, 245, 240, 0.16);
+      border-radius: 14px;
+      padding: 16px 20px;
+      color: var(--linen);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.5;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      transition: var(--transition);
+    }
+
+    .quiz-option:hover {
+      background: rgba(184, 147, 82, 0.16);
+      border-color: var(--brass);
+      transform: translateX(4px);
+    }
+
+    .quiz-option-arrow {
+      color: var(--brass);
+      font-size: 18px;
+      opacity: 0.7;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    .quiz-option:hover .quiz-option-arrow {
+      transform: translateX(4px);
+      opacity: 1;
+    }
+
+    .quiz-nav-row {
+      margin-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      z-index: 2;
+    }
+
+    .quiz-back-btn {
+      background: none;
+      border: none;
+      color: rgba(247, 245, 240, 0.72);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      padding: 6px 0;
+      transition: color 0.2s ease;
+    }
+
+    .quiz-back-btn:hover {
+      color: var(--brass);
+    }
+
+    .quiz-result-box {
+      position: relative;
+      z-index: 2;
+      animation: modalIn 0.35s ease;
+    }
+
+    .quiz-result-badge {
+      display: inline-block;
+      background: rgba(184, 147, 82, 0.22);
+      color: #F3DEC0;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .quiz-result-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(26px, 3.2vw, 36px);
+      color: var(--white);
+      margin-bottom: 12px;
+      line-height: 1.22;
+    }
+
+    .quiz-result-desc {
+      font-size: 15.5px;
+      color: rgba(247, 245, 240, 0.86);
+      margin-bottom: 24px;
+      line-height: 1.7;
+    }
+
+    .quiz-secondary-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(184, 147, 82, 0.28);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .quiz-secondary-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--brass);
+      margin-bottom: 4px;
+    }
+
+    .quiz-secondary-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 18px;
+      color: var(--white);
+    }
+
+    .quiz-result-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .quiz-legal-note {
+      font-size: 12px;
+      color: rgba(247, 245, 240, 0.58);
+      border-top: 1px solid rgba(247, 245, 240, 0.12);
+      padding-top: 14px;
     }
 
     /* Services */
@@ -1673,6 +1897,10 @@
       .modal-body {
         padding: 28px 24px;
       }
+
+      .quiz-shell {
+        padding: 32px 22px;
+      }
     }
 
     @media (max-width: 480px) {
@@ -1695,6 +1923,7 @@
       <nav aria-label="Ana Menü">
         <ul class="nav-links">
           <li><a href="#yaklasim">Yaklaşım</a></li>
+          <li><a href="#rehber-testi">Hangi Adım?</a></li>
           <li><a href="#hizmetler">Hizmetler</a></li>
           <li><a href="#ekitaplar">E-Kitaplar</a></li>
           <li><a href="#surec">Süreç</a></li>
@@ -1718,6 +1947,7 @@
 
     <div class="mobile-menu" id="mobileMenu">
       <a href="#yaklasim">Yaklaşım</a>
+      <a href="#rehber-testi">Hangi Adım?</a>
       <a href="#hizmetler">Hizmetler</a>
       <a href="#ekitaplar">E-Kitaplar</a>
       <a href="#surec">Süreç</a>
@@ -1746,8 +1976,8 @@
         <a href="https://www.shopier.com/diyetisyenesraartan/54113396" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
           KİŞİYE ÖZEL YOL HARİTASI
         </a>
-        <a href="https://www.shopier.com/diyetisyenesraartan" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
-          DİJİTAL KİTAPLARI İNCELE
+        <a href="#rehber-testi" class="btn btn-outline">
+          BANA HANGİ ADIM UYGUN?
         </a>
       </div>
 
@@ -1810,8 +2040,34 @@
     </div>
   </section>
 
+  <!-- Interactive 4-Question Guide Finder -->
+  <section id="rehber-testi" class="section">
+    <div class="container reveal">
+      <div class="section-header center">
+        <span class="eyebrow">30 Saniyede Yönlendirme</span>
+        <h2 class="section-title">Size En Uygun Adımı Birlikte Belirleyelim</h2>
+        <p class="section-desc">
+          Nereden başlayacağınıza karar veremiyorsanız 4 kısa soruyu yanıtlayın; mevcut ihtiyacınıza en uygun rehberi veya çalışma modelini hemen görün.
+        </p>
+      </div>
+
+      <div class="quiz-shell" id="quizShell">
+        <div class="quiz-top-bar" id="quizTopBar">
+          <span class="quiz-step-label" id="quizStepLabel">SORU 1 / 4</span>
+          <span class="quiz-step-label" id="quizPercent">25%</span>
+        </div>
+
+        <div class="quiz-progress-track" id="quizProgressTrack">
+          <div class="quiz-progress-fill" id="quizProgressFill"></div>
+        </div>
+
+        <div id="quizBody"></div>
+      </div>
+    </div>
+  </section>
+
   <!-- Services -->
-  <section id="hizmetler" class="section">
+  <section id="hizmetler" class="section section-alt">
     <div class="container reveal">
       <div class="section-header">
         <span class="eyebrow">Hizmet Modelleri</span>
@@ -1876,7 +2132,7 @@
   </section>
 
   <!-- Digital Library -->
-  <section id="ekitaplar" class="section section-alt">
+  <section id="ekitaplar" class="section">
     <div class="container reveal">
       <div class="library-top">
         <div class="section-header">
@@ -2057,7 +2313,7 @@
   </section>
 
   <!-- Process -->
-  <section id="surec" class="section">
+  <section id="surec" class="section section-alt">
     <div class="container reveal">
       <div class="section-header center">
         <span class="eyebrow">Çalışma Sistemi</span>
@@ -2093,7 +2349,7 @@
   </section>
 
   <!-- About -->
-  <section id="hakkimda" class="section section-alt">
+  <section id="hakkimda" class="section">
     <div class="container reveal">
       <div class="about-grid">
         <div class="portrait-card">
@@ -2140,7 +2396,7 @@
   </section>
 
   <!-- FAQ -->
-  <section id="sss" class="section">
+  <section id="sss" class="section section-alt">
     <div class="container reveal">
       <div class="section-header center">
         <span class="eyebrow">Sıkça Sorulan Sorular</span>
@@ -2506,6 +2762,206 @@
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && modal.classList.contains('open')) closeBookModal();
     });
+
+    // Interactive 4-Question Guide Finder
+    (function () {
+      const questions = [
+        {
+          key: 'focus',
+          text: 'Şu an en çok hangi konuda netlik kazanmak istiyorsunuz?',
+          options: [
+            { label: 'Yemek sonrası uyku bastırması, tatlı krizleri ve yorgunluk sinyallerimi anlamlandırmak', value: 'sinyaller' },
+            { label: 'Kan tahlillerim "normal" çıkıyor ama değerlerimin arka planını öğrenmek', value: 'tahliller' },
+            { label: 'Kalori saymadan, gün boyu tok tutan pratik öğün mimarisi kurmak', value: 'glisemik-indeks' },
+            { label: 'Ağır spor yapmadan günlük hareketle metabolik esnekliğimi desteklemek', value: 'hareket' },
+            { label: 'İnsülin direncini hormon, sindirim ve uykuyla birlikte bütüncül kavramak', value: 'kok-sebep' }
+          ]
+        },
+        {
+          key: 'lab',
+          text: 'Son 3–6 ay içinde yapılmış güncel kan tahlilleriniz elinizde var mı?',
+          options: [
+            { label: 'Evet, güncel kan tahlillerim hazır', value: 'yes' },
+            { label: 'Hayır, henüz güncel kan tahlilim yok', value: 'no' }
+          ]
+        },
+        {
+          key: 'style',
+          text: 'Bu süreçte nasıl ilerlemek size daha uygun gelir?',
+          options: [
+            { label: 'Kendi hızımda okuyup uygulayabileceğim kapsamlı bir dijital rehberle başlamak', value: 'self' },
+            { label: 'Tahlillerime ve sağlık öyküme özel hazırlanan tek seferlik bir yol haritasıyla', value: 'roadmap' },
+            { label: 'Düzenli online görüşmeler ve haftalık takiple birebir destek alarak', value: 'oneonone' }
+          ]
+        },
+        {
+          key: 'goal',
+          text: 'Öncelikli beklentiniz hangisine daha yakın?',
+          options: [
+            { label: 'Önce bedenimin dilini ve mekanizmayı sade bir dille öğrenmek', value: 'learn' },
+            { label: 'Günlük hayatıma hemen uyarlayabileceğim net bir stratejiye geçmek', value: 'action' }
+          ]
+        }
+      ];
+
+      const quizBody = document.getElementById('quizBody');
+      const quizStepLabel = document.getElementById('quizStepLabel');
+      const quizPercent = document.getElementById('quizPercent');
+      const quizProgressFill = document.getElementById('quizProgressFill');
+      const quizTopBar = document.getElementById('quizTopBar');
+      const quizProgressTrack = document.getElementById('quizProgressTrack');
+
+      let currentStep = 0;
+      const answers = {};
+
+      function renderStep() {
+        quizTopBar.style.display = 'flex';
+        quizProgressTrack.style.display = 'block';
+
+        const q = questions[currentStep];
+        const pct = Math.round(((currentStep + 1) / questions.length) * 100);
+        quizStepLabel.textContent = `SORU ${currentStep + 1} / ${questions.length}`;
+        quizPercent.textContent = `${pct}%`;
+        quizProgressFill.style.width = `${pct}%`;
+
+        let html = `<h3 class="quiz-question">${q.text}</h3><div class="quiz-options">`;
+        q.options.forEach((opt) => {
+          html += `
+            <button type="button" class="quiz-option" data-val="${opt.value}">
+              <span>${opt.label}</span>
+              <span class="quiz-option-arrow">→</span>
+            </button>
+          `;
+        });
+        html += `</div>`;
+
+        if (currentStep > 0) {
+          html += `
+            <div class="quiz-nav-row">
+              <button type="button" class="quiz-back-btn" id="quizBackBtn">← Önceki Soru</button>
+            </div>
+          `;
+        }
+
+        quizBody.innerHTML = html;
+
+        quizBody.querySelectorAll('.quiz-option').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            answers[q.key] = btn.getAttribute('data-val');
+            if (currentStep < questions.length - 1) {
+              currentStep++;
+              renderStep();
+            } else {
+              renderResult();
+            }
+          });
+        });
+
+        const backBtn = document.getElementById('quizBackBtn');
+        if (backBtn) {
+          backBtn.addEventListener('click', () => {
+            if (currentStep > 0) {
+              currentStep--;
+              renderStep();
+            }
+          });
+        }
+      }
+
+      function renderResult() {
+        quizTopBar.style.display = 'none';
+        quizProgressTrack.style.display = 'none';
+
+        const matchedBookKey = answers.focus || 'kok-sebep';
+        const matchedBook = booksData[matchedBookKey];
+        const hasLab = answers.lab === 'yes';
+        const style = answers.style;
+
+        let badge = 'Sizin İçin Önerilen Başlangıç';
+        let title = '';
+        let desc = '';
+        let primaryText = '';
+        let primaryHref = '';
+        let openModalKey = null;
+        let secondaryLabel = '';
+        let secondaryTitle = '';
+        let secondaryBtnHtml = '';
+
+        if (style === 'oneonone') {
+          badge = 'Sürekli Takip & Birebir Destek';
+          title = 'Birebir Danışmanlık Süreci';
+          desc = 'Düzenli görüşmeler, haftalık takip ve metabolik yanıtınıza göre güncellenen bir sistemle ilerlemek istiyorsanız Birebir Danışmanlık sizin için en verimli adımdır.';
+          primaryText = 'WHATSAPP İLE BİLGİ AL →';
+          primaryHref = 'https://wa.me/905458054854?text=%C4%B0ns%C3%BClin%20Direncimi%20Yenmek%20%C4%B0%C3%A7in%20Bilgi%20Almak%20%C4%B0stiyorum';
+          secondaryLabel = 'Sürece Hazırlık İçin Tamamlayıcı Rehber';
+          secondaryTitle = matchedBook.title;
+          secondaryBtnHtml = `<button type="button" class="btn btn-outline-light" style="padding: 10px 16px; font-size: 11px;" onclick="openBookModal('${matchedBookKey}')">İÇERİĞE GÖZ AT</button>`;
+        } else if (style === 'roadmap') {
+          badge = 'Kişiselleştirilmiş Kapsamlı Plan';
+          title = 'Kişiye Özel Yol Haritası Danışmanlığı';
+          desc = hasLab
+            ? 'Güncel kan tahlilleriniz hazır olduğuna göre, biyokimyasal değerlerinizin ve sağlık öykünüzün fonksiyonel bakış açısıyla analiz edildiği size özel yol haritasıyla doğrudan başlayabilirsiniz.'
+            : 'Kişiye Özel Yol Haritası için son 3–6 aya ait kan tahlilleriniz gerekir. Tahlillerinizi tamamladıktan sonra bu modeli seçebilir veya hemen aşağıdaki dijital rehberle ön hazırlığa başlayabilirsiniz.';
+          primaryText = 'YOL HARİTASINI İNCELE →';
+          primaryHref = 'https://www.shopier.com/diyetisyenesraartan/54113396';
+          secondaryLabel = 'Önceliğinize En Uygun Dijital Rehber';
+          secondaryTitle = matchedBook.title;
+          secondaryBtnHtml = `<button type="button" class="btn btn-outline-light" style="padding: 10px 16px; font-size: 11px;" onclick="openBookModal('${matchedBookKey}')">İÇERİĞE GÖZ AT</button>`;
+        } else {
+          badge = 'Kendi Hızınızda Başlangıç Rehberi';
+          title = matchedBook.title;
+          desc = `Yanıtlarınıza göre şu anki ihtiyacınıza en doğrudan karşılık veren kaynak <strong>${matchedBook.title}</strong> (${matchedBook.subtitle}). Sipariş sonrası Shopier ekranından PDF olarak cihazınıza hemen indirebilirsiniz.`;
+          primaryText = "SHOPİER'DE İNCELE →";
+          primaryHref = matchedBook.link;
+          openModalKey = matchedBookKey;
+
+          if (hasLab) {
+            secondaryLabel = 'Tahlilleriniz Hazırken Bir Sonraki Adım';
+            secondaryTitle = 'Kişiye Özel Yol Haritası Danışmanlığı';
+            secondaryBtnHtml = `<a href="https://www.shopier.com/diyetisyenesraartan/54113396" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light" style="padding: 10px 16px; font-size: 11px;">İNCELE</a>`;
+          } else {
+            const altKey = matchedBookKey === 'kok-sebep' ? 'glisemik-indeks' : 'kok-sebep';
+            secondaryLabel = 'Birlikte Önerilen Tamamlayıcı Rehber';
+            secondaryTitle = booksData[altKey].title;
+            secondaryBtnHtml = `<button type="button" class="btn btn-outline-light" style="padding: 10px 16px; font-size: 11px;" onclick="openBookModal('${altKey}')">İÇERİĞE GÖZ AT</button>`;
+          }
+        }
+
+        quizBody.innerHTML = `
+          <div class="quiz-result-box">
+            <span class="quiz-result-badge">${badge}</span>
+            <h3 class="quiz-result-title">${title}</h3>
+            <p class="quiz-result-desc">${desc}</p>
+
+            <div class="quiz-result-actions">
+              <a href="${primaryHref}" target="_blank" rel="noopener noreferrer" class="btn btn-brass">${primaryText}</a>
+              ${openModalKey ? `<button type="button" class="btn btn-outline-light" onclick="openBookModal('${openModalKey}')">İÇERİĞE GÖZ AT</button>` : ''}
+              <button type="button" class="quiz-back-btn" id="quizRestartBtn" style="margin-left: auto;">↺ Testi Yeniden Çöz</button>
+            </div>
+
+            <div class="quiz-secondary-card">
+              <div>
+                <div class="quiz-secondary-label">${secondaryLabel}</div>
+                <div class="quiz-secondary-title">${secondaryTitle}</div>
+              </div>
+              ${secondaryBtnHtml}
+            </div>
+
+            <div class="quiz-legal-note">
+              Bu yönlendirme yalnızca rehber ve çalışma modeli seçiminizi kolaylaştırmak için hazırlanmıştır; tıbbi tanı veya değerlendirme niteliği taşımaz.
+            </div>
+          </div>
+        `;
+
+        document.getElementById('quizRestartBtn').addEventListener('click', () => {
+          currentStep = 0;
+          Object.keys(answers).forEach((k) => delete answers[k]);
+          renderStep();
+        });
+      }
+
+      renderStep();
+    })();
 
     // Mevzuata Uyumlu Bilgilendirme Asistanı
     (function () {
