@@ -1,202 +1,78 @@
-<!DOCTYPE html>
-<html lang="tr" class="scroll-smooth">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Esra Artan | İnsülin Direnci Diyetisyeni</title>
-    <meta name="description" content="Tahlilleriniz 'normal' çıkıyor ama yorgunluğunuz ve kilo direnciniz geçmiyor mu? Hacettepe Üniversitesi mezunu Dyt. Esra Artan ile kök sebep odaklı fonksiyonel beslenme yaklaşımı.">
-    
+<!-- ... existing code ... -->
     <!-- Google Fonts: Playfair Display, Plus Jakarta Sans & Dancing Script -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap&subset=latin-ext" rel="stylesheet">
     
     <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        linen: '#F7F5F0',
-                        'linen-muted': '#ECE8DF',
-                        petrol: '#0F333B',
-                        'petrol-dark': '#092026',
-                        'petrol-light': '#164550',
-                        obsidian: '#111417',
-                        brass: '#B89352',
-                        'brass-light': '#CFAE73',
-                        'brass-dark': '#99773E',
-                    },
-                    fontFamily: {
-                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
-                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-                        signature: ['"Dancing Script"', 'cursive'],
-                    }
-                }
-            }
-        }
-    </script>
-
-    <style>
+<!-- ... existing code ... -->
         /* Core Aesthetics */
         body {
             background-color: #F7F5F0;
             color: #111417;
             font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 500;
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
         }
-
-        /* Editorial Book Cover Styling */
-        .editorial-book {
-            background: linear-gradient(155deg, #133E47 0%, #0A2228 100%);
-            box-shadow: 0 18px 38px -14px rgba(15, 51, 59, 0.28);
-            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
-        }
-
-        .editorial-book:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 28px 52px -18px rgba(15, 51, 59, 0.42);
-        }
-
-        /* Scroll Reveal Animations */
-        .reveal {
-            opacity: 0;
-            transform: translateY(24px);
-            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* FAQ Accordion Transition */
-        .faq-content {
-            display: grid;
-            grid-template-rows: 0fr;
-            transition: grid-template-rows 0.35s ease;
-        }
-
-        .faq-item.active .faq-content {
-            grid-template-rows: 1fr;
-        }
-
-        .faq-inner {
-            overflow: hidden;
-        }
-
-        .faq-icon {
-            transition: transform 0.35s ease;
-        }
-
-        .faq-item.active .faq-icon {
-            transform: rotate(45deg);
-        }
-    </style>
-</head>
-<body class="bg-linen text-obsidian selection:bg-brass/25 selection:text-petrol overflow-x-hidden">
-
-    <!-- 1. Sticky Glassmorphism Navbar -->
-    <header class="sticky top-0 z-50 bg-linen/80 backdrop-blur-lg border-b border-obsidian/10 transition-all duration-300">
-        <div class="max-w-7xl mx-auto px-6 lg:px-10 h-20 flex items-center justify-between">
+<!-- ... existing code ... -->
             <!-- Brand Wordmark -->
             <a href="#" class="group flex items-baseline gap-2.5">
-                <span class="font-serif text-xl sm:text-2xl tracking-tight text-petrol font-medium">Esra Artan</span>
-                <span class="hidden sm:inline-block text-brass font-light">|</span>
-                <span class="hidden sm:inline-block text-[10px] uppercase tracking-[0.2em] text-obsidian/65 font-semibold group-hover:text-petrol transition-colors">
+                <span class="font-serif text-xl sm:text-2xl tracking-tight text-petrol font-semibold">Esra Artan</span>
+                <span class="hidden sm:inline-block text-brass font-normal">|</span>
+                <span class="hidden sm:inline-block text-[10px] uppercase tracking-[0.2em] text-obsidian/75 font-semibold group-hover:text-petrol transition-colors">
                     İnsülin Direnci Diyetisyeni
                 </span>
             </a>
 
             <!-- Desktop Navigation Links -->
-            <nav class="hidden lg:flex items-center gap-7 text-[13px] font-medium text-obsidian/80">
+            <nav class="hidden lg:flex items-center gap-7 text-[13px] font-semibold text-obsidian/85">
                 <a href="#yaklasim" class="hover:text-petrol transition-colors">Yaklaşım</a>
-                <a href="#hizmetler" class="hover:text-petrol transition-colors">Hizmetler</a>
-                <a href="#e-kitaplar" class="hover:text-petrol transition-colors">E-Kitaplar</a>
-                <a href="#surec" class="hover:text-petrol transition-colors">Süreç</a>
-                <a href="#hakkimda" class="hover:text-petrol transition-colors">Hakkımda</a>
-                <a href="#sss" class="hover:text-petrol transition-colors">SSS</a>
-                <a href="https://www.shopier.com/diyetisyenesraartan/54113396" target="_blank" rel="noopener noreferrer"
-                   class="relative z-20 pointer-events-auto cursor-pointer ml-3 px-5 py-2.5 rounded-full bg-brass text-white text-[11px] uppercase tracking-[0.16em] font-semibold hover:bg-brass-dark transition-all duration-300 shadow-sm hover:shadow-md">
-                    Yol Haritası Al
-                </a>
-            </nav>
-
-            <!-- Mobile Hamburger Button -->
-            <button id="mobile-menu-btn" aria-label="Menüyü Aç" class="lg:hidden p-2 text-petrol focus:outline-none">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 7.5h16.5M3.75 16.5h16.5" />
-                </svg>
-            </button>
-        </div>
-
-        <!-- Mobile Menu Drawer -->
-        <div id="mobile-menu" class="hidden lg:hidden bg-linen/95 backdrop-blur-lg border-b border-obsidian/10 px-6 pb-8 pt-2">
-            <div class="flex flex-col space-y-4 text-base font-medium text-obsidian/85">
-                <a href="#yaklasim" class="mobile-link py-2 border-b border-obsidian/5">Yaklaşım</a>
-                <a href="#hizmetler" class="mobile-link py-2 border-b border-obsidian/5">Hizmetler</a>
-                <a href="#e-kitaplar" class="mobile-link py-2 border-b border-obsidian/5">E-Kitaplar</a>
-                <a href="#surec" class="mobile-link py-2 border-b border-obsidian/5">Süreç</a>
-                <a href="#hakkimda" class="mobile-link py-2 border-b border-obsidian/5">Hakkımda</a>
-                <a href="#sss" class="mobile-link py-2 border-b border-obsidian/5">SSS</a>
-                <a href="https://www.shopier.com/diyetisyenesraartan/54113396" target="_blank" rel="noopener noreferrer"
-                   class="mobile-link relative z-20 pointer-events-auto cursor-pointer mt-3 text-center px-5 py-3.5 rounded-full bg-brass text-white text-xs uppercase tracking-[0.16em] font-semibold hover:bg-brass-dark transition-colors">
-                    Yol Haritası Al
-                </a>
-            </div>
-        </div>
-    </header>
-
-    <main>
-        <!-- 2. Persuasive Hero Section -->
-        <section class="relative pt-14 pb-20 lg:pt-24 lg:pb-24 overflow-hidden">
-            <div class="max-w-7xl mx-auto px-6 lg:px-10 relative z-10">
+<!-- ... existing code ... -->
                 <div class="max-w-4xl mx-auto text-center space-y-7 reveal visible">
                     <!-- Handwritten / Signature-Style Eyebrow -->
-                    <p class="font-signature text-brass font-semibold tracking-wide leading-tight select-none"
-                       style="font-size: clamp(1.75rem, 3.2vw, 2.35rem);">
+                    <p class="font-signature text-brass font-bold tracking-wide leading-tight select-none"
+                       style="font-size: clamp(2rem, 3.8vw, 2.85rem);">
                         Kök Sebep Odaklı Fonksiyonel Beslenme
                     </p>
 
                     <!-- Pain-Point Headline -->
-                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl leading-[1.13] tracking-tight text-petrol font-normal">
-                        Tahlilleriniz <em class="italic text-brass-dark">"normal"</em> çıkıyor ama yorgunluğunuz ve kilo direnciniz geçmiyor mu?
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl leading-[1.13] tracking-tight text-petrol font-semibold">
+                        Tahlilleriniz <em class="italic text-brass-dark font-semibold">"normal"</em> çıkıyor ama yorgunluğunuz ve kilo direnciniz geçmiyor mu?
                     </h1>
 
                     <!-- Crisp Subheadline -->
-                    <p class="text-base sm:text-lg lg:text-xl text-obsidian/75 leading-relaxed max-w-2xl mx-auto font-light">
+                    <p class="text-base sm:text-lg lg:text-xl text-obsidian/80 leading-relaxed max-w-2xl mx-auto font-medium">
                         Sorun iradenizde değil; henüz okunmamış metabolik sinyallerinizde. Kan tahlillerinizi fonksiyonel bir bakış açısıyla analiz ederek, geçici listeler yerine bedeninize özel sürdürülebilir bir yol haritası oluşturuyoruz.
                     </p>
 
                     <!-- Dual CTAs -->
-                    <div class="relative z-20 flex flex-col sm:flex-row items-center justify-center gap-4 pt-3">
-                        <a href="https://www.shopier.com/diyetisyenesraartan/54113396" target="_blank" rel="noopener noreferrer"
-                           class="pointer-events-auto cursor-pointer w-full sm:w-auto px-9 py-4 rounded-full bg-petrol text-linen text-xs uppercase tracking-[0.16em] font-semibold hover:bg-petrol-light transition-all duration-300 shadow-xl shadow-petrol/15">
-                            Kişiye Özel Yol Haritası
-                        </a>
-                        <a href="https://www.shopier.com/diyetisyenesraartan" target="_blank" rel="noopener noreferrer"
-                           class="pointer-events-auto cursor-pointer w-full sm:w-auto px-9 py-4 rounded-full border border-obsidian/25 text-obsidian text-xs uppercase tracking-[0.16em] font-semibold hover:border-petrol hover:text-petrol hover:bg-petrol/5 transition-all duration-300">
-                            Dijital Kitapları İncele
-                        </a>
-                    </div>
-
+<!-- ... existing code ... -->
                     <!-- Motivating & Insightful Editorial Quote -->
                     <blockquote class="max-w-2xl mx-auto pt-8 pb-2 px-4">
-                        <p class="font-serif italic text-lg sm:text-xl text-petrol/85 leading-relaxed font-normal">
+                        <p class="font-serif italic text-lg sm:text-xl text-petrol/90 leading-relaxed font-medium">
                             “Bedeniniz size karşı savaşmıyor; sadece duyulmak istiyor. Doğru sinyalleri okuduğunuzda, iyileşme bir mücadele değil doğal bir sonuçtur.”
                         </p>
-                        <footer class="mt-3 text-[11px] uppercase tracking-[0.22em] text-brass-dark font-semibold">
+                        <footer class="mt-3 text-[11px] uppercase tracking-[0.22em] text-brass-dark font-bold">
                             — Diyetisyen Esra Artan
                         </footer>
                     </blockquote>
                 </div>
 
-                <!-- Subtle Editorial Trust Badge Strip -->
-                <div class="mt-14 pt-10 border-t border-obsidian/10 reveal">
-                            <p class="font-serif text-xl text-petrol">Kan Tahlili Odaklı Analiz</p>
-                            <p class="text-[11px] uppercase tracking-[0.18em] text-obsidian/55 mt-1 font-medium">Kişiselleştirilmiş Strateji</p>
+                <!-- 3-Column Editorial Trust Badge Strip -->
+                <div class="mt-14 pt-10 border-t border-obsidian/15 reveal visible">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-0 md:divide-x md:divide-obsidian/15 text-center">
+                        <div class="px-4 py-1">
+                            <p class="font-serif text-xl text-petrol font-semibold">Hacettepe Üniversitesi 2022</p>
+                            <p class="text-[11px] uppercase tracking-[0.18em] text-obsidian/65 mt-1.5 font-semibold">Beslenme ve Diyetetik Mezunu</p>
+                        </div>
+                        <div class="px-4 py-1">
+                            <p class="font-serif text-xl text-petrol font-semibold">Kök Sebep Yaklaşımı</p>
+                            <p class="text-[11px] uppercase tracking-[0.18em] text-obsidian/65 mt-1.5 font-semibold">Semptom Değil Mekanizma Odaklı</p>
+                        </div>
+                        <div class="px-4 py-1">
+                            <p class="font-serif text-xl text-petrol font-semibold">Kan Tahlili Odaklı Analiz</p>
+                            <p class="text-[11px] uppercase tracking-[0.18em] text-obsidian/65 mt-1.5 font-semibold">Kişiselleştirilmiş Strateji</p>
                         </div>
                     </div>
                 </div>
@@ -207,11 +83,11 @@
         <section id="yaklasim" class="py-24 lg:py-32 bg-linen-muted/70 border-y border-obsidian/10">
             <div class="max-w-7xl mx-auto px-6 lg:px-10">
                 <div class="max-w-2xl mx-auto text-center mb-16 reveal">
-                    <span class="text-[11px] uppercase tracking-[0.22em] text-brass-dark font-semibold">Bakış Açısı Farkı</span>
-                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-petrol mt-3 font-normal tracking-tight">
+                    <span class="text-[11px] uppercase tracking-[0.22em] text-brass-dark font-bold">Bakış Açısı Farkı</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-petrol mt-3 font-semibold tracking-tight">
                         Neden Klasik Diyetler Çalışmıyor?
                     </h2>
-                    <p class="text-obsidian/70 mt-4 font-light leading-relaxed">
+                    <p class="text-obsidian/75 mt-4 font-medium leading-relaxed">
                         Aynı kaloriyi kısıtlayıp her seferinde başa dönmenin sebebi disiplinsizlik değil; insülin direnci ve hücresel yorgunluğu göz ardı eden standart yaklaşımlardır.
                     </p>
                 </div>
@@ -221,73 +97,32 @@
                     <div class="bg-linen rounded-2xl p-8 sm:p-12 border border-obsidian/10 flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between pb-6 border-b border-obsidian/10">
-                                <span class="text-[11px] uppercase tracking-[0.2em] text-obsidian/50 font-semibold">Eski Paradigma</span>
-                                <span class="w-8 h-8 rounded-full border border-obsidian/15 flex items-center justify-center text-obsidian/40 text-sm">✕</span>
+                                <span class="text-[11px] uppercase tracking-[0.2em] text-obsidian/60 font-semibold">Eski Paradigma</span>
+                                <span class="w-8 h-8 rounded-full border border-obsidian/15 flex items-center justify-center text-obsidian/50 text-sm font-semibold">✕</span>
                             </div>
-                            <h3 class="font-serif text-2xl sm:text-3xl text-obsidian/80 mt-6">Geleneksel Kalori Döngüsü</h3>
-                            <ul class="mt-8 space-y-4 text-sm sm:text-base text-obsidian/65 font-light">
-                                <li class="flex items-start gap-3.5">
-                                    <span class="text-obsidian/35 mt-1 shrink-0">—</span>
-                                    <span>Herkese uygulanan, katı yasaklarla dolu standart "az ye, çok hareket et" listeleri.</span>
-                                </li>
-                                <li class="flex items-start gap-3.5">
-                                    <span class="text-obsidian/35 mt-1 shrink-0">—</span>
-                                    <span>Kan tahlillerinde yalnızca "hastalık sınırına" bakılması; erken uyarı sinyallerinin gözden kaçması.</span>
-                                </li>
-                                <li class="flex items-start gap-3.5">
-                                    <span class="text-obsidian/35 mt-1 shrink-0">—</span>
-                                    <span>Sürekli açlık, tatlı krizleri ve irade tükenmesi ile sonuçlanan kısa vadeli süreçler.</span>
-                                </li>
-                                <li class="flex items-start gap-3.5">
-                                    <span class="text-obsidian/35 mt-1 shrink-0">—</span>
-                                    <span>Kilo verilse dahi insülin direnci çözülmediği için hızlıca geri dönüş (yo-yo etkisi).</span>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-
+                            <h3 class="font-serif text-2xl sm:text-3xl text-obsidian/85 font-semibold mt-6">Geleneksel Kalori Döngüsü</h3>
+                            <ul class="mt-8 space-y-4 text-sm sm:text-base text-obsidian/75 font-normal">
+<!-- ... existing code ... -->
                     <!-- Right Card: Functional Root-Cause -->
                     <div class="bg-petrol text-linen rounded-2xl p-8 sm:p-12 border border-brass/30 shadow-2xl shadow-petrol/15 flex flex-col justify-between relative overflow-hidden">
                         <div class="absolute -top-24 -right-24 w-64 h-64 rounded-full border border-brass/15 pointer-events-none"></div>
                         <div class="relative z-10">
                             <div class="flex items-center justify-between pb-6 border-b border-linen/15">
-                                <span class="text-[11px] uppercase tracking-[0.2em] text-brass-light font-semibold">Yeni Standart</span>
-                                <span class="w-8 h-8 rounded-full bg-brass/20 border border-brass/40 flex items-center justify-center text-brass-light text-sm">✓</span>
+                                <span class="text-[11px] uppercase tracking-[0.2em] text-brass-light font-bold">Yeni Standart</span>
+                                <span class="w-8 h-8 rounded-full bg-brass/20 border border-brass/40 flex items-center justify-center text-brass-light text-sm font-semibold">✓</span>
                             </div>
-                            <h3 class="font-serif text-2xl sm:text-3xl text-linen mt-6">Fonksiyonel Kök Sebep Yaklaşımı</h3>
-                            <ul class="mt-8 space-y-4 text-sm sm:text-base text-linen/85 font-light">
-                                <li class="flex items-start gap-3.5">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-brass mt-2.5 shrink-0"></span>
-                                    <span>Kalori saymak yerine kan şekeri ve insülin salınımını dengeleyen akıllı beslenme mimarisi.</span>
-                                </li>
-                                <li class="flex items-start gap-3.5">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-brass mt-2.5 shrink-0"></span>
-                                    <span>Kan tahlillerinin, semptomların ve yaşam öyküsünün bütüncül olarak değerlendirilmesi.</span>
-                                </li>
-                                <li class="flex items-start gap-3.5">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-brass mt-2.5 shrink-0"></span>
-                                    <span>Enerji düşüşü ve tatlı krizlerini kökten yöneterek sürdürülebilir tokluk hali.</span>
-                                </li>
-                                <li class="flex items-start gap-3.5">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-brass mt-2.5 shrink-0"></span>
-                                    <span>Sadece tartıya değil; uyku kalitesine, zihinsel berraklığa ve metabolik sağlığa kalıcı yatırım.</span>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
+                            <h3 class="font-serif text-2xl sm:text-3xl text-linen font-semibold mt-6">Fonksiyonel Kök Sebep Yaklaşımı</h3>
+                            <ul class="mt-8 space-y-4 text-sm sm:text-base text-linen/90 font-normal">
+<!-- ... existing code ... -->
         <!-- 4. 3-Tier Services Section -->
         <section id="hizmetler" class="py-24 lg:py-32">
             <div class="max-w-7xl mx-auto px-6 lg:px-10">
                 <div class="max-w-2xl mb-16 reveal">
-                    <span class="text-[11px] uppercase tracking-[0.22em] text-brass-dark font-semibold">Hizmet Modelleri</span>
-                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-petrol mt-3 font-normal tracking-tight">
+                    <span class="text-[11px] uppercase tracking-[0.22em] text-brass-dark font-bold">Hizmet Modelleri</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-petrol mt-3 font-semibold tracking-tight">
                         İhtiyacınıza En Uygun Adımı Seçin
                     </h2>
-                    <p class="text-obsidian/70 mt-4 font-light leading-relaxed">
+                    <p class="text-obsidian/75 mt-4 font-medium leading-relaxed">
                         İster kendi hızınızda dijital rehberlerimizle başlayın, ister kan tahlilleriniz ışığında size özel bir stratejiyle ilerleyin.
                     </p>
                 </div>
@@ -296,33 +131,14 @@
                     <!-- Tier 1: Digital Books -->
                     <div class="bg-white/60 rounded-2xl p-8 sm:p-10 border border-obsidian/10 flex flex-col justify-between transition-all duration-300 hover:border-petrol/30 hover:shadow-xl hover:shadow-petrol/5">
                         <div>
-                            <span class="text-[10px] uppercase tracking-[0.2em] text-obsidian/55 font-semibold">01 / Kendi Hızında</span>
-                            <h3 class="font-serif text-2xl text-petrol mt-3">Dijital Kitaplar</h3>
-                            <p class="text-sm text-obsidian/70 mt-3 leading-relaxed font-light">
+                            <span class="text-[10px] uppercase tracking-[0.2em] text-obsidian/65 font-bold">01 / Kendi Hızında</span>
+                            <h3 class="font-serif text-2xl text-petrol font-semibold mt-3">Dijital Kitaplar</h3>
+                            <p class="text-sm text-obsidian/75 mt-3 leading-relaxed font-normal">
                                 Kendi kendine uygulanabilir, bilimsel temelli ve adım adım yol gösteren e-kitap seçkisi.
                             </p>
                             <div class="my-6 h-px bg-obsidian/10"></div>
-                            <ul class="space-y-3.5 text-sm text-obsidian/80 font-light">
-                                <li class="flex items-start gap-3">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-brass mt-2 shrink-0"></span>
-                                    <span>Shopier güvencesiyle anında PDF teslimat</span>
-                                </li>
-                                <li class="flex items-start gap-3">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-brass mt-2 shrink-0"></span>
-                                    <span>Pratik tabak ve öğün planlama şablonları</span>
-                                </li>
-                                <li class="flex items-start gap-3">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-brass mt-2 shrink-0"></span>
-                                    <span>Tüm cihazlardan ömür boyu erişim</span>
-                                </li>
-                            </ul>
-                        </div>
-                        <a href="#e-kitaplar" 
-                           class="mt-10 block text-center px-6 py-3.5 rounded-full border border-petrol/30 text-petrol text-[11px] uppercase tracking-[0.16em] font-semibold hover:bg-petrol hover:text-linen transition-all duration-300">
-                            E-Kitapları Gör
-                        </a>
-                    </div>
-
+                            <ul class="space-y-3.5 text-sm text-obsidian/85 font-normal">
+<!-- ... existing code ... -->
                     <!-- Tier 2: Custom Roadmap (Most Popular) -->
                     <div class="bg-petrol text-linen rounded-2xl p-8 sm:p-10 border-2 border-brass/50 flex flex-col justify-between relative shadow-2xl shadow-petrol/20 transform lg:-translate-y-4">
                         <div class="absolute -top-3.5 left-1/2 -translate-x-1/2">
@@ -331,62 +147,26 @@
                             </span>
                         </div>
                         <div class="pt-2">
-                            <span class="text-[10px] uppercase tracking-[0.2em] text-brass-light font-semibold">02 / Tek Seferlik Kapsamlı Plan</span>
-                            <h3 class="font-serif text-2xl sm:text-[26px] text-linen mt-3 leading-snug">Kişiye Özel Yol Haritası Danışmanlığı</h3>
-                            <p class="text-sm text-linen/75 mt-3 leading-relaxed font-light">
-                                Kan tahlillerinizin ve sağlık öykünüzün incelenmesiyle hazırlanan, size özel kök sebep stratejisi. <strong class="text-linen font-medium">(Kan tahlili iletimi gerektirir.)</strong>
+                            <span class="text-[10px] uppercase tracking-[0.2em] text-brass-light font-bold">02 / Tek Seferlik Kapsamlı Plan</span>
+                            <h3 class="font-serif text-2xl sm:text-[26px] text-linen font-semibold mt-3 leading-snug">Kişiye Özel Yol Haritası Danışmanlığı</h3>
+                            <p class="text-sm text-linen/85 mt-3 leading-relaxed font-normal">
+                                Kan tahlillerinizin ve sağlık öykünüzün incelenmesiyle hazırlanan, size özel kök sebep stratejisi. <strong class="text-linen font-semibold">(Kan tahlili iletimi gerektirir.)</strong>
                             </p>
                             <div class="my-6 h-px bg-linen/15"></div>
-                            <ul class="space-y-3.5 text-sm text-linen/90 font-light">
-                                <li class="flex items-start gap-3">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-brass-light mt-2 shrink-0"></span>
-                                    <span>Kapsamlı anamnez ve kan tahlili değerlendirmesi</span>
-                                </li>
-                                <li class="flex items-start gap-3">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-brass-light mt-2 shrink-0"></span>
-                                    <span>Kişiye özel fonksiyonel beslenme yol haritası</span>
-                                </li>
-                                <li class="flex items-start gap-3">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-brass-light mt-2 shrink-0"></span>
-                                    <span>Uyku, stres ve hareket düzeni önerileri</span>
-                                </li>
-                                <li class="flex items-start gap-3">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-brass-light mt-2 shrink-0"></span>
-                                    <span>Eksikliklere yönelik destekleyici stratejiler</span>
-                                </li>
-                            </ul>
-                        </div>
-                        <a href="https://www.shopier.com/diyetisyenesraartan/54113396" target="_blank" rel="noopener noreferrer" 
-                           class="pointer-events-auto cursor-pointer mt-10 block text-center px-6 py-4 rounded-full bg-brass text-white text-[11px] uppercase tracking-[0.16em] font-semibold hover:bg-brass-dark transition-all duration-300 shadow-lg">
-                            Shopier ile Başvur
-                        </a>
-                    </div>
-
+                            <ul class="space-y-3.5 text-sm text-linen/95 font-normal">
+<!-- ... existing code ... -->
                     <!-- Tier 3: 1-on-1 Coaching -->
                     <div class="bg-white/60 rounded-2xl p-8 sm:p-10 border border-obsidian/10 flex flex-col justify-between transition-all duration-300 hover:border-petrol/30 hover:shadow-xl hover:shadow-petrol/5">
                         <div>
-                            <span class="text-[10px] uppercase tracking-[0.2em] text-obsidian/55 font-semibold">03 / Sürekli Takip</span>
-                            <h3 class="font-serif text-2xl text-petrol mt-3">Birebir Danışmanlık</h3>
-                            <p class="text-sm text-obsidian/70 mt-3 leading-relaxed font-light">
+                            <span class="text-[10px] uppercase tracking-[0.2em] text-obsidian/65 font-bold">03 / Sürekli Takip</span>
+                            <h3 class="font-serif text-2xl text-petrol font-semibold mt-3">Birebir Danışmanlık</h3>
+                            <p class="text-sm text-obsidian/75 mt-3 leading-relaxed font-normal">
                                 Düzenli online görüşmeler ve metabolik yanıtınıza göre dinamik güncellenen birebir destek süreci.
                             </p>
                             <div class="my-6 h-px bg-obsidian/10"></div>
-                            <ul class="space-y-3.5 text-sm text-obsidian/80 font-light">
-                                <li class="flex items-start gap-3">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-brass mt-2 shrink-0"></span>
-                                    <span>Düzenli online değerlendirme görüşmeleri</span>
-                                </li>
-                                <li class="flex items-start gap-3">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-brass mt-2 shrink-0"></span>
-                                    <span>Süreç boyunca soru-cevap ve motivasyon desteği</span>
-                                </li>
-                                <li class="flex items-start gap-3">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-brass mt-2 shrink-0"></span>
-                                    <span>İlerlemeye göre revize edilen kişisel planlar</span>
-                                </li>
-                            </ul>
-                        </div>
-                        <a href="https://www.shopier.com" target="_blank" rel="noopener noreferrer" 
+                            <ul class="space-y-3.5 text-sm text-obsidian/85 font-normal">
+<!-- ... existing code ... -->
+                        <a href="https://www.shopier.com/diyetisyenesraartan" target="_blank" rel="noopener noreferrer" 
                            class="mt-10 block text-center px-6 py-3.5 rounded-full border border-petrol/30 text-petrol text-[11px] uppercase tracking-[0.16em] font-semibold hover:bg-petrol hover:text-linen transition-all duration-300">
                             Shopier'de İncele
                         </a>
@@ -400,13 +180,13 @@
             <div class="max-w-7xl mx-auto px-6 lg:px-10">
                 <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 reveal">
                     <div class="max-w-xl">
-                        <span class="text-[11px] uppercase tracking-[0.22em] text-brass-dark font-semibold">Dijital Kütüphane</span>
-                        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-petrol mt-3 font-normal tracking-tight">
+                        <span class="text-[11px] uppercase tracking-[0.22em] text-brass-dark font-bold">Dijital Kütüphane</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-petrol mt-3 font-semibold tracking-tight">
                             Kendi Hızınızda Dönüşüm Rehberleri
                         </h2>
                     </div>
                     <a href="https://www.shopier.com/diyetisyenesraartan" target="_blank" rel="noopener noreferrer" 
-                       class="text-[11px] uppercase tracking-[0.18em] font-semibold text-petrol border-b border-brass pb-1.5 hover:text-brass-dark transition-colors self-start md:self-auto">
+                       class="text-[11px] uppercase tracking-[0.18em] font-bold text-petrol border-b border-brass pb-1.5 hover:text-brass-dark transition-colors self-start md:self-auto">
                         Tüm Shopier Mağazası &rarr;
                     </a>
                 </div>
@@ -420,22 +200,22 @@
                                 <span>E-Kitap</span>
                             </div>
                             <div class="my-auto border-l border-brass/60 pl-4 py-1">
-                                <h3 class="font-serif text-2xl text-linen leading-snug font-normal">
+                                <h3 class="font-serif text-2xl text-linen leading-snug font-semibold">
                                     İnsülin Kapanı Rehberi
                                 </h3>
                             </div>
                             <div class="flex justify-between items-end">
-                                <span class="text-[10px] uppercase tracking-[0.18em] text-linen/60">Dyt. Esra Artan</span>
+                                <span class="text-[10px] uppercase tracking-[0.18em] text-linen/70 font-medium">Dyt. Esra Artan</span>
                                 <span class="w-4 h-px bg-brass/50 mb-1"></span>
                             </div>
                         </div>
-                        <span class="inline-block self-start px-2.5 py-1 rounded bg-petrol/8 text-petrol text-[10px] uppercase tracking-[0.12em] font-semibold mb-3">
+                        <span class="inline-block self-start px-2.5 py-1 rounded bg-petrol/10 text-petrol text-[10px] uppercase tracking-[0.12em] font-bold mb-3">
                             Kimler için? Tatlı krizi & yorgunluk yaşayanlar
                         </span>
-                        <p class="text-sm text-obsidian/75 font-light leading-relaxed mb-5 flex-grow">
+                        <p class="text-sm text-obsidian/80 font-normal leading-relaxed mb-5 flex-grow">
                             Yemek sonrası uyku bastırması ve karın çevresi direncinin arkasındaki insülin döngüsünü adım adım kırmanın yolları.
                         </p>
-                        <a href="https://www.shopier.com" target="_blank" rel="noopener noreferrer" 
+                        <a href="https://www.shopier.com/diyetisyenesraartan" target="_blank" rel="noopener noreferrer" 
                            class="w-full text-center px-5 py-3 rounded-full bg-petrol text-linen text-[11px] uppercase tracking-[0.15em] font-semibold hover:bg-brass transition-colors duration-300">
                             Satın Al
                         </a>
@@ -449,22 +229,22 @@
                                 <span>E-Kitap</span>
                             </div>
                             <div class="my-auto border-l border-brass/60 pl-4 py-1">
-                                <h3 class="font-serif text-2xl text-linen leading-snug font-normal">
+                                <h3 class="font-serif text-2xl text-linen leading-snug font-semibold">
                                     Fonksiyonel Akıllı Tabak Metodu
                                 </h3>
                             </div>
                             <div class="flex justify-between items-end">
-                                <span class="text-[10px] uppercase tracking-[0.18em] text-linen/60">Dyt. Esra Artan</span>
+                                <span class="text-[10px] uppercase tracking-[0.18em] text-linen/70 font-medium">Dyt. Esra Artan</span>
                                 <span class="w-4 h-px bg-brass/50 mb-1"></span>
                             </div>
                         </div>
-                        <span class="inline-block self-start px-2.5 py-1 rounded bg-petrol/8 text-petrol text-[10px] uppercase tracking-[0.12em] font-semibold mb-3">
+                        <span class="inline-block self-start px-2.5 py-1 rounded bg-petrol/10 text-petrol text-[10px] uppercase tracking-[0.12em] font-bold mb-3">
                             Kimler için? Kalori saymaktan yorulanlar
                         </span>
-                        <p class="text-sm text-obsidian/75 font-light leading-relaxed mb-5 flex-grow">
+                        <p class="text-sm text-obsidian/80 font-normal leading-relaxed mb-5 flex-grow">
                             Dışarıda veya evde, kan şekerini saatlerce dengede tutan sürdürülebilir öğün birleştirme sistemi.
                         </p>
-                        <a href="https://www.shopier.com" target="_blank" rel="noopener noreferrer" 
+                        <a href="https://www.shopier.com/diyetisyenesraartan" target="_blank" rel="noopener noreferrer" 
                            class="w-full text-center px-5 py-3 rounded-full bg-petrol text-linen text-[11px] uppercase tracking-[0.15em] font-semibold hover:bg-brass transition-colors duration-300">
                             Satın Al
                         </a>
@@ -478,22 +258,22 @@
                                 <span>E-Kitap</span>
                             </div>
                             <div class="my-auto border-l border-brass/60 pl-4 py-1">
-                                <h3 class="font-serif text-2xl text-linen leading-snug font-normal">
+                                <h3 class="font-serif text-2xl text-linen leading-snug font-semibold">
                                     Hücresel Hareket Protokolü
                                 </h3>
                             </div>
                             <div class="flex justify-between items-end">
-                                <span class="text-[10px] uppercase tracking-[0.18em] text-linen/60">Dyt. Esra Artan</span>
+                                <span class="text-[10px] uppercase tracking-[0.18em] text-linen/70 font-medium">Dyt. Esra Artan</span>
                                 <span class="w-4 h-px bg-brass/50 mb-1"></span>
                             </div>
                         </div>
-                        <span class="inline-block self-start px-2.5 py-1 rounded bg-petrol/8 text-petrol text-[10px] uppercase tracking-[0.12em] font-semibold mb-3">
+                        <span class="inline-block self-start px-2.5 py-1 rounded bg-petrol/10 text-petrol text-[10px] uppercase tracking-[0.12em] font-bold mb-3">
                             Kimler için? Dirençli kilo & masa başı çalışanlar
                         </span>
-                        <p class="text-sm text-obsidian/75 font-light leading-relaxed mb-5 flex-grow">
+                        <p class="text-sm text-obsidian/80 font-normal leading-relaxed mb-5 flex-grow">
                             Saatlerce spor yapmadan, doğru zamanlanmış günlük hareketlerle insülin duyarlılığını artırma protokolü.
                         </p>
-                        <a href="https://www.shopier.com" target="_blank" rel="noopener noreferrer" 
+                        <a href="https://www.shopier.com/diyetisyenesraartan" target="_blank" rel="noopener noreferrer" 
                            class="w-full text-center px-5 py-3 rounded-full bg-petrol text-linen text-[11px] uppercase tracking-[0.15em] font-semibold hover:bg-brass transition-colors duration-300">
                             Satın Al
                         </a>
@@ -507,22 +287,22 @@
                                 <span>E-Kitap</span>
                             </div>
                             <div class="my-auto border-l border-brass/60 pl-4 py-1">
-                                <h3 class="font-serif text-2xl text-linen leading-snug font-normal">
+                                <h3 class="font-serif text-2xl text-linen leading-snug font-semibold">
                                     Kök Sebebin Keşfi
                                 </h3>
                             </div>
                             <div class="flex justify-between items-end">
-                                <span class="text-[10px] uppercase tracking-[0.18em] text-linen/60">Dyt. Esra Artan</span>
+                                <span class="text-[10px] uppercase tracking-[0.18em] text-linen/70 font-medium">Dyt. Esra Artan</span>
                                 <span class="w-4 h-px bg-brass/50 mb-1"></span>
                             </div>
                         </div>
-                        <span class="inline-block self-start px-2.5 py-1 rounded bg-petrol/8 text-petrol text-[10px] uppercase tracking-[0.12em] font-semibold mb-3">
+                        <span class="inline-block self-start px-2.5 py-1 rounded bg-petrol/10 text-petrol text-[10px] uppercase tracking-[0.12em] font-bold mb-3">
                             Kimler için? Bedenini tanımak isteyenler
                         </span>
-                        <p class="text-sm text-obsidian/75 font-light leading-relaxed mb-5 flex-grow">
+                        <p class="text-sm text-obsidian/80 font-normal leading-relaxed mb-5 flex-grow">
                             Tahlillerinizdeki sessiz sinyalleri, stres, uyku ve beslenme eksenindeki bağlantıları anlamanız için başlangıç rehberi.
                         </p>
-                        <a href="https://www.shopier.com" target="_blank" rel="noopener noreferrer" 
+                        <a href="https://www.shopier.com/diyetisyenesraartan" target="_blank" rel="noopener noreferrer" 
                            class="w-full text-center px-5 py-3 rounded-full bg-petrol text-linen text-[11px] uppercase tracking-[0.15em] font-semibold hover:bg-brass transition-colors duration-300">
                             Satın Al
                         </a>
@@ -535,44 +315,44 @@
         <section id="surec" class="py-24 lg:py-32 bg-petrol text-linen">
             <div class="max-w-7xl mx-auto px-6 lg:px-10">
                 <div class="max-w-2xl mb-16 reveal">
-                    <span class="text-[11px] uppercase tracking-[0.22em] text-brass-light font-semibold">Şeffaf İşleyiş</span>
-                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-linen mt-3 font-normal tracking-tight">
+                    <span class="text-[11px] uppercase tracking-[0.22em] text-brass-light font-bold">Şeffaf İşleyiş</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-linen mt-3 font-semibold tracking-tight">
                         4 Adımda Kişiye Özel Yol Haritası
                     </h2>
-                    <p class="text-linen/70 mt-4 font-light leading-relaxed">
+                    <p class="text-linen/80 mt-4 font-normal leading-relaxed">
                         Siparişinizden plan teslimine kadar her aşama net, planlı ve tamamen bilimsel veriler ışığında ilerler.
                     </p>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8 reveal">
                     <div class="border-t border-brass/50 pt-7">
-                        <span class="font-serif text-4xl text-brass-light font-normal">01.</span>
-                        <h3 class="font-serif text-xl text-linen mt-4">Sipariş & Anamnez Formu</h3>
-                        <p class="text-sm text-linen/70 mt-3 leading-relaxed font-light">
+                        <span class="font-serif text-4xl text-brass-light font-semibold">01.</span>
+                        <h3 class="font-serif text-xl text-linen font-semibold mt-4">Sipariş & Anamnez Formu</h3>
+                        <p class="text-sm text-linen/80 mt-3 leading-relaxed font-normal">
                             Shopier üzerinden kaydınız tamamlandıktan sonra sağlık öykünüzü ve rutininizi detaylandıran form size iletilir.
                         </p>
                     </div>
 
                     <div class="border-t border-brass/50 pt-7">
-                        <span class="font-serif text-4xl text-brass-light font-normal">02.</span>
-                        <h3 class="font-serif text-xl text-linen mt-4">Kan Tahlili Gönderimi</h3>
-                        <p class="text-sm text-linen/70 mt-3 leading-relaxed font-light">
+                        <span class="font-serif text-4xl text-brass-light font-semibold">02.</span>
+                        <h3 class="font-serif text-xl text-linen font-semibold mt-4">Kan Tahlili Gönderimi</h3>
+                        <p class="text-sm text-linen/80 mt-3 leading-relaxed font-normal">
                             Son dönemde yaptırmış olduğunuz güncel kan tahlili sonuçlarınız güvenli kanaldan değerlendirmeye alınır.
                         </p>
                     </div>
 
                     <div class="border-t border-brass/50 pt-7">
-                        <span class="font-serif text-4xl text-brass-light font-normal">03.</span>
-                        <h3 class="font-serif text-xl text-linen mt-4">Fonksiyonel Analiz</h3>
-                        <p class="text-sm text-linen/70 mt-3 leading-relaxed font-light">
+                        <span class="font-serif text-4xl text-brass-light font-semibold">03.</span>
+                        <h3 class="font-serif text-xl text-linen font-semibold mt-4">Fonksiyonel Analiz</h3>
+                        <p class="text-sm text-linen/80 mt-3 leading-relaxed font-normal">
                             Semptomlarınız, anamnez bilgileriniz ve tahlil değerleriniz kök sebep bakış açısıyla detaylıca incelenir.
                         </p>
                     </div>
 
                     <div class="border-t border-brass/50 pt-7">
-                        <span class="font-serif text-4xl text-brass-light font-normal">04.</span>
-                        <h3 class="font-serif text-xl text-linen mt-4">Yol Haritası Teslimi</h3>
-                        <p class="text-sm text-linen/70 mt-3 leading-relaxed font-light">
+                        <span class="font-serif text-4xl text-brass-light font-semibold">04.</span>
+                        <h3 class="font-serif text-xl text-linen font-semibold mt-4">Yol Haritası Teslimi</h3>
+                        <p class="text-sm text-linen/80 mt-3 leading-relaxed font-normal">
                             Hayatınıza kolayca adapte edebileceğiniz kişiye özel beslenme ve yaşam tarzı dosyanız tarafınıza teslim edilir.
                         </p>
                     </div>
@@ -592,47 +372,26 @@
                                  class="w-full h-full object-cover"
                                  onerror="this.src='https://placehold.co/800x1000/ECE8DF/0F333B?text=Dyt.+Esra+Artan'">
                             <div class="absolute bottom-5 left-5 right-5 bg-linen/95 backdrop-blur-md px-6 py-4 rounded-xl border border-obsidian/10">
-                                <p class="font-serif text-xl text-petrol leading-none">Diyetisyen Esra Artan</p>
-                                <p class="text-[10px] uppercase tracking-[0.2em] text-brass-dark mt-2 font-semibold">Hacettepe Üniversitesi • 2022</p>
+                                <p class="font-serif text-xl text-petrol font-semibold leading-none">Diyetisyen Esra Artan</p>
+                                <p class="text-[10px] uppercase tracking-[0.2em] text-brass-dark mt-2 font-bold">Hacettepe Üniversitesi • 2022</p>
                             </div>
                         </div>
                     </div>
 
                     <!-- Bio Copy -->
                     <div class="lg:col-span-7 space-y-6">
-                        <span class="text-[11px] uppercase tracking-[0.22em] text-brass-dark font-semibold">Hakkımda</span>
-                        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-petrol font-normal tracking-tight leading-tight">
+                        <span class="text-[11px] uppercase tracking-[0.22em] text-brass-dark font-bold">Hakkımda</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-petrol font-semibold tracking-tight leading-tight">
                             Rakamların Ötesinde, Bedeninizin Hikâyesine Odaklanıyorum
                         </h2>
-                        <div class="space-y-4 text-obsidian/75 leading-relaxed font-light text-base sm:text-lg">
-                            <p>
-                                2022 yılında <strong class="font-semibold text-petrol">Hacettepe Üniversitesi Beslenme ve Diyetetik</strong> bölümünden mezun oldum. Çalışmalarımda tek tip listelerle geçici sonuçlar üretmek yerine, bedenin metabolik ve hormonal sinyallerini doğru okumaya dayanan fonksiyonel bir yaklaşım benimsiyorum.
-                            </p>
-                            <p>
-                                İnsülin direnci, yemek sonrası çöken yorgunluk ve dirençli kilo gibi şikâyetler çoğu zaman "daha az yiyerek" çözülemez. Asıl dönüşüm, kan tahlillerinizin ve günlük yaşam öykünüzün işaret ettiği kök sebepleri fark ettiğinizde başlar.
-                            </p>
-                            <p>
-                                Amacım; size yasaklarla dolu bir diyet listesi vermek değil, kendi metabolizmanızı anlamanızı sağlayarak ömür boyu güvenle sürdürebileceğiniz dengeli bir yaşam haritası sunmak.
-                            </p>
-                        </div>
-                        <div class="pt-6 border-t border-obsidian/10 flex flex-wrap items-center gap-6">
-                            <a href="https://instagram.com/insulindirencidiyetisyeni_" target="_blank" rel="noopener noreferrer" 
-                               class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.16em] font-semibold text-petrol hover:text-brass-dark transition-colors">
-                                <span>@insulindirencidiyetisyeni_</span>
-                                <span>&rarr;</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
+                        <div class="space-y-4 text-obsidian/80 leading-relaxed font-normal text-base sm:text-lg">
+<!-- ... existing code ... -->
         <!-- 8. Interactive FAQ Accordion -->
         <section id="sss" class="py-24 lg:py-32 bg-linen-muted/70 border-t border-obsidian/10">
             <div class="max-w-4xl mx-auto px-6 lg:px-10 reveal">
                 <div class="text-center mb-14">
-                    <span class="text-[11px] uppercase tracking-[0.22em] text-brass-dark font-semibold">Sıkça Sorulan Sorular</span>
-                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-petrol mt-3 font-normal tracking-tight">
+                    <span class="text-[11px] uppercase tracking-[0.22em] text-brass-dark font-bold">Sıkça Sorulan Sorular</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-petrol mt-3 font-semibold tracking-tight">
                         Aklınızdaki Soruları Yanıtlayalım
                     </h2>
                 </div>
@@ -641,12 +400,12 @@
                     <!-- FAQ 1: Blood test -->
                     <div class="faq-item py-6">
                         <button class="faq-trigger w-full flex items-center justify-between text-left gap-6 focus:outline-none">
-                            <span class="font-serif text-xl text-petrol">Kişiye Özel Yol Haritası için kan tahlili zorunlu mu?</span>
-                            <span class="faq-icon text-2xl font-light text-brass shrink-0">+</span>
+                            <span class="font-serif text-xl text-petrol font-semibold">Kişiye Özel Yol Haritası için kan tahlili zorunlu mu?</span>
+                            <span class="faq-icon text-2xl font-normal text-brass shrink-0">+</span>
                         </button>
                         <div class="faq-content">
                             <div class="faq-inner">
-                                <p class="pt-4 text-obsidian/75 font-light leading-relaxed">
+                                <p class="pt-4 text-obsidian/80 font-normal leading-relaxed">
                                     Kök sebep odaklı bir değerlendirmenin sağlıklı yapılabilmesi için son 3-6 ay içinde yapılmış güncel kan tahlilleri büyük önem taşır. Elinizde güncel tahlil yoksa, anamnez formunuz incelendikten sonra hangi parametrelerin görülmesinin faydalı olacağı konusunda size bilgi verilir.
                                 </p>
                             </div>
@@ -656,12 +415,12 @@
                     <!-- FAQ 2: Medication -->
                     <div class="faq-item py-6">
                         <button class="faq-trigger w-full flex items-center justify-between text-left gap-6 focus:outline-none">
-                            <span class="font-serif text-xl text-petrol">Düzenli ilaç kullanıyorum, bu süreç bana uygun mu?</span>
-                            <span class="faq-icon text-2xl font-light text-brass shrink-0">+</span>
+                            <span class="font-serif text-xl text-petrol font-semibold">Düzenli ilaç kullanıyorum, bu süreç bana uygun mu?</span>
+                            <span class="faq-icon text-2xl font-normal text-brass shrink-0">+</span>
                         </button>
                         <div class="faq-content">
                             <div class="faq-inner">
-                                <p class="pt-4 text-obsidian/75 font-light leading-relaxed">
+                                <p class="pt-4 text-obsidian/80 font-normal leading-relaxed">
                                     Evet, anamnez formunda kullandığınız tüm ilaçları ve doktor tanılarınızı detaylıca belirtirsiniz. Hazırlanan beslenme ve yaşam tarzı yol haritası mevcut tedavinizi destekleyecek şekilde planlanır; ilaç dozları veya değişimleri konusunda her zaman hekiminizin yönlendirmesi esastır.
                                 </p>
                             </div>
@@ -671,12 +430,12 @@
                     <!-- FAQ 3: Delivery time -->
                     <div class="faq-item py-6">
                         <button class="faq-trigger w-full flex items-center justify-between text-left gap-6 focus:outline-none">
-                            <span class="font-serif text-xl text-petrol">E-kitapların ve Yol Haritası'nın teslimat süresi nedir?</span>
-                            <span class="faq-icon text-2xl font-light text-brass shrink-0">+</span>
+                            <span class="font-serif text-xl text-petrol font-semibold">E-kitapların ve Yol Haritası'nın teslimat süresi nedir?</span>
+                            <span class="faq-icon text-2xl font-normal text-brass shrink-0">+</span>
                         </button>
                         <div class="faq-content">
                             <div class="faq-inner">
-                                <p class="pt-4 text-obsidian/75 font-light leading-relaxed">
+                                <p class="pt-4 text-obsidian/80 font-normal leading-relaxed">
                                     Dijital kitaplar (e-kitaplar) siparişinizin tamamlanmasının hemen ardından Shopier üzerinden e-posta adresinize anında PDF olarak iletilir. Kişiye Özel Yol Haritası ise anamnez formunuz ve kan tahlilleriniz eksiksiz ulaştıktan sonra detaylı analiz sürecinin ardından 3-5 iş günü içerisinde teslim edilir.
                                 </p>
                             </div>
@@ -686,12 +445,12 @@
                     <!-- FAQ 4: Refunds & Shopier security -->
                     <div class="faq-item py-6">
                         <button class="faq-trigger w-full flex items-center justify-between text-left gap-6 focus:outline-none">
-                            <span class="font-serif text-xl text-petrol">Shopier ödemesi güvenli mi, iade koşulları nasıldır?</span>
-                            <span class="faq-icon text-2xl font-light text-brass shrink-0">+</span>
+                            <span class="font-serif text-xl text-petrol font-semibold">Shopier ödemesi güvenli mi, iade koşulları nasıldır?</span>
+                            <span class="faq-icon text-2xl font-normal text-brass shrink-0">+</span>
                         </button>
                         <div class="faq-content">
                             <div class="faq-inner">
-                                <p class="pt-4 text-obsidian/75 font-light leading-relaxed">
+                                <p class="pt-4 text-obsidian/80 font-normal leading-relaxed">
                                     Tüm ödemeler 256-bit SSL korumalı, BDDK lisanslı altyapıya sahip Shopier güvencesiyle gerçekleştirilir; kart bilgileriniz tarafımızla paylaşılmaz. Dijital içerikler ve kişiye özel hazırlanan danışmanlık hizmetleri niteliği gereği teslimat veya çalışma başlangıcı sonrasında iade kapsamı dışındadır.
                                 </p>
                             </div>
@@ -705,102 +464,9 @@
         <section class="py-24 lg:py-28 bg-petrol text-linen relative overflow-hidden">
             <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-brass/10 rounded-full blur-3xl pointer-events-none"></div>
             <div class="max-w-4xl mx-auto px-6 lg:px-10 text-center relative z-10 reveal">
-                <span class="text-[11px] uppercase tracking-[0.22em] text-brass-light font-semibold">İlk Adımı Atın</span>
-                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-linen mt-4 font-normal leading-tight">
+                <span class="text-[11px] uppercase tracking-[0.22em] text-brass-light font-bold">İlk Adımı Atın</span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-linen mt-4 font-semibold leading-tight">
                     Bedeninizin sinyallerini ertelemeyi bırakın, kök sebebi birlikte çözelim.
                 </h2>
-                <p class="text-linen/75 mt-5 text-base sm:text-lg font-light max-w-2xl mx-auto leading-relaxed">
-                    İster kendi hızınızda dijital rehberlerimizle başlayın, ister kan tahlilleriniz ışığında size özel yol haritanızı bugün oluşturun.
-                </p>
-                <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-                    <a href="https://www.shopier.com/diyetisyenesraartan/54113396" target="_blank" rel="noopener noreferrer" 
-                       class="pointer-events-auto cursor-pointer w-full sm:w-auto px-10 py-4 rounded-full bg-brass text-white text-xs uppercase tracking-[0.16em] font-semibold hover:bg-brass-dark transition-all duration-300 shadow-lg">
-                        Shopier'den Başla
-                    </a>
-                    <a href="https://www.shopier.com/diyetisyenesraartan" target="_blank" rel="noopener noreferrer" 
-                       class="pointer-events-auto cursor-pointer w-full sm:w-auto px-10 py-4 rounded-full border border-linen/30 text-linen text-xs uppercase tracking-[0.16em] font-semibold hover:bg-linen/10 transition-all duration-300">
-                        E-Kitapları İncele
-                    </a>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Minimal Footer -->
-    <footer class="bg-petrol-dark text-linen py-12 border-t border-linen/10">
-        <div class="max-w-7xl mx-auto px-6 lg:px-10">
-            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 pb-8 border-b border-linen/10">
-                <div>
-                    <p class="font-serif text-xl text-linen tracking-tight">Esra Artan</p>
-                    <p class="text-[10px] uppercase tracking-[0.2em] text-brass-light mt-1 font-semibold">İnsülin Direnci Diyetisyeni</p>
-                </div>
-
-                <div class="flex flex-wrap items-center gap-6 text-[11px] uppercase tracking-[0.16em] font-semibold">
-                    <a href="https://instagram.com/insulindirencidiyetisyeni_" target="_blank" rel="noopener noreferrer" 
-                       class="text-linen/80 hover:text-brass-light transition-colors">
-                        Instagram: @insulindirencidiyetisyeni_
-                    </a>
-                    <a href="https://www.shopier.com/diyetisyenesraartan" target="_blank" rel="noopener noreferrer" 
-                       class="text-linen/80 hover:text-brass-light transition-colors">
-                        Shopier Mağaza
-                    </a>
-                </div>
-            </div>
-
-            <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-linen/45 font-light">
-                <p>© 2026 Dyt. Esra Artan. Tüm hakları saklıdır.</p>
-                <p>Bu sitedeki içerikler bilgilendirme amaçlıdır, tıbbi teşhis yerine geçmez.</p>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Interactive JavaScript: Mobile Menu, FAQ Accordion, Scroll Reveal -->
-    <script>
-        // Mobile Menu Toggle
-        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        const mobileLinks = document.querySelectorAll('.mobile-link');
-
-        mobileMenuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
-
-        mobileLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
-            });
-        });
-
-        // FAQ Accordion Logic
-        const faqItems = document.querySelectorAll('.faq-item');
-        faqItems.forEach(item => {
-            const trigger = item.querySelector('.faq-trigger');
-            trigger.addEventListener('click', () => {
-                const isActive = item.classList.contains('active');
-                faqItems.forEach(other => other.classList.remove('active'));
-                if (!isActive) {
-                    item.classList.add('active');
-                }
-            });
-        });
-
-        // Subtle Scroll Reveal via IntersectionObserver
-        const revealElements = document.querySelectorAll('.reveal');
-        const observerOptions = {
-            threshold: 0.12,
-            rootMargin: '0px 0px -40px 0px'
-        };
-
-        const revealObserver = new IntersectionObserver((entries, observer) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, observerOptions);
-
-        revealElements.forEach(el => revealObserver.observe(el));
-    </script>
-</body>
-</html>
+                <p class="text-linen/85 mt-5 text-base sm:text-lg font-normal max-w-2xl mx-auto leading-relaxed">
+<!-- ... existing code ... -->
