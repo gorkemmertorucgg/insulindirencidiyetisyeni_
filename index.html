@@ -5,6 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Diyetisyen Esra Artan | Kök Sebep Odaklı Fonksiyonel Beslenme</title>
   <meta name="description" content="Diyetisyen Esra Artan ile insülin direnci, kan tahlili odaklı fonksiyonel beslenme, kişiye özel yol haritası ve dijital dönüşüm rehberleri." />
+  <meta name="theme-color" content="#0F333B" />
+
+  <!-- Sekme Logosu (Favicon - Petrol Mavisi & Pirinç EA Monogramı) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F333B'/%3E%3Crect x='4' y='4' width='56' height='56' rx='10' fill='none' stroke='%23B89352' stroke-width='1.8' stroke-opacity='0.75'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia, serif' font-size='26' font-weight='600' letter-spacing='1.5' fill='%23B89352'%3EEA%3C/text%3E%3C/svg%3E" />
+
+  <!-- WhatsApp, Instagram & Sosyal Medya Link Kartı (Open Graph) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:site_name" content="Diyetisyen Esra Artan" />
+  <meta property="og:title" content="Diyetisyen Esra Artan | Kök Sebep Odaklı Fonksiyonel Beslenme" />
+  <meta property="og:description" content="Kan tahlillerinizi fonksiyonel bir bakış açısıyla analiz ederek, geçici listeler yerine bedeninize özel sürdürülebilir bir yol haritası ve dijital dönüşüm rehberleri." />
+  <meta property="og:url" content="https://gorkemmertorucgg.github.io/insulindirencidiyetisyeni/" />
+  <meta property="og:image" content="https://gorkemmertorucgg.github.io/insulindirencidiyetisyeni/esra-artan.jpg" />
+  <meta property="og:image:alt" content="Diyetisyen Esra Artan" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Diyetisyen Esra Artan | Kök Sebep Odaklı Fonksiyonel Beslenme" />
+  <meta name="twitter:description" content="Kan tahlillerinizi fonksiyonel bir bakış açısıyla analiz ederek, geçici listeler yerine bedeninize özel sürdürülebilir bir yol haritası oluşturuyoruz." />
+  <meta name="twitter:image" content="https://gorkemmertorucgg.github.io/insulindirencidiyetisyeni/esra-artan.jpg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -184,7 +203,7 @@
       transform: translateY(-2px);
     }
 
-    /* Navbar */
+    /* Navbar & İnce Pirinç İlerleme Çubuğu */
     .navbar {
       position: sticky;
       top: 0;
@@ -193,6 +212,25 @@
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
+    }
+
+    .scroll-progress-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2.5px;
+      background: transparent;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .scroll-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #9A773D 0%, #B89352 55%, #E3C78E 100%);
+      box-shadow: 0 0 8px rgba(184, 147, 82, 0.45);
+      transition: width 0.08s linear;
     }
 
     .nav-inner {
@@ -1972,6 +2010,11 @@
         YOL HARİTASI AL
       </a>
     </div>
+
+    <!-- İnce Pirinç İlerleme Çubuğu -->
+    <div class="scroll-progress-track" aria-hidden="true">
+      <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+    </div>
   </header>
 
   <!-- Hero -->
@@ -2610,6 +2653,18 @@
   </div>
 
   <script>
+    // İnce Pirinç İlerleme Çubuğu
+    const scrollProgressBar = document.getElementById('scrollProgressBar');
+    function updateScrollProgress() {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      scrollProgressBar.style.width = pct + '%';
+    }
+    window.addEventListener('scroll', updateScrollProgress, { passive: true });
+    window.addEventListener('resize', updateScrollProgress, { passive: true });
+    updateScrollProgress();
+
     // Mobile Menu
     const mobileToggle = document.getElementById('mobileToggle');
     const mobileMenu = document.getElementById('mobileMenu');
