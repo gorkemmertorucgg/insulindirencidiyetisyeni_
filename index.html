@@ -1506,12 +1506,71 @@
             border-radius: var(--radius-lg);
             overflow: hidden;
             background: linear-gradient(155deg, var(--petrol) 0%, var(--petrol-deep) 100%);
-            border: 1.5px solid rgba(184, 147, 82, 0.48);
+            border: 1px solid rgba(184, 147, 82, 0.32);
             aspect-ratio: 3 / 4;
-            box-shadow: var(--shadow-elevated);
+            box-shadow: 0 22px 48px -18px rgba(9, 33, 39, 0.2);
             display: flex;
             align-items: center;
             justify-content: center;
+        }
+
+        .portrait-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            filter: contrast(0.98) brightness(1.03) saturate(0.96);
+        }
+
+        .portrait-monogram {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 36px;
+            color: var(--bg-linen);
+        }
+
+        .portrait-monogram.show {
+            display: flex;
+        }
+
+        .portrait-monogram-circle {
+            width: 118px;
+            height: 118px;
+            border-radius: 50%;
+            border: 1.5px solid var(--brass);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-serif);
+            font-size: 2.6rem;
+            font-weight: 700;
+            color: var(--brass-light);
+            margin-bottom: 20px;
+            background-color: rgba(184, 147, 82, 0.08);
+        }
+
+        .portrait-scrim {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 44px 24px 18px;
+            background: linear-gradient(to top, rgba(9, 33, 39, 0.68) 0%, rgba(9, 33, 39, 0.22) 55%, rgba(9, 33, 39, 0) 100%);
+            pointer-events: none;
+            display: flex;
+            align-items: flex-end;
+            justify-content: flex-start;
+        }
+
+        .portrait-signature {
+            font-family: var(--font-serif);
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            color: rgba(247, 245, 240, 0.88);
         }
 
         .portrait-frame img {
@@ -2055,134 +2114,7 @@
                         <a href="https://www.shopier.com/diyetisyenesraartan"
                            target="_blank"
                            rel="noopener noreferrer"
-                           class="btn btn-outline">
-                            Dijital Kitapları İncele
-                        </a>
-                    </div>
-
-                    <blockquote class="hero-quote">
-                        <p>“Bedeniniz size karşı savaşmıyor; sadece duyulmak istiyor. Doğru sinyalleri okuduğunuzda, iyileşme bir mücadele değil doğal bir sonuçtur.”</p>
-                        <footer>— Diyetisyen Esra Artan</footer>
-                    </blockquote>
-                </div>
-
-                <!-- 3-Column Trust Bar -->
-                <div class="trust-bar reveal visible">
-                    <div class="trust-item">
-                        <p class="trust-item-title">Hacettepe Üniversitesi 2022</p>
-                        <p class="trust-item-sub">Beslenme ve Diyetetik Mezunu</p>
-                    </div>
-                    <div class="trust-item">
-                        <p class="trust-item-title">Kök Sebep Yaklaşımı</p>
-                        <p class="trust-item-sub">Semptom Değil Mekanizma Odaklı</p>
-                    </div>
-                    <div class="trust-item">
-                        <p class="trust-item-title">Kan Tahlili Odaklı Analiz</p>
-                        <p class="trust-item-sub">Kişiselleştirilmiş Strateji</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================================================================
-             3. YAKLAŞIM / COMPARISON SECTION (#yaklasim)
-             ================================================================== -->
-        <section id="yaklasim" class="section-padding approach-section">
-            <div class="container">
-                <div class="text-center reveal">
-                    <span class="section-eyebrow">Bakış Açısı Farkı</span>
-                    <h2 class="section-title">Neden Klasik Diyetler Çalışmıyor?</h2>
-                    <p class="section-subtitle mx-auto">
-                        Aynı kaloriyi kısıtlayıp her seferinde başa dönmenin sebebi disiplinsizlik değil; insülin direnci ve hücresel yorgunluğu göz ardı eden standart yaklaşımlardır.
-                    </p>
-                </div>
-
-                <div class="comparison-grid reveal">
-                    <div class="compare-card old">
-                        <div class="compare-header">
-                            <span class="compare-badge">Eski Paradigma</span>
-                            <span class="compare-icon">✕</span>
-                        </div>
-                        <h3>Geleneksel Kalori Döngüsü</h3>
-                        <ul class="compare-list">
-                            <li>
-                                <span class="list-mark">✕</span>
-                                <span>Herkese aynı kalıpta verilen, sürdürülemez ve yasaklarla dolu standart listeler.</span>
-                            </li>
-                            <li>
-                                <span class="list-mark">✕</span>
-                                <span>Kan tahlillerinin sadece laboratuvar referans aralığına bakılarak geçiştirilmesi.</span>
-                            </li>
-                            <li>
-                                <span class="list-mark">✕</span>
-                                <span>Gün boyu süren açlık ve tatlı krizleriyle yıpratıcı bir irade savaşı.</span>
-                            </li>
-                            <li>
-                                <span class="list-mark">✕</span>
-                                <span>Liste bırakıldığı anda verilen kiloların fazlasıyla geri alınması.</span>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div class="compare-card new">
-                        <div class="compare-header">
-                            <span class="compare-badge">Fonksiyonel Yaklaşım</span>
-                            <span class="compare-icon">✓</span>
-                        </div>
-                        <h3>Kök Sebep &amp; Metabolik Denge</h3>
-                        <ul class="compare-list">
-                            <li>
-                                <span class="list-mark">✓</span>
-                                <span>Kan tahlillerinin yalnızca referans değil, optimal fonksiyonel aralıklarla okunması.</span>
-                            </li>
-                            <li>
-                                <span class="list-mark">✓</span>
-                                <span>İnsülin ve kan şekeri ritmini düzenleyen bilimsel, kişiselleştirilmiş stratejiler.</span>
-                            </li>
-                            <li>
-                                <span class="list-mark">✓</span>
-                                <span>Aç kalmadan ve yasaklara hapsolmadan sürdürülebilir Akıllı Tabak mimarisi.</span>
-                            </li>
-                            <li>
-                                <span class="list-mark">✓</span>
-                                <span>Kalıcı hücresel enerji artışı, zihin berraklığı ve metabolik esneklik.</span>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================================================================
-             4. HİZMET MODELLERİ (#hizmetler)
-             ================================================================== -->
-        <section id="hizmetler" class="section-padding">
-            <div class="container">
-                <div class="reveal">
-                    <span class="section-eyebrow">Hizmet Modelleri</span>
-                    <h2 class="section-title">İhtiyacınıza En Uygun Adımı Seçin</h2>
-                    <p class="section-subtitle">
-                        İster kendi hızınızda dijital rehberlerimizle başlayın, ister kan tahlilleriniz ışığında size özel bir stratejiyle ilerleyin.
-                    </p>
-                </div>
-
-                <div class="services-grid reveal">
-                    <!-- Service 1 -->
-                    <div class="service-card">
-                        <div>
-                            <span class="service-eyebrow">Kendi Hızında</span>
-                            <h3>Dijital Kitaplar</h3>
-                            <p class="service-desc">
-                                Kendi kendine uygulanabilir, bilimsel temelli ve adım adım yol gösteren PDF eğitim rehberleri.
-                            </p>
-                            <div class="service-divider"></div>
-                            <ul class="service-features">
-                                <li><span class="check">✓</span><span>Satın alma sonrası Shopier üzerinden anında cihaza PDF indirme</span></li>
-                                <li><span class="check">✓</span><span>İnsülin direnci &amp; kan şekeri dengesi protokolleri</span></li>
-                                <li><span class="check">✓</span><span>Günlük hayata kolayca uyarlanabilir pratik sistemler</span></li>
-                            </ul>
-                        </div>
-                        <a href="#ekitaplar" class="btn btn-outline btn-full">
+                           class="btn btn-outline btn-full">
                             Kitapları İncele
                         </a>
                     </div>
@@ -2546,11 +2478,9 @@
                              onerror="this.style.display='none'; this.nextElementSibling.classList.add('show');">
                         <div class="portrait-monogram">
                             <div class="portrait-monogram-circle">EA</div>
-                            <p style="font-family: var(--font-serif); font-size: 1.32rem; font-weight: 600;">Diyetisyen Esra Artan</p>
                         </div>
-                        <div class="portrait-caption">
-                            <p class="portrait-caption-name">Diyetisyen Esra Artan</p>
-                            <p class="portrait-caption-sub">Hacettepe Üniversitesi • 2022</p>
+                        <div class="portrait-scrim">
+                            <span class="portrait-signature">Dyt. Esra Artan</span>
                         </div>
                     </div>
 
