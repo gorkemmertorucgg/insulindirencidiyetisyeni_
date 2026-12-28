@@ -1497,7 +1497,7 @@
         .about-grid {
             display: grid;
             grid-template-columns: 5fr 7fr;
-            gap: 68px;
+            gap: 64px;
             align-items: center;
         }
 
@@ -1506,8 +1506,8 @@
             border-radius: var(--radius-lg);
             overflow: hidden;
             background: linear-gradient(155deg, var(--petrol) 0%, var(--petrol-deep) 100%);
-            border: 1px solid var(--border-hairline);
-            aspect-ratio: 4 / 5;
+            border: 1.5px solid rgba(184, 147, 82, 0.48);
+            aspect-ratio: 3 / 4;
             box-shadow: var(--shadow-elevated);
             display: flex;
             align-items: center;
@@ -1518,6 +1518,8 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
+            object-position: center top;
+            filter: contrast(0.98) brightness(1.03) saturate(0.96);
         }
 
         .portrait-monogram {
@@ -1555,11 +1557,11 @@
             bottom: 20px;
             left: 20px;
             right: 20px;
-            background-color: rgba(253, 252, 250, 0.94);
+            background-color: rgba(253, 252, 250, 0.95);
             backdrop-filter: blur(10px);
             padding: 16px 22px;
             border-radius: var(--radius-sm);
-            border: 1px solid var(--border-hairline);
+            border: 1px solid rgba(184, 147, 82, 0.32);
         }
 
         .portrait-caption-name {
@@ -1579,33 +1581,73 @@
         }
 
         .about-content p {
-            font-size: 1.01rem;
+            font-size: 1.02rem;
             color: var(--muted-slate);
             margin-top: 18px;
             line-height: 1.78;
         }
 
-        .about-highlights {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 20px;
-            margin-top: 32px;
-            padding-top: 28px;
-            border-top: 1px solid var(--border-hairline);
-        }
-
-        .about-highlight-item strong {
-            display: block;
-            font-family: var(--font-serif);
-            font-size: 1.18rem;
+        .about-content p strong {
             color: var(--petrol);
-            margin-bottom: 5px;
+            font-weight: 700;
         }
 
-        .about-highlight-item span {
-            font-size: 0.88rem;
+        .about-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 34px;
+        }
+
+        .about-stat-card {
+            background-color: var(--surface-white);
+            border: 1px solid var(--border-hairline);
+            border-radius: var(--radius-md);
+            padding: 22px 18px;
+            display: flex;
+            flex-direction: column;
+            transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+        }
+
+        .about-stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-card);
+            border-color: var(--border-strong);
+        }
+
+        .about-stat-card.featured {
+            background-color: var(--surface-alabaster);
+            border-color: rgba(184, 147, 82, 0.45);
+            border-top: 3px solid var(--brass);
+            box-shadow: 0 12px 28px -12px rgba(184, 147, 82, 0.25);
+        }
+
+        .about-stat-number {
+            font-family: var(--font-serif);
+            font-size: 1.68rem;
+            font-weight: 700;
+            color: var(--petrol);
+            line-height: 1.12;
+        }
+
+        .about-stat-card.featured .about-stat-number {
+            color: var(--brass-hover);
+        }
+
+        .about-stat-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--petrol);
+            margin-top: 8px;
+        }
+
+        .about-stat-desc {
+            font-size: 0.83rem;
             color: var(--muted-slate);
-            line-height: 1.55;
+            margin-top: 8px;
+            line-height: 1.52;
         }
 
         /* ==========================================================================
@@ -1913,7 +1955,7 @@
             .process-grid {
                 grid-template-columns: 1fr;
             }
-            .about-highlights {
+            .about-stats-grid {
                 grid-template-columns: 1fr;
             }
             .cta-banner {
@@ -2504,8 +2546,7 @@
                              onerror="this.style.display='none'; this.nextElementSibling.classList.add('show');">
                         <div class="portrait-monogram">
                             <div class="portrait-monogram-circle">EA</div>
-                            <p style="font-family: var(--font-serif); font-size: 1.3rem; font-weight: 600;">Diyetisyen Esra Artan</p>
-                            <p style="font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--brass-light); margin-top: 6px;">@insulindirencidiyetisyeni_</p>
+                            <p style="font-family: var(--font-serif); font-size: 1.32rem; font-weight: 600;">Diyetisyen Esra Artan</p>
                         </div>
                         <div class="portrait-caption">
                             <p class="portrait-caption-name">Diyetisyen Esra Artan</p>
@@ -2517,20 +2558,27 @@
                         <span class="section-eyebrow">Hakkımda</span>
                         <h2 class="section-title">Rakamların Ötesinde, Bedeninizin Hikâyesine Odaklanıyorum</h2>
                         <p>
-                            Hacettepe Üniversitesi Beslenme ve Diyetetik Bölümü'nden 2022 yılında mezun oldum. Meslek hayatım boyunca, standart kalori hesaplarının ve kısıtlayıcı listelerin insülin direnci yaşayan bireylerde neden kalıcı çözüm sunamadığını yakından gözlemledim.
+                            Hacettepe Üniversitesi Beslenme ve Diyetetik Bölümü’nden 2022 yılında mezun oldum. Bugüne kadar <strong>1.000’den fazla danışanla</strong> yürüttüğüm süreçlerde, standart kalori kısıtlamalarının ve herkese aynı verilen listelerin insülin direnci yaşayan bireylerde neden kalıcı sonuç vermediğini yakından gördüm.
                         </p>
                         <p>
-                            Bugün çalışmalarımı tamamen <strong>kök sebep odaklı fonksiyonel beslenme</strong> çerçevesinde sürdürüyorum. Amacım size sadece birkaç haftalık bir liste vermek değil; kan tahlillerinizin anlattığı sinyalleri okuyarak kendi bedeninizin dilini anlamanızı ve sürdürülebilir bir metabolik denge kurmanızı sağlamak.
+                            Çalışmalarımı tamamen <strong>kök sebep odaklı fonksiyonel beslenme</strong> yaklaşımıyla sürdürüyorum. Amacım size yalnızca geçici bir diyet listesi vermek değil; kan tahlillerinizin arkasındaki metabolik sinyalleri doğru okuyarak tatlı krizlerinden, kronik yorgunluktan ve kilo direncinden kalıcı olarak özgürleşmenizi sağlayacak sürdürülebilir bir sistem kurmak.
                         </p>
 
-                        <div class="about-highlights">
-                            <div class="about-highlight-item">
-                                <strong>Akademik Temel</strong>
-                                <span>Hacettepe Üniversitesi Beslenme ve Diyetetik (2022) mezunu.</span>
+                        <div class="about-stats-grid">
+                            <div class="about-stat-card featured">
+                                <span class="about-stat-number">+1.000</span>
+                                <span class="about-stat-label">Danışan Deneyimi</span>
+                                <span class="about-stat-desc">İnsülin direnci ve metabolik dönüşüm süreçlerinde kanıtlanmış klinik deneyim.</span>
                             </div>
-                            <div class="about-highlight-item">
-                                <strong>Fonksiyonel Yaklaşım</strong>
-                                <span>İnsülin direnci, kan şekeri dengesi ve kök sebep odaklı beslenme stratejileri.</span>
+                            <div class="about-stat-card">
+                                <span class="about-stat-number">Hacettepe '22</span>
+                                <span class="about-stat-label">Akademik Temel</span>
+                                <span class="about-stat-desc">Hacettepe Üniversitesi Beslenme ve Diyetetik Bölümü mezunu.</span>
+                            </div>
+                            <div class="about-stat-card">
+                                <span class="about-stat-number">Kök Sebep</span>
+                                <span class="about-stat-label">Tahlil Odaklı Sistem</span>
+                                <span class="about-stat-desc">Geçici listeler değil, kan değerlerinize özel sürdürülebilir strateji.</span>
                             </div>
                         </div>
                     </div>
